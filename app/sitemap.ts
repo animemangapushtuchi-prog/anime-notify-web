@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { listOsusume, articleWorkIds } from "@/lib/osusume";
 import { fetchPopularAroundNow } from "@/lib/anilist";
-import { getPublishedEntries, latestSeasonKeyWithData, CATALOG_KEY, type PublicEntry } from "@/lib/seasonStreaming";
+import { CATALOG_KEY, type PublicEntry } from "@/lib/seasonStreaming";
+import { getPublishedEntries, latestSeasonKeyWithData } from "@/lib/seasonStreamingServer";
 import { adjacentSeasonKey, currentSeasonKey } from "@/lib/season";
 import { upcomingSeason } from "@/lib/upcoming";
 import { libraryServices, getLibrary } from "@/lib/library";

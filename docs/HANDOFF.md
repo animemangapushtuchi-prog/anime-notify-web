@@ -58,6 +58,17 @@
 - Functions リポジトリでは **`git add -A` 禁止**。変更したファイルだけ stage
 - `firestore.rules` 変更後は `firebase deploy --only firestore:rules`
 
+## 2-B. Google Cloud の料金（2026-11-16 に調べて対策）
+
+Firebase は従量課金（Blaze）で、予算アラートは月1,000円。無料枠の中で動かす前提だが、2026年10〜11月に少額の請求が出た。
+- **Firestore → Vercel（米国）の通信**：11月に約27GB・217円。作品ページは1回の表示で定番作品（約1.2MB）＋季節のまとめ（秋 約1.2MB）など約2.8MBを読み、
+  検索エンジンや巡回プログラムが作品ページを読むたびに通信が増えていた（firestore/lite は JSON で通信するので、通常版より大きい）。
+  → **サーバーのページは `lib/seasonStreamingServer.ts`・`lib/tvServer.ts` の使い回し版を使う**（Next.js のデータキャッシュに30分保存。まとめ1つにつき30分に1回だけ読む）。
+  サーバーで Firestore の大きな文書を読む処理を新しく書くときは、必ず `unstable_cache` で包む。ブラウザ側の部品は今までどおり `lib/seasonStreaming.ts`・`lib/home.ts`
+- **Cloud Scheduler**：定期実行が5ジョブあり、無料の3ジョブを超えた分で毎月約31円（11/1 の34円の請求）。
+  → `notifyBcTomorrow`・`statsCron` を `notifyBcSoon`（15分ごと）の中にまとめて3ジョブに（別リポジトリ functions/index.js）。**定期実行を増やすときは新しいジョブを作らずに notifyBcSoon へ足す**
+- 料金の内訳は Google Cloud コンソールの「お支払い → レポート」（請求先アカウント 017639-…、グループ条件を SKU にする）で見られる
+
 ## 3. 絶対に守るルール
 
 - `git reset --hard` / `git checkout --` / ユーザーの変更の削除 は禁止

@@ -1,6 +1,7 @@
 // 人気アニメの配信早見表（/streaming/library）のデータ。定番作品の枠（catalog）の確認済み配信情報を作品ごとにまとめ、人気順に並べる。
 import { fetchPopularity } from "@/lib/anilist";
-import { CATALOG_KEY, getPublishedEntries } from "@/lib/seasonStreaming";
+import { CATALOG_KEY } from "@/lib/seasonStreaming";
+import { getPublishedEntries } from "@/lib/seasonStreamingServer";
 import { STREAM_SERVICES } from "@/lib/streaming";
 
 export type LibraryWork = { id: number; title: string; cover: string; services: { key: string; name: string }[] };

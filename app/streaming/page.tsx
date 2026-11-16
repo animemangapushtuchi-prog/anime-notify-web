@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { latestSeasonKeyWithData } from "@/lib/seasonStreaming";
+import { latestSeasonKeyWithData } from "@/lib/seasonStreamingServer";
 
 // 1時間ごとに再計算（新シーズンのデータを公開したら自動で切り替わる）
 export const revalidate = 3600;

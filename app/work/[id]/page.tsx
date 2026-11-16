@@ -2,10 +2,12 @@ import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getWorkEntries, seasonKeyFromLabel, weeklyLabel, CATALOG_KEY, type PublicEntry } from "@/lib/seasonStreaming";
+import { seasonKeyFromLabel, weeklyLabel, CATALOG_KEY, type PublicEntry } from "@/lib/seasonStreaming";
+import { getWorkEntries } from "@/lib/seasonStreamingServer";
 import { currentSeasonKey, adjacentSeasonKey, servableSeason } from "@/lib/season";
 import { isUpcoming, latestCheckedLabel, orderServices, pickAltNames, whereLine, workFaq, type Faq } from "@/lib/workMeta";
-import { broadcastSlots, getTvPrograms, type BroadcastSlot } from "@/lib/home";
+import { broadcastSlots, type BroadcastSlot } from "@/lib/home";
+import { getTvProgramsServer } from "@/lib/tvServer";
 import { scheduledWork, startLabel } from "@/lib/upcoming";
 import { fetchAnimeDetail, genreJa, type AnimeDetail } from "@/lib/anilist";
 import { fetchWikipediaJa } from "@/lib/wikipedia";
@@ -58,7 +60,7 @@ const loadConfirmed = cache(async (id: number, seasonLabelJa: string): Promise<P
 // 第1期のページに第3期の放送枠が出てしまうため
 const loadSlots = cache(async (title: string, status: string): Promise<BroadcastSlot[]> => {
   if (status === "放送終了" || status === "中止") return [];
-  return broadcastSlots(title, await getTvPrograms().catch(() => []));
+  return broadcastSlots(title, await getTvProgramsServer());
 });
 
 // 検索に出す作品ページの条件（2026-10-27）：確認済みの配信情報がある、または今期・前後の季節の作品。

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { servableSeason } from "@/lib/season";
 import { STREAM_SERVICES, serviceNameOf } from "@/lib/streaming";
-import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreaming";
+import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
 import prices from "@/content/service-prices.json";
 import StreamingList from "@/components/StreamingList";
 import Mascot from "@/components/Mascot";

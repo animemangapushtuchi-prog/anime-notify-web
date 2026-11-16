@@ -16,7 +16,7 @@ import SectionHead from "@/components/SectionHead";
 import Hero from "@/components/home/Hero";
 import { fetchSeasonPopular, fetchCovers } from "@/lib/anilist";
 import { listOsusume, thumbWorkIds } from "@/lib/osusume";
-import { latestSeasonKeyWithData, getPublishedEntries } from "@/lib/seasonStreaming";
+import { latestSeasonKeyWithData, getPublishedEntries } from "@/lib/seasonStreamingServer";
 import { adjacentSeasonKey, currentSeasonKey, seasonInfo } from "@/lib/season";
 import { upcomingSeason } from "@/lib/upcoming";
 import { serviceNameOf, STREAM_SERVICES } from "@/lib/streaming";

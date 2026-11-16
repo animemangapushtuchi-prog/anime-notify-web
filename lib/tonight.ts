@@ -3,7 +3,8 @@
 // AniList の今期作品とタイトルが一致したものには、表紙と作品ページへのリンクを付ける。
 // 今期の作品に無いもの（再放送・子ども向けなど）は AniList をまとめて検索し、題名が完全に一致する作品が
 // 1つだけのときに付ける（2026-11-04〜）。一致しない・候補が複数あるときは表紙なし・リンクなし（推測でリンクを作らない）。
-import { getTvPrograms, isTvBroadcastChannel, normTitle } from "@/lib/home";
+import { isTvBroadcastChannel, normTitle } from "@/lib/home";
+import { getTvProgramsServer } from "@/lib/tvServer";
 import { searchAnimeTitles, type SeasonAnime } from "@/lib/anilist";
 import { pickWork, searchBase } from "@/lib/programMatch";
 
@@ -44,7 +45,7 @@ export async function getTonight(works: SeasonAnime[], now = Math.floor(Date.now
   const end = Math.floor(base.getTime() / 1000) - 9 * 3600 + 29 * 3600;
   const start = now - 15 * 60;
 
-  const progs = await getTvPrograms();
+  const progs = await getTvProgramsServer();
   const byTitle = new Map<string, TonightItem & { chs: Set<string> }>();
   for (const p of progs) {
     if (p.st < start || p.st >= end || !isTvBroadcastChannel(p.ch)) continue;

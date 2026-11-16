@@ -87,7 +87,8 @@ export function isTvBroadcastChannel(ch: string): boolean {
   return !!name && !INTERNET_CHANNEL_PATTERNS.some((pattern) => pattern.test(name));
 }
 
-// サーバーでは作品ページごとに読むので、番組表は10分だけ使い回す（Firestore の読み取り回数を増やさない）
+// サーバーのページは lib/tvServer.ts（Next.js のデータキャッシュで30分使い回す）を使うこと。
+// ここの10分の使い回しは、1台のサーバーの中だけで効く予備（Vercel はサーバーが入れ替わるので効き目は弱い）
 let serverPrograms: { at: number; list: Promise<TvProgram[]> } | null = null;
 
 export function getTvPrograms(): Promise<TvProgram[]> {
@@ -98,18 +99,23 @@ export function getTvPrograms(): Promise<TvProgram[]> {
   return list;
 }
 
+// 番組表を読む。失敗したときは例外を投げる（サーバーの使い回し版 lib/tvServer.ts が「空」を覚えないように）
+export async function fetchTvPrograms(): Promise<TvProgram[]> {
+  const snap = await getDoc(doc(db, "cache", "tvSchedule"));
+  const list = (snap.data()?.programs ?? []) as any[];
+  return list
+    .filter((p) => typeof p.stTime === "number")
+    .map((p) => ({
+      title: String(p.title ?? ""),
+      st: p.stTime as number,
+      ch: String(p.chName ?? ""),
+      count: typeof p.count === "number" ? p.count : null,
+    }));
+}
+
 async function readTvPrograms(): Promise<TvProgram[]> {
   try {
-    const snap = await getDoc(doc(db, "cache", "tvSchedule"));
-    const list = (snap.data()?.programs ?? []) as any[];
-    return list
-      .filter((p) => typeof p.stTime === "number")
-      .map((p) => ({
-        title: String(p.title ?? ""),
-        st: p.stTime as number,
-        ch: String(p.chName ?? ""),
-        count: typeof p.count === "number" ? p.count : null,
-      }));
+    return await fetchTvPrograms();
   } catch {
     return [];
   }

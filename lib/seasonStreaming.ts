@@ -46,17 +46,44 @@ function toSec(v: any): number | null {
   return null;
 }
 
-export async function getSeasonMeta(seasonKey: string): Promise<SeasonMeta | null> {
-  try {
-    const snap = await getDoc(doc(db, "seasonStreamingPublic", seasonKey));
-    if (!snap.exists()) return null;
-    const d = snap.data() as any;
+// まとめ文書 seasonStreamingPublic/{seasonKey} を1回読み、メタと公開エントリーを返す。
+// 通信に失敗したときは例外を投げる（呼び出し側で空扱いにする。使い回しの仕組みに「空」を覚えさせないため）。
+//
+// 料金の注意（2026-11-16）：まとめ文書は大きい（定番作品・秋はそれぞれ約1.2MB）。サイトのサーバー（Vercel・米国）が
+// 表示のたびにこれを読むと、東京→米国の通信が有料枠に入る（11月は約27GBで217円）。
+// サーバーのページは lib/seasonStreamingServer.ts の使い回し版を使うこと（30分に1回だけ読む）。
+export type SeasonDoc = { meta: SeasonMeta | null; entries: PublicEntry[] };
+export type SeasonDocReader = (seasonKey: string) => Promise<SeasonDoc>;
+
+export async function readSeasonDoc(seasonKey: string): Promise<SeasonDoc> {
+  const snap = await getDoc(doc(db, "seasonStreamingPublic", seasonKey));
+  const d = snap.exists() ? (snap.data() as any) : null;
+  const meta: SeasonMeta | null = d
+    ? {
+        seasonKey,
+        label: String(d.label ?? ""),
+        confirmedCount: Number(d.confirmedCount ?? d.entryCount ?? 0),
+        lastPublishedAt: toSec(d.lastPublishedAt ?? d.updatedAt),
+      }
+    : null;
+  const packed = d?.entries;
+  if (Array.isArray(packed)) {
     return {
-      seasonKey,
-      label: String(d.label ?? ""),
-      confirmedCount: Number(d.confirmedCount ?? d.entryCount ?? 0),
-      lastPublishedAt: toSec(d.lastPublishedAt ?? d.updatedAt),
+      meta,
+      entries: packed.map((e: any) => toEntry(String(e?.id ?? ""), e)).filter((e): e is PublicEntry => e !== null),
     };
+  }
+  // まとめが無い古いデータのときだけ、従来どおりコレクションを読む
+  const col = await getDocs(collection(db, "seasonStreamingPublic", seasonKey, "entries"));
+  return {
+    meta,
+    entries: col.docs.map((x) => toEntry(x.id, x.data())).filter((e): e is PublicEntry => e !== null),
+  };
+}
+
+export async function getSeasonMeta(seasonKey: string, read: SeasonDocReader = readSeasonDoc): Promise<SeasonMeta | null> {
+  try {
+    return (await read(seasonKey)).meta;
   } catch {
     return null;
   }
@@ -86,19 +113,19 @@ function seasonStartMs(key: string): number | null {
   return new Date(`${m[1]}-${mm}-01T00:00:00+09:00`).getTime();
 }
 
-export async function latestSeasonKeyWithData(maxBack = 4): Promise<string> {
+export async function latestSeasonKeyWithData(maxBack = 4, read: SeasonDocReader = readSeasonDoc): Promise<string> {
   const current = currentSeasonKey();
   const next = adjacentSeasonKey(current, 1);
   const nextStart = seasonStartMs(next);
   if (nextStart !== null && Date.now() >= nextStart - LOOKAHEAD_DAYS * 86400000) {
-    const meta = await getSeasonMeta(next);
+    const meta = await getSeasonMeta(next, read);
     // 来期は、配信先が発表された作品がある程度そろってから切り替える（2026-10-26）。
     // 発表が出始めた数作品だけで切り替えると、中身の薄い一覧が表に出てしまうため
     if (meta && meta.confirmedCount >= MIN_ROWS_TO_SWITCH) return next;
   }
   let key = current;
   for (let i = 0; i <= maxBack; i++) {
-    const meta = await getSeasonMeta(key);
+    const meta = await getSeasonMeta(key, read);
     if (meta && meta.confirmedCount > 0) return key;
     key = adjacentSeasonKey(key, -1);
   }
@@ -133,19 +160,9 @@ function toEntry(id: string, d: any): PublicEntry | null {
 // Firestore の無料枠は1日5万回なので、アクセスが増えると課金が始まる作りだった）。
 // 今は公開時に親文書 seasonStreamingPublic/{seasonKey} の entries 配列へ全件をまとめて書いているので、
 // それを1回読むだけで済む。まとめが無い古いデータのときだけ、従来どおりコレクションを読む。
-export async function getPublishedEntries(seasonKey: string): Promise<PublicEntry[]> {
+export async function getPublishedEntries(seasonKey: string, read: SeasonDocReader = readSeasonDoc): Promise<PublicEntry[]> {
   try {
-    const meta = await getDoc(doc(db, "seasonStreamingPublic", seasonKey));
-    const packed = meta.exists() ? (meta.data() as any)?.entries : undefined;
-    if (Array.isArray(packed)) {
-      return packed
-        .map((e: any) => toEntry(String(e?.id ?? ""), e))
-        .filter((e): e is PublicEntry => e !== null);
-    }
-    const snap = await getDocs(collection(db, "seasonStreamingPublic", seasonKey, "entries"));
-    return snap.docs
-      .map((s) => toEntry(s.id, s.data()))
-      .filter((e): e is PublicEntry => e !== null);
+    return (await read(seasonKey)).entries;
   } catch {
     return [];
   }
@@ -168,9 +185,13 @@ export const CATALOG_KEY = "catalog";
 // 作品ページは「今期」だけでなく、作品自身のシーズンと前後のシーズンも見る
 // （公開直後の来期作品や、季節が変わった後の前期作品も表示できるように）。
 // 同じサービスが複数シーズンにある場合（2クール作品など）は新しいシーズンを優先する。
-export async function getWorkEntries(anilistId: number, seasonKeys: string[]): Promise<PublicEntry[]> {
+export async function getWorkEntries(
+  anilistId: number,
+  seasonKeys: string[],
+  read: SeasonDocReader = readSeasonDoc
+): Promise<PublicEntry[]> {
   const keys = [...new Set(seasonKeys.filter(Boolean))];
-  const lists = await Promise.all(keys.map((k) => getPublishedEntries(k).then((l) => ({ k, l }))));
+  const lists = await Promise.all(keys.map((k) => getPublishedEntries(k, read).then((l) => ({ k, l }))));
   const order = ["winter", "spring", "summer", "fall"];
   const rank = (k: string) => {
     if (k === CATALOG_KEY) return 0; // 定番作品の枠はいちばん後回し（季節のデータがあればそちらを優先）

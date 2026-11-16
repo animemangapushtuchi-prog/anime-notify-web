@@ -8,7 +8,7 @@ import {
   servableSeason,
   adjacentSeasonKey,
 } from "@/lib/season";
-import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreaming";
+import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
 import { upcomingSeason } from "@/lib/upcoming";
 import StreamingList from "@/components/StreamingList";
 import UpcomingSeasonList from "@/components/UpcomingSeasonList";

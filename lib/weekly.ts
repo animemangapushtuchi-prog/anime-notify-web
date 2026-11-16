@@ -5,7 +5,8 @@
 // - 番組表の題名は、今期の作品（配信データ・AniList の今期作品）と題名が一致したものだけを使う
 //   （再放送や過去作は今期の作品と一致しないので並ばない。推測でリンクは作らない）
 // - 1日の区切りは朝5時（深夜アニメの慣習。0〜4時台は前日の「24〜28時」）
-import { getTvPrograms, isTvBroadcastChannel, normTitle } from "@/lib/home";
+import { isTvBroadcastChannel, normTitle } from "@/lib/home";
+import { getTvProgramsServer } from "@/lib/tvServer";
 import { lateNightTime } from "@/lib/tonight";
 import type { PublicEntry } from "@/lib/seasonStreaming";
 import type { SeasonAnime } from "@/lib/anilist";
@@ -105,7 +106,7 @@ export async function getWeekly(
   };
 
   // テレビ放送（局ごとに複数あれば、いちばん早いものを代表にして局数を数える）
-  const progs = await getTvPrograms();
+  const progs = await getTvProgramsServer();
   const chSets = new Map<string, Set<string>>();
   for (const p of progs) {
     if (!isTvBroadcastChannel(p.ch)) continue;
