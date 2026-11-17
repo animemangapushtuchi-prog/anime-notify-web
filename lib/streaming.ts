@@ -115,32 +115,48 @@ export type StreamProgram = {
   serviceName: string;
 };
 
+// cache/streamSchedule を読む。updatedAt は UNIX 秒。失敗したときは例外を投げる。
+// ブラウザからは直接呼ばない（利用者が増えると通信料が増えるため。getStreamSchedule は窓口 /api/schedule/stream を読む）
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export async function fetchStreamSchedule(): Promise<{ programs: StreamProgram[]; updatedAt: number | null }> {
+  const snap = await getDoc(doc(db, "cache", "streamSchedule"));
+  const list = (snap.data()?.programs ?? []) as any[];
+  const at = snap.data()?.updatedAt;
+  const programs: StreamProgram[] = [];
+  for (const p of list) {
+    if (typeof p?.stTime !== "number" || !p?.serviceKey) continue;
+    if (isHiddenService(String(p.chName ?? ""))) continue; // 念のためYouTube等を即時除外
+    programs.push({
+      pid: Number(p.pid ?? 0),
+      tid: Number(p.tid ?? 0),
+      title: String(p.title ?? ""),
+      count: typeof p.count === "number" ? p.count : null,
+      stTime: p.stTime as number,
+      chName: String(p.chName ?? ""),
+      serviceKey: String(p.serviceKey),
+      serviceName: String(p.serviceName ?? p.chName ?? ""),
+    });
+  }
+  const sec = typeof at?.seconds === "number" ? at.seconds : at?.toDate ? Math.floor(at.toDate().getTime() / 1000) : null;
+  return { programs, updatedAt: sec };
+}
+/* eslint-enable @typescript-eslint/no-explicit-any */
+
 let schedCache: Promise<{ programs: StreamProgram[]; updatedAt: Date | null }> | null = null;
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export function getStreamSchedule(): Promise<{ programs: StreamProgram[]; updatedAt: Date | null }> {
   if (schedCache) return schedCache;
   schedCache = (async () => {
     try {
-      const snap = await getDoc(doc(db, "cache", "streamSchedule"));
-      const list = (snap.data()?.programs ?? []) as any[];
-      const at = snap.data()?.updatedAt;
-      const programs: StreamProgram[] = [];
-      for (const p of list) {
-        if (typeof p?.stTime !== "number" || !p?.serviceKey) continue;
-        if (isHiddenService(String(p.chName ?? "")) ) continue; // 念のためYouTube等を即時除外
-        programs.push({
-          pid: Number(p.pid ?? 0),
-          tid: Number(p.tid ?? 0),
-          title: String(p.title ?? ""),
-          count: typeof p.count === "number" ? p.count : null,
-          stTime: p.stTime as number,
-          chName: String(p.chName ?? ""),
-          serviceKey: String(p.serviceKey),
-          serviceName: String(p.serviceName ?? p.chName ?? ""),
-        });
+      let r: { programs: StreamProgram[]; updatedAt: number | null };
+      if (typeof window !== "undefined") {
+        const res = await fetch("/api/schedule/stream");
+        if (!res.ok) throw new Error(String(res.status));
+        r = await res.json();
+      } else {
+        r = await fetchStreamSchedule();
       }
-      return { programs, updatedAt: at?.toDate?.() ?? null };
+      return { programs: r.programs, updatedAt: r.updatedAt != null ? new Date(r.updatedAt * 1000) : null };
     } catch {
       schedCache = null; // 失敗は保持しない（次回再取得）
       return { programs: [], updatedAt: null };
@@ -148,9 +164,7 @@ export function getStreamSchedule(): Promise<{ programs: StreamProgram[]; update
   })();
   return schedCache;
 }
-/* eslint-enable @typescript-eslint/no-explicit-any */
 
-// 作品タイトルに一致する配信枠（短すぎる一致は誤結合防止のため除外）
 export function matchPrograms(title: string, programs: StreamProgram[]): StreamProgram[] {
   const wt = normTitle(title);
   if (!wt) return [];

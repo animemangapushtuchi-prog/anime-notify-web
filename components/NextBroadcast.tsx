@@ -4,6 +4,8 @@
 // ログイン中で視聴局を設定していれば、その局のうち最も早い放送を優先。無ければ全局から。
 // ネット同時配信のチャンネルは lib/home.ts で除外する。
 // しょぼいに一致が無ければ AniList の予定を「放送局確認中」として表示する。
+// 番組表はサーバーで読んで initialProg として受け取る（ブラウザから Firestore を読まない：利用者が増えると通信料が増えるため。2026-11-17）。
+// ブラウザで番組表を読むのは、ログインして視聴局を設定している人だけ（サイトの窓口 /api/schedule/tv から）。
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { getTvPrograms, getUserChannels, nextBroadcast, type TvProgram } from "@/lib/home";
@@ -25,28 +27,30 @@ function fmt(st: number): string {
 
 export default function NextBroadcast({
   title,
+  initialProg,
   fallbackAt,
   fallbackEp,
 }: {
   title: string;
+  initialProg: TvProgram | null; // サーバーで求めた次回の放送（全局から最速）
   fallbackAt: number | null;
   fallbackEp: number | null;
 }) {
   const { user } = useAuth();
-  const [prog, setProg] = useState<TvProgram | null | undefined>(undefined); // undefined=読込中
+  const [prog, setProg] = useState<TvProgram | null>(initialProg);
   const [scoped, setScoped] = useState(false); // 視聴局で絞れたか
 
   useEffect(() => {
     let alive = true;
     (async () => {
+      // 視聴局を設定しているログイン中の人だけ、その局の放送に絞り直す
+      const channels = user ? await getUserChannels(user.uid).catch(() => [] as string[]) : [];
+      if (!channels.length) return;
       const progs = await getTvPrograms().catch(() => [] as TvProgram[]);
-      const channels = user ? await getUserChannels(user.uid).catch(() => []) : [];
-      let np = channels.length ? nextBroadcast(title, progs, channels) : null;
-      const isScoped = !!np;
-      if (!np) np = nextBroadcast(title, progs);
-      if (alive) {
-        setProg(np ?? null);
-        setScoped(isScoped);
+      const np = nextBroadcast(title, progs, channels);
+      if (alive && np) {
+        setProg(np);
+        setScoped(true);
       }
     })();
     return () => {
@@ -54,8 +58,6 @@ export default function NextBroadcast({
     };
   }, [title, user]);
 
-  // 読込中でフォールバックも無いときは何も出さない（レイアウト揺れ防止）
-  if (prog === undefined && fallbackAt == null) return null;
   // しょぼいにも AniList にも無い → 出さない
   if (prog === null && fallbackAt == null) return null;
 

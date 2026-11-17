@@ -8,15 +8,14 @@
 // 管理画面で確認済みの配信情報（confirmed）は、作品ページ（サーバー側）で読んで props で受け取る。
 // 以前はここ（ブラウザ側）で今期の全件を読んでいたため、Googleに届くHTMLに配信情報が入らず、
 // しかも1回の表示で数百回の Firestore 読み取りが発生していた。
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { getUserPrefs } from "@/lib/subscriptions";
 import {
-  getStreamSchedule,
-  matchPrograms,
   mergeStreaming,
   subscribedServiceKeys,
   type MergedStream,
+  type StreamProgram,
   publicSearchUrl,
   searchTitle,
 } from "@/lib/streaming";
@@ -28,6 +27,13 @@ import { AVAILABILITY_JA, weeklyLabel, type PublicEntry } from "@/lib/seasonStre
 type Item = { name: string; url: string };
 const CONTACT = "animemangapushtuchi@gmail.com";
 const WD = ["日", "月", "火", "水", "木", "金", "土"];
+
+// 更新時刻（JST。サーバーとブラウザで同じ表示になるよう UTC から計算する）
+function jstStamp(sec: number): string {
+  const d = new Date((sec + 9 * 3600) * 1000);
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+}
 
 // 配信日時の表示（JST。深夜は25時表記にせず素直に表示）
 function fmtAt(st: number): string {
@@ -42,34 +48,24 @@ export default function StreamingLinks({
   workId,
   confirmed,
   seasonKey,
+  streamPrograms,
+  streamUpdatedAt,
 }: {
   items: Item[];
   title: string;
   workId: number;
   confirmed: PublicEntry[]; // 管理画面で確認済みの配信情報（この作品ぶん。サーバーで取得済み）
   seasonKey?: string; // 「配信サービス別一覧」リンク先のシーズン（無ければ今期）
+  // ネット配信の番組表（この作品に一致した枠）と、その更新時刻（UNIX秒）。サーバーで読んで渡す
+  // （ブラウザから Firestore を読まない：利用者が増えると通信料が増えるため。2026-11-17）
+  streamPrograms: StreamProgram[];
+  streamUpdatedAt: number | null;
 }) {
   const { user } = useAuth();
   const [subKeys, setSubKeys] = useState<string[]>([]);
-  const [merged, setMerged] = useState<MergedStream[] | null>(null);
-  const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
+
   const season = seasonInfo(seasonKey ?? currentSeasonKey());
 
-  useEffect(() => {
-    let alive = true;
-    getStreamSchedule()
-      .then((r) => {
-        if (!alive) return;
-        setMerged(mergeStreaming(items, matchPrograms(title, r.programs)));
-        setUpdatedAt(r.updatedAt);
-      })
-      .catch(() => {
-        if (alive) setMerged(mergeStreaming(items, []));
-      });
-    return () => {
-      alive = false;
-    };
-  }, [items, title]);
 
   useEffect(() => {
     if (!user) {
@@ -81,7 +77,7 @@ export default function StreamingLinks({
       .catch(() => setSubKeys([]));
   }, [user]);
 
-  const base = merged ?? mergeStreaming(items, []);
+  const base = useMemo(() => mergeStreaming(items, streamPrograms), [items, streamPrograms]);
   // 確認済みデータを最優先で統合（同じサービスは1件にまとめる）
   const confirmedKeys = new Set(confirmed.map((c) => c.serviceKey));
   const list: MergedStream[] = [
@@ -199,9 +195,7 @@ export default function StreamingLinks({
       )}
       <p className="mt-2 text-[10px] text-[#625B6E]">
         出典：{confirmed.length > 0 ? "作品公式サイト・各配信サービス（確認済み）／" : ""}AniList／しょぼいカレンダー
-        {updatedAt
-          ? `　配信情報の最終更新：${updatedAt.getMonth() + 1}/${updatedAt.getDate()} ${String(updatedAt.getHours()).padStart(2, "0")}:${String(updatedAt.getMinutes()).padStart(2, "0")}`
-          : ""}
+        {streamUpdatedAt != null ? `　配信情報の最終更新：${jstStamp(streamUpdatedAt)}` : ""}
       </p>
       <p className="mt-1 flex flex-wrap gap-3 text-[10px]">
         <a href={mailto} className="font-bold text-[#C2772A] underline-offset-2 hover:underline">

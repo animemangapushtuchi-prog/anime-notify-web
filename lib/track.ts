@@ -117,10 +117,28 @@ export function canTrack(): boolean {
   }
 }
 
+// 1台のブラウザから1日に送る数の上限（2026-11-17）。自動で開き直す画面や、同じ人の大量の操作で
+// 計測の受け口（Functions）の呼び出しが増え続けないようにする。受け口側にも1日4,000件の上限がある
+const SEND_LIMIT_PER_DAY = 80;
+
+function underDailyLimit(): boolean {
+  try {
+    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const [day, n] = (localStorage.getItem("pvSent") ?? "").split(":");
+    const count = day === today ? Number(n) || 0 : 0;
+    if (count >= SEND_LIMIT_PER_DAY) return false;
+    localStorage.setItem("pvSent", `${today}:${count + 1}`);
+    return true;
+  } catch {
+    return true; // 保存できないブラウザでは数えない（受け口側の上限が効く）
+  }
+}
+
 export function send(params: Record<string, string>): void {
   try {
     if (!canTrack()) return;
     if (params.ev && !SERVER_READY) return;
+    if (!underDailyLimit()) return;
     const url = `${PV_URL}?${new URLSearchParams(params).toString()}`;
     if (navigator.sendBeacon) navigator.sendBeacon(url);
     else fetch(url, { method: "POST", keepalive: true }).catch(() => {});

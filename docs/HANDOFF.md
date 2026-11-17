@@ -69,6 +69,18 @@ Firebase は従量課金（Blaze）で、予算アラートは月1,000円。無�
   → `notifyBcTomorrow`・`statsCron` を `notifyBcSoon`（15分ごと）の中にまとめて3ジョブに（別リポジトリ functions/index.js）。**定期実行を増やすときは新しいジョブを作らずに notifyBcSoon へ足す**
 - 料金の内訳は Google Cloud コンソールの「お支払い → レポート」（請求先アカウント 017639-…、グループ条件を SKU にする）で見られる
 
+**2026-11-17 の追加対策（シンさんの指示：利用者が増えても料金が増えない作りにする）**
+- **ブラウザから Firestore の cache/* を直接読まない**。作品ページの「次回のテレビ放送」「ネット配信」はサーバーで作ってHTMLに入れる。
+  マイリスト・カレンダー・設定などブラウザで番組表が要る画面は、窓口 `/api/schedule/tv`・`/api/schedule/stream`・`/api/schedule/watched`
+  （30分ごとに作り直すページ。Vercel の配信網から返る）から読む（`lib/home.ts` の getTvPrograms・getWatchedMap、`lib/streaming.ts` の getStreamSchedule が自動で切り替える）。
+  ブラウザから Firestore を読むのは、ログインした人の自分のデータ（users/{uid}・通知）だけ
+- **計測（Functions の pv）に上限**：受け口は1日4,000件まで（書き込みは最大8,000回。無料枠は1日2万回）。超えた日は記録せず、statsDaily/{日付} に capped: true を残す。
+  ブラウザ側も1台1日80回まで（`lib/track.ts` の SEND_LIMIT_PER_DAY）
+- **安全装置（Functions の budgetGuard）**：予算（月1,000円）の通知を Pub/Sub の billing-budget トピックで受け、費用が予算に達したらプロジェクトの課金を外す。
+  **`BUDGET_HARD_STOP = false` の間は試運転**（記録だけ）。true にするかはシンさんの判断（課金が外れると全サービスが止まり、Google は「元に戻せない削除がありうる」と注意している）。
+  必要な設定：予算に Pub/Sub トピック billing-budget をつなぐ／既定の Compute Engine サービスアカウント（60964475196-compute@developer.gserviceaccount.com）にプロジェクトの「プロジェクト支払い管理者」。
+  ログ（`firebase functions:log --only budgetGuard`）に「止める権限の確認OK」が出ていれば準備できている
+
 ## 3. 絶対に守るルール
 
 - `git reset --hard` / `git checkout --` / ユーザーの変更の削除 は禁止

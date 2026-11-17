@@ -6,8 +6,9 @@ import { seasonKeyFromLabel, weeklyLabel, CATALOG_KEY, type PublicEntry } from "
 import { getWorkEntries } from "@/lib/seasonStreamingServer";
 import { currentSeasonKey, adjacentSeasonKey, servableSeason } from "@/lib/season";
 import { isUpcoming, latestCheckedLabel, orderServices, pickAltNames, whereLine, workFaq, type Faq } from "@/lib/workMeta";
-import { broadcastSlots, type BroadcastSlot } from "@/lib/home";
-import { getTvProgramsServer } from "@/lib/tvServer";
+import { broadcastSlots, nextBroadcast, type BroadcastSlot } from "@/lib/home";
+import { matchPrograms } from "@/lib/streaming";
+import { getTvProgramsServer, getStreamScheduleServer } from "@/lib/tvServer";
 import { scheduledWork, startLabel } from "@/lib/upcoming";
 import { fetchAnimeDetail, genreJa, type AnimeDetail } from "@/lib/anilist";
 import { fetchWikipediaJa } from "@/lib/wikipedia";
@@ -158,6 +159,10 @@ export default async function WorkPage({
   const checkedLabel = latestCheckedLabel(confirmed);
   const upcoming = isUpcoming(confirmed, d.status);
   const slots = await loadSlots(d.title, d.status);
+  // 「次回のテレビ放送」と「ネット配信」の番組表もサーバーで用意する（ブラウザから Firestore を読まない。2026-11-17）
+  const [tvProgs, streamSched] = await Promise.all([getTvProgramsServer(), getStreamScheduleServer()]);
+  const nextProg = nextBroadcast(d.title, tvProgs);
+  const streamProgs = matchPrograms(d.title, streamSched.programs);
   const altNames = pickAltNames(d.title, d.synonyms);
   const plan = scheduledWork(d.id);
   const faq = [
@@ -311,6 +316,7 @@ export default async function WorkPage({
       {/* 次回のテレビ放送（ネット配信チャンネルは除外） */}
       <NextBroadcast
         title={d.title}
+        initialProg={nextProg}
         // 公式サイトで確かめた放送予定があるときは、AniList の予定（日付がずれていることがある）を出さない
         fallbackAt={plan ? null : (d.nextAiringAt ?? null)}
         fallbackEp={plan ? null : (d.nextEpisode ?? null)}
@@ -336,6 +342,8 @@ export default async function WorkPage({
           workId={d.id}
           confirmed={confirmed}
           seasonKey={seasonKeyFromLabel(d.seasonLabel) ?? undefined}
+          streamPrograms={streamProgs}
+          streamUpdatedAt={streamSched.updatedAt}
         />
         {/* 紹介リンク（PR）は、この作品で確認済みのサービスだけ。content/ads.json に登録が無ければ何も出ない */}
         <AffiliateLinks serviceKeys={confirmed.map((c) => c.serviceKey)} className="mt-3" />

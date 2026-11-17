@@ -1,18 +1,41 @@
-// サーバーのページ専用：番組表（cache/tvSchedule、約315KB）の使い回し版。
-// 作品ページ・トップ・今週の放送で読むたびに Firestore（東京）→ Vercel（米国）の通信が発生していたので、
-// Next.js のデータキャッシュに30分保存して使い回す（2026-11-16。理由は lib/seasonStreamingServer.ts と同じ）。
+// サーバー専用：cache/* の使い回し版（Next.js のデータキャッシュに30分保存）。
+// 作品ページ・トップ・今週の放送・窓口（/api/schedule/*）で読むたびに Firestore（東京）→ Vercel（米国）の通信が
+// 発生していたので、どれだけ表示されても Firestore を読むのは「文書1つにつき30分に1回」にする（2026-11-16〜17）。
 // 番組表は Functions が1日3回更新するので、30分の遅れは問題にならない。
 import { unstable_cache } from "next/cache";
-import { fetchTvPrograms, type TvProgram } from "@/lib/home";
+import { fetchTvPrograms, fetchWatchedEntries, type TvProgram, type WatchedInfo } from "@/lib/home";
+import { fetchStreamSchedule, type StreamProgram } from "@/lib/streaming";
 
-const readCached = unstable_cache(() => fetchTvPrograms(), ["tv-schedule-v1"], {
+// 失敗したときは例外のまま返す＝キャッシュに入らない（「空」を30分覚えてしまわないように）
+const tvCached = unstable_cache(() => fetchTvPrograms(), ["tv-schedule-v1"], { revalidate: 1800, tags: ["tv-schedule"] });
+const streamCached = unstable_cache(() => fetchStreamSchedule(), ["stream-schedule-v1"], {
   revalidate: 1800,
-  tags: ["tv-schedule"],
+  tags: ["stream-schedule"],
+});
+const watchedCached = unstable_cache(() => fetchWatchedEntries(), ["watched-works-v1"], {
+  revalidate: 1800,
+  tags: ["watched-works"],
 });
 
 export async function getTvProgramsServer(): Promise<TvProgram[]> {
   try {
-    return await readCached();
+    return await tvCached();
+  } catch {
+    return [];
+  }
+}
+
+export async function getStreamScheduleServer(): Promise<{ programs: StreamProgram[]; updatedAt: number | null }> {
+  try {
+    return await streamCached();
+  } catch {
+    return { programs: [], updatedAt: null };
+  }
+}
+
+export async function getWatchedEntriesServer(): Promise<[number, WatchedInfo][]> {
+  try {
+    return await watchedCached();
   } catch {
     return [];
   }

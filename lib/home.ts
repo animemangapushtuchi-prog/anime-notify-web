@@ -13,10 +13,28 @@ export type WatchedInfo = {
   cover: string;
 };
 
+// 料金の注意（2026-11-17）：ブラウザから Firestore の cache/* を直接読むと、利用者が増えるほど通信料が増える。
+// ブラウザではサイトの窓口（/api/schedule/*。30分ごとに作り直すページで、Firestore を読むのは30分に1回）から読む。
+// サーバーでは lib/tvServer.ts の使い回し版を使う。
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export async function getWatchedMap(): Promise<Map<number, WatchedInfo>> {
-  const map = new Map<number, WatchedInfo>();
   try {
+    if (typeof window !== "undefined") {
+      const res = await fetch("/api/schedule/watched");
+      if (!res.ok) throw new Error(String(res.status));
+      return new Map((await res.json()) as [number, WatchedInfo][]);
+    }
+    return new Map(await fetchWatchedEntries());
+  } catch {
+    return new Map();
+  }
+}
+
+// cache/watchedWorks を読む。失敗したときは例外を投げる（使い回しの仕組みに「空」を覚えさせないため）
+export async function fetchWatchedEntries(): Promise<[number, WatchedInfo][]> {
+  const map = new Map<number, WatchedInfo>();
+  {
     const snap = await getDoc(doc(db, "cache", "watchedWorks"));
     const works = (snap.data()?.works ?? []) as any[];
     for (const w of works) {
@@ -42,10 +60,8 @@ export async function getWatchedMap(): Promise<Map<number, WatchedInfo>> {
         cover: String(w.coverImage?.large ?? ""),
       });
     }
-  } catch {
-    /* noop */
   }
-  return map;
+  return [...map.entries()];
 }
 
 export type TvProgram = { title: string; st: number; ch: string; count: number | null };
@@ -115,6 +131,11 @@ export async function fetchTvPrograms(): Promise<TvProgram[]> {
 
 async function readTvPrograms(): Promise<TvProgram[]> {
   try {
+    if (typeof window !== "undefined") {
+      const res = await fetch("/api/schedule/tv");
+      if (!res.ok) throw new Error(String(res.status));
+      return (await res.json()) as TvProgram[];
+    }
     return await fetchTvPrograms();
   } catch {
     return [];
