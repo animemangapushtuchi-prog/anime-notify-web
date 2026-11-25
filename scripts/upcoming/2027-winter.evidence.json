@@ -418,7 +418,7 @@
    "evidence": "TOKYO MX 1月10日(日)より毎週日曜22時30分〜",
    "manual": {
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
-    "checkedAt": "2026-11-12",
+    "checkedAt": "2026-11-25",
     "note": "ページに年の記載は無い。1月10日が日曜になるのは2027年で、AniList の開始日（2027-01-10）とも一致"
    }
   },
@@ -431,7 +431,8 @@
    "evidence": "2027年2月19日(金)劇場版アニメ公開",
    "manual": {
     "url": "https://medalist-pr.com/",
-    "checkedAt": "2026-11-12"
+    "checkedAt": "2026-11-25",
+    "note": "日付は画像（alt「2027.2.19 ROADSHOW」）とページの説明文（meta description）に記載"
    }
   },
   {
@@ -443,7 +444,7 @@
    "evidence": "2027年1月よりテレ東系列６局ネットでの放送が決定",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=9qb29c9lif9d",
-    "checkedAt": "2026-11-12"
+    "checkedAt": "2026-11-25"
    }
   },
   {
