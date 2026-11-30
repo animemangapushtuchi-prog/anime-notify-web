@@ -30,12 +30,38 @@ type Stats = {
   humanRefs?: Record<string, Record<string, number>>; // 日付 → どこから来たか → 読んだ訪問
   events?: Record<string, Record<string, number>>; // 日付 → reg / push / out / filter
   outSvc?: Record<string, Record<string, number>>; // 日付 → 配信サービス → 移動した回数
+  // 2026-11-30〜：アカウントの内訳（Functions の computeStats が Firebase Auth の一覧から3時間ごとに作る）
+  accounts?: {
+    total?: number;
+    kinds?: Record<string, number>; // guest / member / pending / legacy
+    active?: { d1?: Record<string, number>; d7?: Record<string, number>; d30?: Record<string, number> };
+    returned?: Record<string, number>; // 作った日より後にも使った
+    oneDay?: Record<string, number>; // 作った日だけ
+    worksDist?: Record<string, number>; // 登録作品の数 0 / 1 / 2-4 / 5+
+  };
+  accountsNew?: Record<string, Record<string, number>>; // 日付 → 種類 → 新しく作られたアカウント
+  accountsActive?: Record<string, Record<string, number>>; // 日付 → 種類 → その日に使ったアカウント
+  humanAcct?: Record<string, Record<string, number>>; // 日付 → visitor_new など → 読んだ訪問（2026-11-30〜）
 };
 // ページごとの数（statsDaily/{日付}）
 type Daily = { paths?: Record<string, number>; land?: Record<string, number>; out?: Record<string, number> };
 
 const EVENT_JA: Record<string, string> = { reg: "作品を登録した", push: "通知をオンにした", out: "配信サービスへ移動した", filter: "絞り込みを使った" };
 const VISITOR_JA: Record<string, string> = { new: "初めて来た人", back: "前にも来た人" };
+const ACCT_JA: Record<string, string> = { guest: "ゲスト", member: "メール会員", pending: "メール未確認", legacy: "旧ID" };
+const HUMAN_ACCT_JA: Record<string, string> = {
+  visitor_new: "アカウントなし・初めて", visitor_back: "アカウントなし・前にも来た",
+  guest_new: "ゲスト・初めて", guest_back: "ゲスト・前にも来た",
+  member_new: "会員・初めて", member_back: "会員・前にも来た",
+};
+const WORKS_JA: Record<string, string> = { "0": "0作品", "1": "1作品", "2-4": "2〜4作品", "5+": "5作品以上" };
+const total = (m?: Record<string, number>) => Object.values(m ?? {}).reduce((a, b) => a + b, 0);
+// 種類別の数を「ゲスト 3・メール会員 2」の形に
+const kindsText = (m?: Record<string, number>) =>
+  Object.entries(m ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => `${ACCT_JA[k] ?? k} ${v}`)
+    .join("・") || "—";
 
 // 「work:123」→「/work/123」
 const keyToPath = (k: string) => (k === "top" ? "/" : "/" + k.split(":").join("/"));
@@ -199,6 +225,11 @@ export default function AdminPage() {
   const landRows = topPaths(daily, last7, "land");
   const pathRows = topPaths(daily, last7, "paths");
   const outRows = topPaths(daily, last7, "out", 10);
+  const ac = st.accounts;
+  const newAcctBars = days.map((d) => ({ label: d.slice(5), value: total(st.accountsNew?.[d]) }));
+  const activeAcctBars = days.map((d) => ({ label: d.slice(5), value: total(st.accountsActive?.[d]) }));
+  const humanAcctBars = sumDays(st.humanAcct, last7, HUMAN_ACCT_JA);
+  const worksDistBars = ["0", "1", "2-4", "5+"].map((k) => ({ label: WORKS_JA[k], value: ac?.worksDist?.[k] ?? 0 }));
   const platforms = Object.entries(st.platforms ?? {}).map(([k, v]) => ({ label: k, value: v }));
   const works = (st.worksTop ?? []).map((w) => ({ label: w.title || `#${w.id}`, value: w.count }));
   const updated = st.updatedAt?.seconds ? new Date(st.updatedAt.seconds * 1000).toLocaleString("ja-JP") : "—";
@@ -223,6 +254,40 @@ export default function AdminPage() {
             <Card label="アンケート回答" value={st.survey?.count ?? 0} sub={st.survey?.satisfactionAvg != null ? `満足度 ${st.survey.satisfactionAvg}` : undefined} />
             <Card label="本日のPV" value={st.pv?.[days[days.length - 1]] ?? 0} sub={`UV ${st.uv?.[days[days.length - 1]] ?? 0}`} />
           </div>
+
+          {/* アカウントと利用のしかた（2026-11-30〜） */}
+          <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
+            <h2 className="text-xs font-bold text-[#625B6E]">アカウントと利用のしかた</h2>
+            <p className="mt-1 text-[11px] text-[#625B6E]">
+              作品を登録すると、ログインしていない人にも「ゲスト」のアカウントが自動で作られます。「最後に使った日」は、ログインした状態でサイトを開いた日です（同じ端末・同じブラウザのときだけ。運営者自身のアカウントも含みます）。
+            </p>
+            {!ac ? (
+              <p className="mt-2 text-xs text-black/40">まだ集計されていません（Functions の配置後、3時間以内に出ます）。</p>
+            ) : (
+              <>
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <Card label="アカウント" value={ac.total ?? 0} sub={kindsText(ac.kinds)} />
+                  <Card label="1日以内に使った" value={total(ac.active?.d1)} sub={kindsText(ac.active?.d1)} />
+                  <Card label="7日以内に使った" value={total(ac.active?.d7)} sub={kindsText(ac.active?.d7)} />
+                  <Card label="30日以内に使った" value={total(ac.active?.d30)} sub={kindsText(ac.active?.d30)} />
+                  <Card label="作った日の後にも来た" value={total(ac.returned)} sub={kindsText(ac.returned)} />
+                  <Card label="作った日だけで来なくなった" value={total(ac.oneDay)} sub={kindsText(ac.oneDay)} />
+                </div>
+                <h2 className="mt-4 text-xs font-bold text-[#625B6E]">登録している作品の数（アカウントごと）</h2>
+                <div className="mt-2"><Bars data={worksDistBars} /></div>
+                <h2 className="mt-4 text-xs font-bold text-[#625B6E]">新しく作られたアカウント（過去14日）</h2>
+                <div className="mt-2"><Bars data={newAcctBars} /></div>
+                <h2 className="mt-4 text-xs font-bold text-[#625B6E]">その日にログインした状態で使ったアカウント（過去14日・2026年11月30日から記録）</h2>
+                <div className="mt-2"><Bars data={activeAcctBars} /></div>
+              </>
+            )}
+            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">読んだ訪問の内訳：アカウントの有無 × 初めてか（過去7日）</h2>
+            {humanAcctBars.length === 0 ? (
+              <p className="mt-2 text-xs text-black/40">まだデータがありません（Functions の配置後から記録）。</p>
+            ) : (
+              <div className="mt-2"><Bars data={humanAcctBars} /></div>
+            )}
+          </section>
 
           {/* アクセス数（PV/UV 過去14日） */}
           <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">

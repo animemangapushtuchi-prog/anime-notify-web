@@ -57,6 +57,20 @@ const pairs = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k
     console.log(`\n${name}（${list[0]}〜${list[list.length - 1]}）1日あたり：UV ${per((d) => s.uv?.[d] || 0)}｜検索から ${per(searchOf)}｜読んだ訪問 ${per((d) => (s.human?.[d]?.new || 0) + (s.human?.[d]?.back || 0))}｜うち再訪 ${per((d) => s.human?.[d]?.back || 0)}`);
   }
 
+  // アカウントの内訳（2026-11-30〜。Functions の computeStats が3時間ごとに作る）
+  const a = s.accounts;
+  if (a) {
+    const tot = (m) => Object.values(m || {}).reduce((x, y) => x + y, 0);
+    const show = (m) => `${tot(m)}（${pairs(m) || "-"}）`;
+    console.log(`\nアカウント ${show(a.kinds)}`);
+    console.log(`  最後に使ったのが 1日以内 ${show(a.active?.d1)}｜7日以内 ${show(a.active?.d7)}｜30日以内 ${show(a.active?.d30)}`);
+    console.log(`  作った日の後にも来た ${show(a.returned)}｜作った日だけ ${show(a.oneDay)}`);
+    console.log(`  登録作品の数 ${pairs(a.worksDist)}`);
+  }
+  const ha = {};
+  for (const d of days.slice(-7)) for (const [k, v] of Object.entries(s.humanAcct?.[d] || {})) ha[k] = (ha[k] || 0) + v;
+  if (Object.keys(ha).length) console.log(`\n読んだ訪問の内訳（過去7日。visitor=アカウントなし／guest=ゲスト／member=会員 × new=初めて／back=前にも）\n  ${pairs(ha)}`);
+
   // ページごとの数（2026-11-12〜）
   const tot = { land: {}, paths: {}, out: {} };
   for (const d of days.slice(-7)) {

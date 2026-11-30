@@ -6,7 +6,10 @@
 // - 個人を特定する情報やアドレスそのものは送らない（決まった分類名と「work:123」の形のページ名だけ）
 // - 2026-11-12〜：初めて来た人／前にも来た人の区別、「読んだ訪問」（画面を動かす・押す、または15秒とどまる）、
 //   配信サービスへ移動した回数、ページごとの数を足した。11/9 に巡回プログラムが474人ぶん数えられたため
-import { useEffect } from "react";
+// - 2026-11-30〜：「読んだ訪問」に、アカウントの種類（なし／ゲスト／会員）を付ける。登録した人がリピートしているのか、
+//   登録せずに使っているのかを見るため（送るのは種類の名前だけで、アカウントの ID は送らない）
+import { useEffect, useRef } from "react";
+import { useAuth } from "@/lib/auth";
 import { usePathname } from "next/navigation";
 import { canTrack, jstToday, pageKind, pathKey, refKindOf, send, serviceOfUrl, visitorKind } from "@/lib/track";
 
@@ -18,8 +21,19 @@ function getEntryRef(): string {
   return entryRef;
 }
 
+// アカウントの種類を計測用の3つにまとめる（未認証・旧IDのメールアカウントも会員に数える）
+function acctOf(t: string): "visitor" | "guest" | "member" {
+  return t === "visitor" ? "visitor" : t === "guest" ? "guest" : "member";
+}
+
 export default function PageView() {
   const path = usePathname();
+  const { accountType, loading } = useAuth();
+  // 「読んだ訪問」を送る時点の最新のログイン状態を読むため（ログインの確認が終わる前なら、終わってから送る）
+  const acct = useRef<{ type: string; loading: boolean }>({ type: accountType, loading });
+  useEffect(() => {
+    acct.current = { type: accountType, loading };
+  }, [accountType, loading]);
 
   // 表示のたびに送る
   useEffect(() => {
@@ -57,12 +71,20 @@ export default function PageView() {
         if (done) return;
         done = true;
         cleanup();
-        try {
-          store.setItem("humanDate", today);
-          send({ ev: "human", v: visitorKind(store, today), r: getEntryRef() });
-        } catch {
-          /* noop */
-        }
+        const go = (tries: number) => {
+          // ログインの確認が終わっていなければ少し待つ（最大5秒）
+          if (acct.current.loading && tries > 0) {
+            window.setTimeout(() => go(tries - 1), 500);
+            return;
+          }
+          try {
+            store.setItem("humanDate", today);
+            send({ ev: "human", v: visitorKind(store, today), r: getEntryRef(), a: acctOf(acct.current.type) });
+          } catch {
+            /* noop */
+          }
+        };
+        go(10);
       };
       const timer = window.setTimeout(() => {
         if (document.visibilityState === "visible") fire();

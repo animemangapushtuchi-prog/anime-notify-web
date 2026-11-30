@@ -425,6 +425,11 @@ cd $env:USERPROFILE\dev\anime-notify-web
   行動（`events`：reg＝作品登録、push＝通知オン、out＝配信サービスへ移動、filter＝絞り込み）、移動先のサービス（`outSvc`）、
   ページごとの数（`statsDaily/{日付}` の paths・land＝検索から来た人の入口・out）。名乗っている巡回プログラム（User-Agent）は数えない
 - 見る場所：管理画面 /admin、または `node scripts/read-stats.js [日数]`（直近7日とその前の7日の比較も出る）
+- **アカウントの利用状況（2026-11-30〜）**：computeStats が Firebase Auth の一覧（無料）から、種類（ゲスト＝作品登録で自動で作られる匿名／メール会員／未確認／旧ID）・
+  最後に使った日（lastRefreshTime）・作った日の後にも来たか・登録作品の数を数えて cache/stats の accounts・accountsNew・accountsActive に書く（Firestore の読み書きは増えない）。
+  「読んだ訪問」には a＝visitor/guest/member を付け、humanAcct（例 visitor_back）に数える。管理画面の「アカウントと利用のしかた」に出る。
+  2026-11-30 時点：50アカウント（ゲスト29・会員9・未確認12＝7月の初期）。ゲストは29のうち作った日の後に来たのは2だけ、31アカウントが登録1作品。
+  会員9のうち直近7日に使ったのは3（運営者を含む）。訪問者1日35〜40人に対し新しいアカウントは月15ほど
 - 受け口（Functions の pv と firestore.rules）は 2026-11-12 にシンさんが配置済み。本番への配置は Claude の権限では実行できないので、Functions を変えたときは
   `cd ..anime_notify_app; firebase deploy --only functions:pv,firestore:rules` をシンさんに頼む。`lib/track.ts` の `SERVER_READY` は true（受け口を古い版に戻すときだけ false）
 - Search Console は 2026-11-12 に Claude in Chrome で開けなかった（ページが開いた直後に戻される）。数字はサイト自身の計測で見る
