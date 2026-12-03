@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-11-25",
+ "checkedAt": "2026-12-04",
  "works": [
   {
    "id": 169579,
@@ -11,16 +11,6 @@
    "slot": "",
    "tv": "",
    "sourceUrl": "https://ansatsu-kizoku.jp/"
-  },
-  {
-   "id": 181951,
-   "title": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2期",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181951-jTcWy5CUkS7L.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "テレ東ほか",
-   "sourceUrl": "https://spice-and-wolf.com/"
   },
   {
    "id": 185697,
@@ -53,16 +43,6 @@
    "sourceUrl": "https://hirayasumi-anime.jp/"
   },
   {
-   "id": 198728,
-   "title": "風を継ぐもの",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198728-vuqIf9HHt6s7.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "毎週日曜 23:30〜",
-   "tv": "CBC/TBS系全国28局ネット（アガルアニメ）",
-   "sourceUrl": "https://kaze-tsugu.com/"
-  },
-  {
    "id": 199590,
    "title": "茉莉花官吏伝",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199590-gMBbisGLCZxa.png",
@@ -83,16 +63,6 @@
    "sourceUrl": "https://isshikisan-anime.com/"
   },
   {
-   "id": 204747,
-   "title": "ワンパンマン 第3期第2クール",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204747-INMrngH10Kwq.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://onepunchman-anime.net/onair/"
-  },
-  {
    "id": 206798,
    "title": "同居している剣聖の女師匠が可愛すぎて毎日幸せです",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206798-WBoAkt6k7sx9.png",
@@ -101,26 +71,6 @@
    "slot": "",
    "tv": "",
    "sourceUrl": "https://onnashisho.deregula.com/"
-  },
-  {
-   "id": 207782,
-   "title": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207782-wKac51K7adn3.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "TOKYO MX・BS日テレ・AT-X・CBCテレビほか",
-   "sourceUrl": "https://odebuakujo-anime.com/onair/"
-  },
-  {
-   "id": 209224,
-   "title": "ゲーム世界転生〈ダン活〉～ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする～",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209224-Q3pJqC9NA66l.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://dankatsu.com/"
   },
   {
    "id": 209980,
@@ -143,16 +93,6 @@
    "sourceUrl": "https://arafo-kenja.com/news/index00050000.html"
   },
   {
-   "id": 213052,
-   "title": "電撃デイジー",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213052-RzCXgG576ilW.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://dengeki-daisy.com/"
-  },
-  {
    "id": 213497,
    "title": "すだちの魔王城",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213497-bi5uWSWWtGmH.jpg",
@@ -161,6 +101,16 @@
    "slot": "",
    "tv": "TOKYO MX・MBS・BS11ほか",
    "sourceUrl": "https://www.sudachi-anime.com/"
+  },
+  {
+   "id": 213498,
+   "title": "鍋に弾丸を受けながら",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b213498-dwHdDfksyw8D.jpg",
+   "kind": "tv",
+   "start": "2027-01",
+   "slot": "",
+   "tv": "日本テレビ・読売テレビ・BS日テレ・AT-X",
+   "sourceUrl": "https://nabetama.asmik-ace.co.jp/news/news01/"
   },
   {
    "id": 213877,
@@ -223,6 +173,16 @@
    "sourceUrl": "https://sss-revival.com/"
   },
   {
+   "id": 217011,
+   "title": "猫と竜 第2期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217011-6mO4XKPf42rM.jpg",
+   "kind": "tv",
+   "start": "2027-01",
+   "slot": "",
+   "tv": "TOKYO MX・BS日テレ・読売テレビ・AT-X",
+   "sourceUrl": "https://nekoryuu-pr.com/"
+  },
+  {
    "id": 217070,
    "title": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第二幕",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217070-Muh7Kjw4RQsi.jpg",
@@ -251,6 +211,16 @@
    "slot": "金曜 25:00〜",
    "tv": "AT-X",
    "sourceUrl": "https://zom-ore.com/onair/"
+  },
+  {
+   "id": 207782,
+   "title": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207782-jmxrbTF1tLob.jpg",
+   "kind": "tv",
+   "start": "2027-01-01",
+   "slot": "毎週金曜 22:30〜（AT-X）",
+   "tv": "TOKYO MX・BS日テレ・AT-X・CBCテレビほか",
+   "sourceUrl": "https://odebuakujo-anime.com/onair/"
   },
   {
    "id": 186741,
@@ -293,13 +263,33 @@
    "sourceUrl": "https://animationid.com/haruandgen/"
   },
   {
+   "id": 188892,
+   "title": "黒岩メダカに私の可愛いが通じない 第2期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188892-Ri32v0CZDL3z.png",
+   "kind": "tv",
+   "start": "2027-01-05",
+   "slot": "火曜 24:00〜",
+   "tv": "テレ東系列",
+   "sourceUrl": "https://monaxmedaka.com/onair/"
+  },
+  {
+   "id": 213752,
+   "title": "マリッジトキシン 第2期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213752-UNsERPORVGfJ.jpg",
+   "kind": "tv",
+   "start": "2027-01-05",
+   "slot": "毎週火曜 23:00〜",
+   "tv": "カンテレ・フジテレビ系全国ネット（火アニバル!!）",
+   "sourceUrl": "https://www.marriagetoxin-anime.com/onair/index.html"
+  },
+  {
    "id": 217433,
    "title": "メラ×デス 死神と僕の異常な恋",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-FMRlzJZ64Yzw.jpg",
    "kind": "tv",
    "start": "2027-01-05",
-   "slot": "",
-   "tv": "TOKYO MXほか",
+   "slot": "毎週火曜 22:00〜",
+   "tv": "TOKYO MX含む地上波10局・BS11",
    "sourceUrl": "https://anime.monster-strike.com/meradeath/"
   },
   {
@@ -383,6 +373,36 @@
    "sourceUrl": "https://boukensha-license-anime.com/"
   },
   {
+   "id": 214055,
+   "title": "虎鶫　－ＴＳＵＧＵＭＩ　ＰＲＯＪＥＣＴ－",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214055-TiRmRTuElSJb.jpg",
+   "kind": "tv",
+   "start": "2027-01-07",
+   "slot": "毎週木曜 23:30〜",
+   "tv": "TOKYO MX・ABCテレビ・BS朝日・AT-X",
+   "sourceUrl": "https://toratsugumi.jp/"
+  },
+  {
+   "id": 219866,
+   "title": "異世界道楽に飽きたら",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219866-c3SfrQJC1B4c.png",
+   "kind": "tv",
+   "start": "2027-01-07",
+   "slot": "毎週木曜 24:00〜",
+   "tv": "tvkテレビ神奈川",
+   "sourceUrl": "https://isekai-douraku.aniplex.co.jp/news/?id=71831"
+  },
+  {
+   "id": 220422,
+   "title": "モブ顔令嬢～乙女ゲー世界の悪役令嬢に転生したのにどうしてこうなった～",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx220422-82UpI3c4CIPS.jpg",
+   "kind": "tv",
+   "start": "2027-01-07",
+   "slot": "毎週木曜 21:55〜",
+   "tv": "tvkテレビ神奈川",
+   "sourceUrl": "https://mobugao-reijo.aniplex.co.jp/news/?id=71787"
+  },
+  {
    "id": 186822,
    "title": "気になってる人が男じゃなかった",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186822-9zsR5NtOP0yJ.jpg",
@@ -453,6 +473,16 @@
    "sourceUrl": "https://www.yaiba-pr.com/"
   },
   {
+   "id": 204747,
+   "title": "ワンパンマン 第3期第2クール",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204747-INMrngH10Kwq.png",
+   "kind": "tv",
+   "start": "2027-01-09",
+   "slot": "毎週土曜 23:00〜",
+   "tv": "テレ東系列6局ネット",
+   "sourceUrl": "https://onepunchman-anime.net/onair/"
+  },
+  {
    "id": 207328,
    "title": "悠久の愚者アズリーの、賢者のすゝめ",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207328-IukfCTafnp3u.jpg",
@@ -461,6 +491,16 @@
    "slot": "毎週土曜 22:00〜",
    "tv": "",
    "sourceUrl": "https://asley-anime.com/onair/"
+  },
+  {
+   "id": 209224,
+   "title": "ゲーム世界転生〈ダン活〉～ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする～",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209224-Q3pJqC9NA66l.jpg",
+   "kind": "tv",
+   "start": "2027-01-09",
+   "slot": "毎週土曜 26:30〜（メ～テレ）",
+   "tv": "メ～テレ・TOKYO MX・ABCテレビ・AT-X",
+   "sourceUrl": "https://dankatsu.com/"
   },
   {
    "id": 210199,
@@ -481,6 +521,16 @@
    "slot": "毎週土曜 25:00〜",
    "tv": "TOKYO MX・BS11",
    "sourceUrl": "https://pentowappa-anime.com/"
+  },
+  {
+   "id": 213052,
+   "title": "電撃デイジー",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213052-RzCXgG576ilW.jpg",
+   "kind": "tv",
+   "start": "2027-01-09",
+   "slot": "毎週土曜 23:30〜",
+   "tv": "TOKYO MX・BS11・MBSほか",
+   "sourceUrl": "https://dengeki-daisy.com/news/?article_id=71801"
   },
   {
    "id": 213360,
@@ -523,6 +573,16 @@
    "sourceUrl": "https://mercedes-anime.com/news/post-87"
   },
   {
+   "id": 198728,
+   "title": "風を継ぐもの",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198728-vuqIf9HHt6s7.jpg",
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 23:30〜",
+   "tv": "CBC/TBS系全国28局ネット（アガルアニメ）",
+   "sourceUrl": "https://kaze-tsugu.com/"
+  },
+  {
    "id": 210157,
    "title": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx210157-imNeWrCSUsez.jpg",
@@ -541,6 +601,16 @@
    "slot": "毎週日曜 7:00〜",
    "tv": "テレ東系列6局ネット（アニもり！内）",
    "sourceUrl": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/onair/"
+  },
+  {
+   "id": 181951,
+   "title": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181951-jTcWy5CUkS7L.jpg",
+   "kind": "tv",
+   "start": "2027-01-13",
+   "slot": "毎週水曜 24:00〜",
+   "tv": "テレ東ほか",
+   "sourceUrl": "https://spice-and-wolf.com/"
   },
   {
    "id": 204363,
