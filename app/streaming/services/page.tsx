@@ -7,6 +7,7 @@ import { CATALOG_KEY } from "@/lib/seasonStreaming";
 import { seasonInfo } from "@/lib/season";
 import { STREAM_SERVICES, serviceNameOf } from "@/lib/streaming";
 import PageHeader from "@/components/PageHeader";
+import ServiceIcon, { serviceAccent } from "@/components/ServiceIcon";
 
 // 配信サービスから探す（2026-12 レイアウト改修で、上部メニュー「配信サービス」の行き先として追加）。
 // 今期の作品数（確認済みの配信データ）・人気アニメの早見表の作品数・月額（公式で確かめた金額）を並べ、
@@ -34,6 +35,7 @@ export default async function ServicesPage() {
     getPublishedEntries(CATALOG_KEY).catch(() => []),
   ]);
   const season = seasonInfo(seasonKey);
+  const seasonTotal = new Set(entries.map((e) => e.anilistId)).size;
   const seasonCount = new Map<string, Set<number>>();
   for (const e of entries) {
     if (!seasonCount.has(e.serviceKey)) seasonCount.set(e.serviceKey, new Set());
@@ -69,37 +71,66 @@ export default async function ServicesPage() {
         }
       />
 
-      <ul className="mt-6 border-t border-line">
-        {rows.map((r) => (
-          <li key={r.key} className="grid gap-x-6 gap-y-2 border-b border-line-soft py-4 sm:grid-cols-[220px_1fr_auto] sm:items-center">
-            <p className="text-[19px] font-bold text-ink">{r.name}</p>
-            <p className="flex flex-wrap gap-2 text-[14px]">
-              {r.season > 0 && (
-                <Link href={`/streaming/${season.key}/${r.key}`} className="rounded border border-[#414d60] px-2.5 py-1 text-ink transition hover:border-bell">
-                  {season.label} <span className="num font-bold">{r.season}</span>作品 ›
+      {/* サービスごとのカード：上にサービスの色の帯、今期の作品数は大きな数字と棒グラフ（今期の確認済み作品のうち何作品か） */}
+      <ul className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {rows.map((r) => {
+          const c = serviceAccent(r.key);
+          const pct = seasonTotal ? Math.round((r.season / seasonTotal) * 100) : 0;
+          return (
+            <li
+              key={r.key}
+              className="relative flex flex-col overflow-hidden rounded-xl border bg-panel p-5"
+              style={{ borderColor: `${c}40`, backgroundImage: `radial-gradient(120% 90% at 100% 0%, ${c}26 0%, transparent 55%)` }}
+            >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${c}, ${c}00)` }} />
+              <div className="flex items-center gap-3">
+                <ServiceIcon name={r.key} size={40} />
+                <h2 className="text-[20px] font-black leading-tight text-ink">{r.name}</h2>
+              </div>
+
+              {r.season > 0 ? (
+                <Link href={`/streaming/${season.key}/${r.key}`} className="group mt-5 block rounded-lg">
+                  <span className="text-[13px] text-ink-2">{season.label}</span>
+                  <span className="mt-0.5 flex items-baseline gap-1.5">
+                    <span className="num text-[40px] font-black leading-none" style={{ color: c }}>{r.season}</span>
+                    <span className="text-[14px] text-ink-2">/ {seasonTotal}作品</span>
+                    <span className="ml-auto text-[14px] font-bold text-ink group-hover:underline">一覧 ›</span>
+                  </span>
+                  <span aria-hidden="true" className="mt-2.5 block h-2 overflow-hidden rounded-full bg-[#2a3344]">
+                    <span className="block h-full rounded-full" style={{ width: `${pct}%`, background: `linear-gradient(90deg, ${c}99, ${c})`, boxShadow: `0 0 10px ${c}80` }} />
+                  </span>
                 </Link>
-              )}
-              {r.library > 0 && (
-                <Link href={`/streaming/library/${r.key}`} className="rounded border border-[#414d60] px-2.5 py-1 text-ink transition hover:border-bell">
-                  人気アニメ <span className="num font-bold">{r.library}</span>作品 ›
-                </Link>
-              )}
-            </p>
-            <p className="text-[13px] text-ink-2">
-              {r.price ? (
-                <>
-                  月額 <span className="num text-[15px] font-bold text-ink">{r.price.monthly.toLocaleString()}</span>円（{r.price.plan}・
-                  <a href={r.price.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
-                    {r.price.checkedAt.replaceAll("-", "/")}確認
-                  </a>
-                  ）
-                </>
               ) : (
-                "月額は確認中"
+                <p className="mt-5 text-[13px] text-ink-2">{season.label}の配信は確認できていません</p>
               )}
-            </p>
-          </li>
-        ))}
+
+              <div className="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t border-line-soft pt-4">
+                {r.library > 0 ? (
+                  <Link href={`/streaming/library/${r.key}`} className="text-[14px] text-ink hover:underline">
+                    人気アニメ <span className="num font-bold">{r.library}</span>作品 ›
+                  </Link>
+                ) : (
+                  <span />
+                )}
+                <p className="text-right text-[12px] text-ink-2">
+                  {r.price ? (
+                    <>
+                      月額 <span className="num text-[18px] font-black text-ink">{r.price.monthly.toLocaleString()}</span>円
+                      <span className="block">
+                        {r.price.plan}・
+                        <a href={r.price.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                          {r.price.checkedAt.replaceAll("-", "/")}確認
+                        </a>
+                      </span>
+                    </>
+                  ) : (
+                    "月額は確認中"
+                  )}
+                </p>
+              </div>
+            </li>
+          );
+        })}
       </ul>
 
       <div className="mt-8 flex flex-wrap gap-2 text-sm font-bold">

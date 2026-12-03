@@ -40,6 +40,7 @@ export default function PageHeader({
       <div className="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="min-w-0 max-w-3xl">
           <h1 className="text-[26px] font-black leading-[1.3] tracking-[0.03em] text-ink sm:text-[32px]">{title}</h1>
+          <span aria-hidden="true" className="mt-2.5 block h-1 w-14 rounded-full bg-[linear-gradient(90deg,#FFCA74,#FF8FB8)]" />
           {desc && <div className="mt-3 text-sm leading-relaxed text-ink-2">{desc}</div>}
         </div>
         {aside}

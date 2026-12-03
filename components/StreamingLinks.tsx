@@ -19,7 +19,7 @@ import {
   publicSearchUrl,
   searchTitle,
 } from "@/lib/streaming";
-import ServiceIcon from "@/components/ServiceIcon";
+import ServiceIcon, { serviceAccent } from "@/components/ServiceIcon";
 import Link from "next/link";
 import { currentSeasonKey, seasonInfo } from "@/lib/season";
 import { AVAILABILITY_JA, weeklyLabel, type PublicEntry } from "@/lib/seasonStreaming";
@@ -121,6 +121,9 @@ export default function StreamingLinks({
               // 作品ページのリンクが無ければ、そのサービス内の検索結果へ（ログイン無しで検索できると確かめたサービスだけ）
               const search = s.url ? null : publicSearchUrl(s.key, title);
               const href = s.url ?? search;
+              // サービスの色で左に線と淡い光（ロゴではなく色だけ）
+              const c = serviceAccent(s.key);
+              const tint = { boxShadow: `inset 3px 0 0 ${c}`, backgroundImage: `linear-gradient(90deg, ${c}1F, transparent 60%)` };
               const inner = (
                 <>
                   <ServiceIcon name={s.name} size={22} />
@@ -175,12 +178,13 @@ export default function StreamingLinks({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={search ? `${s.name}で「${searchTitle(title)}」を検索` : `${s.name}で見る`}
-                      className="flex items-center gap-3 rounded-xl bg-panel px-3 py-2 transition hover:bg-amber-wash"
+                      style={tint}
+                      className="flex items-center gap-3 rounded-xl bg-panel px-3 py-2 transition hover:brightness-125"
                     >
                       {inner}
                     </a>
                   ) : (
-                    <div className="flex items-center gap-3 rounded-xl bg-panel px-3 py-2">{inner}</div>
+                    <div style={tint} className="flex items-center gap-3 rounded-xl bg-panel px-3 py-2">{inner}</div>
                   )}
                 </li>
               );

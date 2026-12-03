@@ -78,3 +78,26 @@ export default function ServiceIcon({ name, size = 20 }: { name: string; size?: 
     </span>
   );
 }
+
+// 暗い紺の背景の上で使う「サービスの色」（2026-12）。各社のイメージ色をもとに、暗い背景（#161C29）でも見える明るさに選び直した色。
+// 線・点・棒グラフ・淡い塗りに使う（ロゴではない）。どれも背景とのコントラスト比 4 以上
+const ACCENT: Record<string, string> = {
+  "d-anime": "#FF7A2F",
+  abema: "#34D06A",
+  netflix: "#FF4B55",
+  "prime-video": "#3EA6FF",
+  "u-next": "#8C9CFF",
+  hulu: "#5CF0B0",
+  fod: "#29C5E6",
+  "dmm-tv": "#DADFE8",
+  lemino: "#FF5FAE",
+  telasa: "#B98CFF",
+  "disney-plus": "#7AA2FF",
+  "anime-times": "#F2C230",
+  niconico: "#C9CED8",
+  "bandai-channel": "#FF6B7A",
+  youtube: "#FF4B4B",
+};
+export function serviceAccent(nameOrKey: string): string {
+  return ACCENT[serviceDef(nameOrKey).key] ?? "#FFCA74";
+}

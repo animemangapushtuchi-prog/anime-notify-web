@@ -20,6 +20,12 @@ import { getTonight, lateNightTime, type Tonight } from "@/lib/tonight";
 import { getSeasonWorks } from "@/lib/animeListServer";
 import { startLabel } from "@/lib/animeList";
 import { OG_IMAGE } from "@/lib/seo";
+import { serviceAccent } from "@/components/ServiceIcon";
+
+// 節の見出しの前に付ける色の印（節ごとに色を変えて、画面に色の変化をつける）
+function Mark({ color }: { color: string }) {
+  return <span aria-hidden="true" className="mr-2.5 inline-block h-[0.9em] w-[5px] translate-y-[0.08em] rounded-full" style={{ backgroundColor: color, boxShadow: `0 0 10px ${color}99` }} />;
+}
 
 // ISR：1時間ごとに再生成
 export const revalidate = 3600;
@@ -83,6 +89,7 @@ export default async function HomePage() {
           <aside aria-labelledby="tonight-h">
             <div className="mb-5 flex items-baseline justify-between gap-2">
               <h2 id="tonight-h" className="text-[24px] font-black tracking-[0.035em] text-ink">
+                <Mark color="#FFCA74" />
                 {tonight.label === "今夜" ? "今夜の放送" : "今日これからの放送"}
               </h2>
               {tonight.dateLabel && <span className="num text-[14px] text-ink-2">{jaDate(tonight.dateLabel)}</span>}
@@ -120,25 +127,37 @@ export default async function HomePage() {
 
             {season && services.length > 0 && (
               <section aria-labelledby="svc-h" className="mt-8">
-                <h2 id="svc-h" className="mb-4 text-[21px] font-black text-ink">サービス別に探す</h2>
-                <ul className="flex flex-wrap gap-2">
-                  {services.slice(0, SERVICE_CHIPS).map((s) => (
-                    <li key={s.key}>
-                      <Link
-                        href={`/streaming/${season.key}/${s.key}`}
-                        className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#4a5261] px-[11px] py-1.5 text-[14px] text-[#e0e3ea] transition hover:border-bell hover:text-ink"
-                      >
-                        {s.name}
-                        <span className="num text-[12px] text-ink-2">{s.count}</span>
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link href="/streaming/services" className="inline-flex items-center rounded-[5px] px-2 py-1.5 text-[14px] text-ink-2 hover:text-ink hover:underline">
-                      すべてのサービス ›
-                    </Link>
-                  </li>
+                <h2 id="svc-h" className="mb-1 text-[21px] font-black text-ink">
+                  <Mark color="#5CF0B0" />
+                  サービス別に探す
+                </h2>
+                <p className="mb-3 text-[12px] text-ink-2">{season.label}の配信作品数（アニミル！が確認した分）</p>
+                <ul className="grid gap-1">
+                  {services.slice(0, SERVICE_CHIPS).map((s) => {
+                    const c = serviceAccent(s.key);
+                    const max = services[0].count;
+                    return (
+                      <li key={s.key}>
+                        <Link
+                          href={`/streaming/${season.key}/${s.key}`}
+                          className="group grid grid-cols-[132px_minmax(0,1fr)_30px] items-center gap-2.5 rounded-md px-1.5 py-1.5 transition hover:bg-panel"
+                        >
+                          <span className="truncate text-[14px] text-[#e0e3ea] group-hover:text-ink">{s.name}</span>
+                          <span aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-[#252e3d]">
+                            <span
+                              className="block h-full rounded-full transition-[filter] group-hover:brightness-125"
+                              style={{ width: `${Math.max(6, Math.round((s.count / max) * 100))}%`, background: `linear-gradient(90deg, ${c}88, ${c})` }}
+                            />
+                          </span>
+                          <span className="num text-right text-[13px] text-ink-2">{s.count}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
+                <p className="mt-2 text-right text-[14px]">
+                  <Link href="/streaming/services" className="text-ink-2 hover:text-ink hover:underline">すべてのサービス ›</Link>
+                </p>
               </section>
             )}
           </aside>
@@ -147,18 +166,29 @@ export default async function HomePage() {
           {featured.length > 0 && (
             <section aria-labelledby="featured-h">
               <div className="mb-5 flex items-baseline justify-between gap-2">
-                <h2 id="featured-h" className="text-[24px] font-black tracking-[0.035em] text-ink">今期の注目作品</h2>
+                <h2 id="featured-h" className="text-[24px] font-black tracking-[0.035em] text-ink">
+                  <Mark color="#FF8FB8" />
+                  今期の注目作品
+                </h2>
                 <Link href="/streaming" className="whitespace-nowrap text-[14px] text-ink-2 hover:text-ink hover:underline">
                   {season ? `${season.label.replace(/^\d+年/, "")}一覧へ` : "今期のアニメ一覧へ"}　›
                 </Link>
               </div>
               <ul className="grid grid-cols-2 gap-x-[15px] gap-y-6 sm:grid-cols-4">
-                {featured.map((a) => {
+                {featured.map((a, i) => {
                   const w = byId.get(a.id);
                   return (
                     <li key={a.id}>
-                      <Link href={`/work/${a.id}`} className="group block">
+                      <Link href={`/work/${a.id}`} className="group relative block">
                         <Cover src={a.coverUrl} className="transition group-hover:brightness-110" />
+                        {/* 人気の順位（AniList の今期の人気順） */}
+                        <span
+                          aria-label={`人気${i + 1}位`}
+                          className="num absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-br-lg text-[18px] font-black text-night"
+                          style={{ background: ["#FFCA74", "#FF8FB8", "#8C9CFF", "#5CF0B0"][i] }}
+                        >
+                          {i + 1}
+                        </span>
                         <h3 className="mt-3 text-[17px] font-bold leading-snug tracking-[0.01em] [overflow-wrap:anywhere] group-hover:text-bell sm:text-[20px]">
                           {a.title}
                         </h3>
@@ -183,18 +213,25 @@ export default async function HomePage() {
         {articles.length > 0 && (
           <section aria-labelledby="articles-h" className="mt-10 border-t border-line pt-5">
             <div className="mb-3 flex items-baseline justify-between gap-2">
-              <h2 id="articles-h" className="text-[21px] font-black text-ink">記事</h2>
+              <h2 id="articles-h" className="text-[21px] font-black text-ink">
+                <Mark color="#8C9CFF" />
+                記事
+              </h2>
               <Link href="/osusume" className="text-[14px] text-ink-2 hover:text-ink hover:underline">すべての記事 ›</Link>
             </div>
             <ul className="grid gap-2.5">
               {articles.map((o) => (
                 <li key={o.slug}>
                   <Link href={`/osusume/${o.slug}`} className="group flex items-center gap-[19px] rounded-[5px] bg-panel py-3.5 pl-3.5 pr-5 transition hover:bg-panel-2">
-                    <span aria-hidden="true" className="hidden h-[76px] w-[100px] flex-none flex-col justify-center gap-1 rounded bg-[#293747] px-[22px] sm:flex">
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-[76px] w-[100px] flex-none flex-col justify-center gap-1 rounded px-[22px] sm:flex"
+                      style={{ background: `linear-gradient(135deg, ${o.thumb?.color ?? "#3a4a5e"}, #1c2432)` }}
+                    >
                       {[32, 43, 25, 32].map((n, i) => (
                         <span key={i} className="flex items-center gap-1">
-                          <span className="h-1 w-2.5 bg-[#e6b86d]" />
-                          <span className="h-1 bg-[#7c90a2]" style={{ width: n }} />
+                          <span className="h-1 w-2.5 bg-white/90" />
+                          <span className="h-1 bg-white/45" style={{ width: n }} />
                         </span>
                       ))}
                     </span>

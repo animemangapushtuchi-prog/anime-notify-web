@@ -92,7 +92,9 @@ export default function SiteHeader() {
   );
 
   return (
-    <header className="border-b border-line-soft bg-paper">
+    <header className="relative border-b border-line-soft bg-paper">
+      {/* ヘッダーの下に細い色の線（琥珀 → 桃 → 青 → 緑） */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-[2px] bg-[linear-gradient(90deg,#FFCA74,#FF8FB8_35%,#8C9CFF_65%,#5CF0B0)] opacity-80" />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 xl:px-[52px]">
         <div className="flex min-h-[64px] items-center gap-4 py-2 xl:min-h-[82px] xl:gap-6">
           <Logo />

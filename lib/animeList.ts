@@ -100,3 +100,11 @@ export function rankServices(list: ListService[], preferred: Set<string> = new S
 }
 
 export { serviceNameOf };
+
+// 季節の色（暗い背景で読める明るさ）。一覧の「2026年 秋アニメ」などに使う
+export const SEASON_COLOR: Record<string, string> = {
+  winter: "#9CCBFF",
+  spring: "#FFA8CB",
+  summer: "#74E0AE",
+  fall: "#FFB27A",
+};

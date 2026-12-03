@@ -13,7 +13,9 @@ import { useAuth } from "@/lib/auth";
 import { getUserPrefs, isSubscribedService } from "@/lib/subscriptions";
 import { publicSearchUrl, searchTitle, STREAM_SERVICES } from "@/lib/streaming";
 import { trackEvent } from "@/lib/track";
+import { serviceAccent } from "@/components/ServiceIcon";
 import {
+  SEASON_COLOR,
   SEASON_ORDER,
   SORTS,
   periodLabel,
@@ -136,8 +138,42 @@ export default function AnimeList({
 
   return (
     <div>
+      {/* 配信サービスで絞る（サービスの色の札。もう一度押すと解除） */}
+      {serviceFilter && services.length > 1 && (
+        <div role="group" aria-label="配信サービスで絞り込む" className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          <button
+            type="button"
+            aria-pressed={!f.svc}
+            onClick={() => update({ svc: "" })}
+            className={`flex-none rounded-full border px-3.5 py-1.5 text-[14px] font-bold transition ${
+              !f.svc ? "border-bell bg-bell text-night" : "border-[#4a5261] text-[#e0e3ea] hover:border-bell"
+            }`}
+          >
+            すべて <span className="num text-[12px] font-normal opacity-80">{works.length}</span>
+          </button>
+          {services.map((sv) => {
+            const c = serviceAccent(sv.key);
+            const on = f.svc === sv.key;
+            return (
+              <button
+                key={sv.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => update({ svc: on ? "" : sv.key })}
+                style={on ? { borderColor: c, backgroundColor: `${c}2E`, boxShadow: `0 0 0 1px ${c} inset` } : { borderColor: `${c}55` }}
+                className="flex flex-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-[14px] text-[#e7eaf0] transition hover:brightness-125"
+              >
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: c, boxShadow: `0 0 8px ${c}99` }} />
+                {sv.name}
+                <span className="num text-[12px] text-ink-2">{sv.count}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* 絞り込み・並べ替え */}
-      <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-3 border-y border-line py-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5">
+      <div className={`${serviceFilter && services.length > 1 ? "mt-4" : "mt-6"} grid grid-cols-2 gap-x-3 gap-y-3 border-y border-line py-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5`}>
         {yearSeason && (
           <>
             <label className={label}>
@@ -159,19 +195,6 @@ export default function AnimeList({
               </select>
             </label>
           </>
-        )}
-        {serviceFilter && services.length > 1 && (
-          <label className={label}>
-            配信サービス
-            <select value={f.svc} onChange={(e) => update({ svc: e.target.value })} className={select}>
-              <option value="">すべて</option>
-              {services.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.name}（{s.count}）
-                </option>
-              ))}
-            </select>
-          </label>
         )}
         {dayFilter && (
           <label className={label}>
@@ -268,8 +291,10 @@ function ServiceChip({ s, title }: { s: ListService; title: string }) {
   const search = s.url ? null : publicSearchUrl(s.key, title);
   const href = s.url ?? search;
   const marks = [s.exclusive && "独占", s.fastest && "最速", s.rental && "レンタル"].filter(Boolean) as string[];
+  const c = serviceAccent(s.key);
   const inner = (
     <>
+      <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full" style={{ backgroundColor: c }} />
       {name}
       {s.url && <span aria-hidden="true" className="text-[10px] text-ink-2">↗</span>}
       {marks.map((m) => (
@@ -279,20 +304,22 @@ function ServiceChip({ s, title }: { s: ListService; title: string }) {
       ))}
     </>
   );
-  const cls = "inline-flex items-center gap-1 rounded border border-[#414d60] px-[7px] py-0.5 text-[12px] leading-[1.5] text-[#e0e5ed]";
+  const cls = "inline-flex items-center gap-1 rounded border px-[7px] py-0.5 text-[12px] leading-[1.5] text-[#e7eaf0]";
+  const style = { borderColor: `${c}66`, backgroundColor: `${c}14` };
   return href ? (
     <a
+      style={style}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       title={search ? `${name}で「${searchTitle(title)}」を検索` : `${name}の作品ページ`}
       aria-label={search ? `${name}で「${searchTitle(title)}」を検索（新しいタブ）` : `${name}で「${title}」を見る（新しいタブ）${marks.length ? `・${marks.join("・")}` : ""}`}
-      className={`${cls} transition hover:border-bell hover:text-ink`}
+      className={`${cls} transition hover:brightness-125`}
     >
       {inner}
     </a>
   ) : (
-    <span className={cls}>{inner}</span>
+    <span style={style} className={cls}>{inner}</span>
   );
 }
 
@@ -324,7 +351,12 @@ export function AnimeRow({
         <Cover src={w.cover} />
       </Link>
       <div className="flex min-w-0 flex-col items-start py-0.5">
-        {period && <p className="text-[13px] tracking-[0.05em] text-period">{period}</p>}
+        {period && (
+          <p className="flex items-center gap-1.5 text-[13px] tracking-[0.05em] text-period" style={w.season && !w.movie ? { color: SEASON_COLOR[w.season] } : undefined}>
+            <span aria-hidden="true" className="h-2 w-2 rotate-45 rounded-[1px] bg-current" />
+            {period}
+          </p>
+        )}
         <h3 className="mb-3 mt-1.5 text-[19px] font-bold leading-[1.4] [overflow-wrap:anywhere] min-[551px]:text-[22px] min-[1180px]:text-[20px]">
           <Link href={`/work/${w.id}`} className="hover:text-bell hover:underline">
             {w.title}
