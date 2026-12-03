@@ -12,6 +12,7 @@ import { serviceAccent } from "@/components/ServiceIcon";
 import { DAY_JA, groupByDay, metaLine, type MakerWork } from "@/lib/watchTable";
 import { renderWatchTable, type ImageFormat } from "@/lib/watchTableImage";
 import { trackEvent } from "@/lib/track";
+import CalendarSubscribe from "@/components/CalendarSubscribe";
 
 type Props = {
   seasonKey: string;
@@ -306,6 +307,7 @@ export default function WatchTableMaker({ seasonLabel, seasonName, seasonTag, se
               </button>
             </div>
             {note && <p className="mt-2 text-[13px] text-bell">{note}</p>}
+            <CalendarSubscribe ids={[...picked]} title="選んだ作品をカレンダーにも入れる" className="mt-4" />
             <p className="mt-3 text-[12px] leading-relaxed text-ink-2">
               曜日・時刻は公式サイトで確かめたテレビ放送の枠（無いときは配信の曜日・時刻）です。放送局や地域でずれることがあります。
               配信先と月額は<Link href="/streaming/planner" className="underline underline-offset-2">サブスク診断</Link>と同じく、確認済みの情報だけで計算しています。

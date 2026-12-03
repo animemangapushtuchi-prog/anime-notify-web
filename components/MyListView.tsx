@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth";
 import { getWorks, removeWork, type Work } from "@/lib/works";
+import CalendarSubscribe from "@/components/CalendarSubscribe";
 import Mascot from "@/components/Mascot";
 import { NotifyMock, SampleFrame, SampleWorks, StartButtons } from "@/components/Preview";
 import { soonNotice } from "@/lib/animeList";
@@ -147,6 +148,14 @@ export default function MyListView({ preview }: { preview: PreviewEntry[] }) {
             </li>
           ))}
         </ul>
+      )}
+      {works && works.length > 0 && (
+        <CalendarSubscribe
+          ids={works.map((w) => w.id)}
+          title="マイリストの作品をカレンダーに入れる"
+          note="放送・配信の曜日と時刻が分かっている作品だけが、毎週の予定としてスマホのカレンダーに入ります。登録したあとにマイリストへ作品を足したときは、もう一度このボタンから登録してください。"
+          className="mt-8"
+        />
       )}
     </main>
   );

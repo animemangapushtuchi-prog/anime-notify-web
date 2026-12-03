@@ -24,6 +24,9 @@ import AffiliateLinks from "@/components/AffiliateLinks";
 import { GuestOnly, NotifyMock, SampleFrame } from "@/components/Preview";
 import { soonNotice, streamNotice } from "@/lib/animeList";
 import { serviceNameOf } from "@/lib/streaming";
+import CalendarSubscribe from "@/components/CalendarSubscribe";
+import { calendarWorks } from "@/lib/watchTableServer";
+import { DAY_JA } from "@/lib/watchTable";
 
 // ISR：1時間ごとに再生成
 export const revalidate = 3600;
@@ -166,6 +169,10 @@ export default async function WorkPage({
   const streamProgs = matchPrograms(d.title, streamSched.programs);
   const altNames = pickAltNames(d.title, d.synonyms);
   const plan = scheduledWork(d.id);
+  // カレンダー登録：曜日・時刻と、日付まで分かる開始日があるときだけ（公式で確かめたテレビの枠か、確認済みの配信）
+  const calWork = (await calendarWorks().catch(() => [])).find(
+    (w) => w.id === d.id && w.day != null && !!w.time && /^\d{4}-\d{2}-\d{2}$/.test(w.start ?? "")
+  );
   const faq = [
     ...(plan ? [{ q: `「${d.title}」はいつから${plan.kind === "movie" ? "公開" : "放送"}されますか？`, a: `${planLine(d.title, plan)}（公式サイトで${plan.checkedAt.replaceAll("-", "/")}に確認）` }] : []),
     ...workFaq(
@@ -310,6 +317,14 @@ export default async function WorkPage({
                 }}
               />
             </div>
+            {calWork && (
+              <CalendarSubscribe
+                ids={[d.id]}
+                title="放送日をカレンダーに入れる"
+                note={`毎週${DAY_JA[calWork.day!]}曜 ${calWork.time}${calWork.where ? `（${calWork.via === "stream" ? "配信：" : ""}${calWork.where}）` : ""}が、毎週の予定としてスマホのカレンダーに入ります。アプリもログインもいりません。`}
+                className="mt-4 max-w-2xl"
+              />
+            )}
             {mock && (
             <GuestOnly>
               <SampleFrame className="mt-5 max-w-md" caption="登録すると、こんな通知が届きます（スマホ・パソコンのブラウザ）">
