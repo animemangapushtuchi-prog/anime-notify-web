@@ -24,9 +24,9 @@ import AffiliateLinks from "@/components/AffiliateLinks";
 import { GuestOnly, NotifyMock, SampleFrame } from "@/components/Preview";
 import { soonNotice, streamNotice } from "@/lib/animeList";
 import { serviceNameOf } from "@/lib/streaming";
-import CalendarSubscribe from "@/components/CalendarSubscribe";
-import { calendarWorks } from "@/lib/watchTableServer";
-import { DAY_JA } from "@/lib/watchTable";
+import { CalendarAdd } from "@/components/CalendarSubscribe";
+import { workEvent } from "@/lib/calendarServer";
+import { googleAddUrl } from "@/lib/calendarIcs";
 
 // ISR：1時間ごとに再生成
 export const revalidate = 3600;
@@ -150,6 +150,22 @@ export async function generateMetadata({
   };
 }
 
+const WD_CAL = ["日", "月", "火", "水", "木", "金", "土"];
+// 「毎週水曜 23:00（TOKYO MX）から、最終話（第12話）まで12回分を、いつものカレンダーに追加します。」
+function calNote(ev: NonNullable<Awaited<ReturnType<typeof workEvent>>>): string {
+  const e = ev.first;
+  // 深夜0〜4時台は、サイトのほかの場所と同じく前日の「24〜28時」で書く
+  const late = e.minutes < 300;
+  const day = new Date(e.date.getTime() - (late ? 86400000 : 0));
+  const min = e.minutes + (late ? 1440 : 0);
+  const md = `${day.getUTCMonth() + 1}/${day.getUTCDate()}（${WD_CAL[day.getUTCDay()]}）`;
+  const time = `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
+  const where = e.where ? `・${e.via === "stream" ? "配信：" : ""}${e.where}` : "";
+  const from = ev.fromEp != null ? `第${ev.fromEp}話 ` : "";
+  const span = ev.count > 1 ? `から毎週${ev.count}回分` : "の1回分";
+  return `${from}${md} ${time}${where} ${span}を、いつものカレンダーに予定として追加します。新しいカレンダーは増えません。`;
+}
+
 export default async function WorkPage({
   params,
 }: {
@@ -169,10 +185,8 @@ export default async function WorkPage({
   const streamProgs = matchPrograms(d.title, streamSched.programs);
   const altNames = pickAltNames(d.title, d.synonyms);
   const plan = scheduledWork(d.id);
-  // カレンダー登録：曜日・時刻と、日付まで分かる開始日があるときだけ（公式で確かめたテレビの枠か、確認済みの配信）
-  const calWork = (await calendarWorks().catch(() => [])).find(
-    (w) => w.id === d.id && w.day != null && !!w.time && /^\d{4}-\d{2}-\d{2}$/.test(w.start ?? "")
-  );
+  // カレンダーに追加：放送中ならしょぼいカレンダーの次回の放送、放送前なら公式サイトで確かめた開始日と枠から（lib/calendarServer.ts）
+  const calEv = d.type === "映画" ? null : await workEvent(d.id, d.title, d.episodes ?? null).catch(() => null);
   const faq = [
     ...(plan ? [{ q: `「${d.title}」はいつから${plan.kind === "movie" ? "公開" : "放送"}されますか？`, a: `${planLine(d.title, plan)}（公式サイトで${plan.checkedAt.replaceAll("-", "/")}に確認）` }] : []),
     ...workFaq(
@@ -317,11 +331,18 @@ export default async function WorkPage({
                 }}
               />
             </div>
-            {calWork && (
-              <CalendarSubscribe
-                ids={[d.id]}
-                title="放送日をカレンダーに入れる"
-                note={`毎週${DAY_JA[calWork.day!]}曜 ${calWork.time}${calWork.where ? `（${calWork.via === "stream" ? "配信：" : ""}${calWork.where}）` : ""}が、毎週の予定としてスマホのカレンダーに入ります。アプリもログインもいりません。`}
+            {calEv && (
+              <CalendarAdd
+                google={googleAddUrl(calEv)}
+                icsPath={`/cal/add/${d.id}`}
+                note={calNote(calEv)}
+                foot={
+                  calEv.source === "syobocal"
+                    ? "日時はしょぼいカレンダーの番組表（全局のうち最初の放送）から毎週の予定として入れます。休止・特番・放送局による違いは反映されません。"
+                    : calEv.guessedCount
+                      ? `日時は公式サイトで確かめた枠です。話数がまだ発表されていないので、${calEv.count}回分（1クール）入れます。`
+                      : "日時は公式サイトで確かめた枠です。休止・特番・放送局による違いは反映されません。"
+                }
                 className="mt-4 max-w-2xl"
               />
             )}

@@ -12,7 +12,7 @@ import Logo from "./Logo";
 import ProfileMenu from "./ProfileMenu";
 
 export const NAV = [
-  { href: "/streaming/weekly", label: "今夜の放送", match: (p: string) => p.startsWith("/streaming/weekly") },
+  { href: "/streaming/weekly", label: "放送スケジュール", match: (p: string) => p.startsWith("/streaming/weekly") },
   {
     href: "/streaming",
     label: "今期のアニメ",
@@ -22,8 +22,9 @@ export const NAV = [
   {
     href: "/streaming/services",
     label: "配信サービス",
-    match: (p: string) => /^\/streaming\/(services|library|planner)(\/|$)/.test(p),
+    match: (p: string) => /^\/streaming\/(services|library)(\/|$)/.test(p),
   },
+  { href: "/streaming/planner", label: "サブスク診断", match: (p: string) => p.startsWith("/streaming/planner") },
   { href: "/osusume", label: "記事", match: (p: string) => p.startsWith("/osusume") },
 ];
 

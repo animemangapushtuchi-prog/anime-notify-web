@@ -16,7 +16,7 @@ import { listOsusume } from "@/lib/osusume";
 import { latestSeasonKeyWithData, getPublishedEntries } from "@/lib/seasonStreamingServer";
 import { adjacentSeasonKey, currentSeasonKey, seasonInfo } from "@/lib/season";
 import { seasonSchedule } from "@/lib/upcoming";
-import ShichohyoBanner from "@/components/ShichohyoBanner";
+import ToolCards from "@/components/ToolCards";
 import { serviceNameOf, STREAM_SERVICES } from "@/lib/streaming";
 import { getTonight, lateNightTime, type Tonight } from "@/lib/tonight";
 import { getSeasonWorks } from "@/lib/animeListServer";
@@ -88,6 +88,11 @@ export default async function HomePage() {
       <h1 className="sr-only">アニミル！ アニメの放送・配信を、見逃さない。今夜の放送と今期のアニメの配信先</h1>
 
       <div className={`${WRAP} pt-7 lg:pt-10`}>
+        {/* 便利な道具（放送スケジュール・視聴表メーカー・サブスク診断）。見つけにくいという指摘で最上段に（2026-12-04） */}
+        <ToolCards
+          seasonLabel={seasonSchedule(adjacentSeasonKey(currentSeasonKey(), 1)) ? seasonInfo(adjacentSeasonKey(currentSeasonKey(), 1)).label : season?.label ?? "今期アニメ"}
+          className="mb-9"
+        />
         <div className="grid gap-10 lg:grid-cols-[352px_minmax(0,1fr)] lg:gap-[52px]">
           {/* 左：今夜の放送＋サービス別に探す */}
           <aside aria-labelledby="tonight-h">
@@ -213,11 +218,6 @@ export default async function HomePage() {
           )}
         </div>
 
-        {/* 視聴表メーカーの入口（来期の放送予定があれば来期、無ければ今期） */}
-        <ShichohyoBanner
-          label={seasonSchedule(adjacentSeasonKey(currentSeasonKey(), 1)) ? seasonInfo(adjacentSeasonKey(currentSeasonKey(), 1)).label : season?.label ?? "今期アニメ"}
-          className="mt-10"
-        />
 
         {/* 下段：記事 */}
         {articles.length > 0 && (

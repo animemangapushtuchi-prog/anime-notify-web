@@ -78,7 +78,53 @@ export function occurrences(w: MakerWork, nowMs: number): CalEvent[] {
   return out;
 }
 
-export function buildIcs(works: MakerWork[], nowMs: number): string {
+const TIMEZONE = [
+  "BEGIN:VTIMEZONE",
+  "TZID:Asia/Tokyo",
+  "BEGIN:STANDARD",
+  "DTSTART:19700101T000000",
+  "TZOFFSETFROM:+0900",
+  "TZOFFSETTO:+0900",
+  "TZNAME:JST",
+  "END:STANDARD",
+  "END:VTIMEZONE",
+];
+
+const SOURCE_NOTE = {
+  official: "日時は公式サイトで確かめたものです。放送局・地域・特番などで変わることがあります。",
+  syobocal: "日時はしょぼいカレンダーの番組表（全局のうち最初の放送）です。休止・特番で変わることがあります。",
+};
+
+function eventLines(e: CalEvent, now: string, source: keyof typeof SOURCE_NOTE, rrule?: string): string[] {
+  const where = e.where ? `${e.via === "stream" ? "配信：" : ""}${e.where}` : "";
+  const desc = [
+    `${e.title}${where ? `（${where}）` : ""}`,
+    `${SITE}/work/${e.id}`,
+    SOURCE_NOTE[source],
+    "アニミル！で作った予定です。",
+  ].join("\n");
+  return [
+    "BEGIN:VEVENT",
+    `UID:${e.id}-${stamp(e.date, 0).slice(0, 8)}${rrule ? "-weekly" : ""}@animiru.com`,
+    `DTSTAMP:${now}`,
+    `DTSTART;TZID=Asia/Tokyo:${stamp(e.date, e.minutes)}`,
+    ...(rrule ? [rrule] : []),
+    "DURATION:PT30M",
+    `SUMMARY:${esc(e.title)}`,
+    ...(where ? [`LOCATION:${esc(where)}`] : []),
+    `DESCRIPTION:${esc(desc)}`,
+    `URL:${SITE}/work/${e.id}`,
+    "TRANSP:TRANSPARENT",
+    "END:VEVENT",
+  ];
+}
+
+// 購読用（マイリスト・視聴表）。works＝公式の枠から毎週分を作る作品、programs＝番組表の実際の放送（放送中の作品）
+export function buildIcs(
+  works: MakerWork[],
+  nowMs: number,
+  opts: { name?: string; programs?: CalEvent[] } = {}
+): string {
   const now = utcStamp(nowMs);
   const lines = [
     "BEGIN:VCALENDAR",
@@ -86,50 +132,112 @@ export function buildIcs(works: MakerWork[], nowMs: number): string {
     "PRODID:-//Animiru//Watch schedule//JA",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    "X-WR-CALNAME:アニミル！ 視聴予定",
+    `X-WR-CALNAME:${esc(opts.name ?? "アニミル！ 視聴予定")}`,
     "X-WR-TIMEZONE:Asia/Tokyo",
     "REFRESH-INTERVAL;VALUE=DURATION:PT6H",
     "X-PUBLISHED-TTL:PT6H",
-    "BEGIN:VTIMEZONE",
-    "TZID:Asia/Tokyo",
-    "BEGIN:STANDARD",
-    "DTSTART:19700101T000000",
-    "TZOFFSETFROM:+0900",
-    "TZOFFSETTO:+0900",
-    "TZNAME:JST",
-    "END:STANDARD",
-    "END:VTIMEZONE",
+    ...TIMEZONE,
   ];
-  for (const w of works) {
-    for (const e of occurrences(w, nowMs)) {
-      const where = e.where ? `${e.via === "stream" ? "配信：" : ""}${e.where}` : "";
-      const desc = [
-        `${e.title}${where ? `（${where}）` : ""}`,
-        `${SITE}/work/${e.id}`,
-        "日時は公式サイトで確かめたものです。放送局・地域・特番などで変わることがあります。",
-        "アニミル！で作った予定です。",
-      ].join("\n");
-      lines.push(
-        "BEGIN:VEVENT",
-        `UID:${e.id}-${stamp(e.date, 0).slice(0, 8)}@animiru.com`,
-        `DTSTAMP:${now}`,
-        `DTSTART;TZID=Asia/Tokyo:${stamp(e.date, e.minutes)}`,
-        "DURATION:PT30M",
-        `SUMMARY:${esc(e.title)}`,
-        ...(where ? [`LOCATION:${esc(where)}`] : []),
-        `DESCRIPTION:${esc(desc)}`,
-        `URL:${SITE}/work/${e.id}`,
-        "TRANSP:TRANSPARENT",
-        "END:VEVENT"
-      );
-    }
-  }
+  for (const w of works) for (const e of occurrences(w, nowMs)) lines.push(...eventLines(e, now, "official"));
+  for (const e of opts.programs ?? []) lines.push(...eventLines(e, now, "syobocal"));
   lines.push("END:VCALENDAR");
   return lines.map(fold).join("\r\n") + "\r\n";
 }
 
+// ---- 作品ページの「カレンダーに追加」（購読ではなく、いつものカレンダーに毎週の予定を1つ足す） ----
+// 購読にすると作品ごとに新しいカレンダーが増えてしまう（2026-12-04 シンさんの指摘）ため、作品ページは1回きりの追加にした。
+// 日時の元は2つだけ：
+//   1. 放送中の作品：しょぼいカレンダーの次回の放送（全局のうち最初）。話数が分かれば最終話まで毎週、分からなければ次回の1回だけ
+//   2. 放送前の作品：公式サイトで確かめた開始日と枠。話数が未発表なら12回（1クール）と画面に書いて入れる
+export type WorkEvent = {
+  first: CalEvent; // 最初の回
+  count: number; // 何回分（毎週）
+  source: keyof typeof SOURCE_NOTE;
+  fromEp: number | null; // 最初の回の話数（分かるとき）
+  guessedCount: boolean; // 話数が未発表で12回にしたか
+};
+
+export const DEFAULT_COUNT = 12;
+
+// UNIX 秒 → JST の暦の日付と、その日の分
+export function eventAt(id: number, title: string, sec: number, where: string, via: MakerWork["via"]): CalEvent {
+  const ms = sec * 1000;
+  const d = new Date(ms + JST);
+  return { id, title, date: jstDate(ms), minutes: d.getUTCHours() * 60 + d.getUTCMinutes(), where, via };
+}
+
+export function planWorkEvent(args: {
+  id: number;
+  title: string;
+  episodes: number | null;
+  next: { st: number; ch: string; count: number | null } | null; // しょぼいカレンダーの次回の放送
+  official: MakerWork | null; // 公式の開始日と枠
+  nowMs: number;
+}): WorkEvent | null {
+  const { id, title, episodes, next, official, nowMs } = args;
+  if (next && next.st * 1000 > nowMs) {
+    const known = episodes != null && next.count != null;
+    const count = known ? Math.max(1, episodes! - next.count! + 1) : 1;
+    return { first: eventAt(id, title, next.st, next.ch, "tv"), count, source: "syobocal", fromEp: next.count, guessedCount: false };
+  }
+  if (official && official.day != null && official.time && /^\d{4}-\d{2}-\d{2}$/.test(official.start ?? "")) {
+    const [h, m] = official.time.split(":").map(Number);
+    const minutes = h * 60 + m;
+    const [y, mo, d] = official.start!.split("-").map(Number);
+    const start = Date.UTC(y, mo - 1, d);
+    const firstDay = start + (((official.day - new Date(start).getUTCDay()) + 7) % 7) * DAY;
+    const total = episodes ?? DEFAULT_COUNT;
+    // 過ぎた回は飛ばす（その回の放送時刻を過ぎたら）
+    let k = 0;
+    while (k < total && firstDay + k * 7 * DAY + minutes * 60000 - JST <= nowMs) k++;
+    if (k >= total) return null;
+    return {
+      first: { id, title, date: new Date(firstDay + k * 7 * DAY), minutes, where: official.where, via: official.via },
+      count: total - k,
+      source: "official",
+      fromEp: k + 1,
+      guessedCount: episodes == null,
+    };
+  }
+  return null;
+}
+
+// iPhone・Mac 用：毎週の予定1つ（RRULE）だけのファイル。開くと「カレンダーに追加」が出る（購読ではない）
+export function buildWorkIcs(ev: WorkEvent, nowMs: number): string {
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Animiru//Add to calendar//JA",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    ...TIMEZONE,
+    ...eventLines(ev.first, utcStamp(nowMs), ev.source, ev.count > 1 ? `RRULE:FREQ=WEEKLY;COUNT=${ev.count}` : undefined),
+    "END:VCALENDAR",
+  ];
+  return lines.map(fold).join("\r\n") + "\r\n";
+}
+
+// Google カレンダー用：予定の作成画面を開くアドレス（いつものカレンダーに入る）
+export function googleAddUrl(ev: WorkEvent): string {
+  const e = ev.first;
+  const where = e.where ? `${e.via === "stream" ? "配信：" : ""}${e.where}` : "";
+  const q = new URLSearchParams({
+    action: "TEMPLATE",
+    text: e.title,
+    dates: `${stamp(e.date, e.minutes)}/${stamp(e.date, e.minutes + 30)}`,
+    ctz: "Asia/Tokyo",
+    details: `${SITE}/work/${e.id}\n${SOURCE_NOTE[ev.source]}`,
+    ...(where ? { location: where } : {}),
+    ...(ev.count > 1 ? { recur: `RRULE:FREQ=WEEKLY;COUNT=${ev.count}` } : {}),
+  });
+  return `https://calendar.google.com/calendar/render?${q.toString()}`;
+}
+
 // カレンダーのアドレス（同じ作品の組なら同じアドレスになるよう、番号順に並べる）
-export function calendarPath(ids: number[]): string {
+export type CalendarKind = "mylist" | "table";
+export const CALENDAR_NAME: Record<CalendarKind, string> = { mylist: "アニミル！ マイリスト", table: "アニミル！ 視聴表" };
+
+export function calendarPath(ids: number[], kind: CalendarKind = "mylist"): string {
   const list = [...new Set(ids)].filter((n) => Number.isInteger(n) && n > 0).sort((a, b) => a - b).slice(0, 60);
-  return `/cal/anime.ics?w=${list.join(",")}`;
+  return `/cal/anime.ics?n=${kind}&w=${list.join(",")}`;
 }

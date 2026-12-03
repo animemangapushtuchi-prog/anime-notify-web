@@ -132,7 +132,7 @@ Firebase は従量課金（Blaze）で、予算アラートは月1,000円。無�
 - **配色は暗い紺**：背景 #161C29・文字 #F3F4F8・補足 #C0C7D4・罫線 #404958、見せ場は琥珀色 #FFCA74。
   `app/globals.css` のトークン名はそのまま（`paper`＝背景、`ink`＝文字 のように**名前と色の明暗が逆**になっている点に注意）。新しく `panel` `panel-2` `line-soft` `period`（放送年・季節の文字）を足した。
   上の「2026-10 デザイン刷新」の色の説明（紙の背景・アンバー）は古い。ロゴは白い「アニミル」＋赤い「！」だけ
-- **上部メニュー**（`components/SiteHeader.tsx` の NAV）：今夜の放送(/streaming/weekly)・今期のアニメ(/streaming)・過去のアニメ(/streaming/archive)・配信サービス(/streaming/services)・記事(/osusume)。検索欄は /search?q= へ。マイリスト・カレンダー・通知・設定は右上のアカウントメニュー
+- **上部メニュー**（`components/SiteHeader.tsx` の NAV）：放送スケジュール(/streaming/weekly)・今期のアニメ(/streaming)・過去のアニメ(/streaming/archive)・配信サービス(/streaming/services)・サブスク診断(/streaming/planner)・記事(/osusume)（2026-12-04 に「見つけにくい」との指摘で、名前を「今夜の放送」から変え、サブスク診断を足した。トップの最上段にも放送スケジュール・視聴表メーカー・サブスク診断の入口）。検索欄は /search?q= へ。マイリスト・カレンダー・通知・設定は右上のアカウントメニュー
 - **トップ**（`app/page.tsx`）：左に今夜の放送（`components/DotClock.tsx` の琥珀色のドット時計。25:30 表記）とサービス別、右に今期の注目作品（縦表紙4枚）、下に記事
 - **作品一覧の共通部品 `components/AnimeList.tsx`**：今期・サービス別・過去のアニメ・検索で使う。表紙は横5：縦7、罫線区切り、1180px以上3列／961px以上2列／それ以下1列。
   絞り込み（放送年・季節・配信サービス・曜日・契約中のサービス）と並べ替え（新しい順・古い順・作品名順）はアドレスの ?year=&season=&svc=&day=&sort= に残るので、作品ページから戻っても元に戻る。
@@ -153,7 +153,7 @@ Firebase は従量課金（Blaze）で、予算アラートは月1,000円。無�
 
 ```
 app/
-  page.tsx                 トップ（今夜の放送＋サービス別＋今期の注目4作品＋記事。マイリストは components/MyListHome.tsx）
+  page.tsx                 トップ（便利な道具3つ（components/ToolCards.tsx）＋今夜の放送＋サービス別＋今期の注目4作品＋記事。マイリストは components/MyListHome.tsx）
   work/[id]/page.tsx       作品詳細（SSR, revalidate 3600）
   streaming/               今期配信一覧（/streaming → データがある最新シーズンへredirect）
     [seasonKey]/page.tsx
@@ -327,12 +327,15 @@ docs/HANDOFF.md            このファイル
 - 計測：ev=mk（画像を作った）・ev=share（共有・保存した）。Functions の PV_EVENTS に足したので、**Functions の pv を配置するまで数は記録されない**。X から来た人は refs の x で見る
 - 作品の一覧は `lib/watchTableServer.ts`（makerSeason・makerWorks。カレンダー登録と共用）
 
-**カレンダー登録（/cal/anime.ics?w=作品番号,…、2026-12-04〜。案3）**：選んだ作品の放送・配信の予定を、iPhone・Google カレンダーなどに「購読」で入れる。アプリもログインも不要で、日時が変わればカレンダーが読み直したときに直る。
-- ボタンは `components/CalendarSubscribe.tsx`（webcal:// ／ Google カレンダーの `calendar/render?cid=` ／ アドレスをコピー）。置き場所：作品ページの「通知を受け取る」の下（日時が分かる作品だけ）、マイリストの下、視聴表メーカーの画像の画面
-- 中身は `lib/calendarIcs.ts`。作品と日時は視聴表メーカーと同じ（calendarWorks＝来期＋データがある最新の季節）。**開始日が日付まで分かり、曜日・時刻がある作品だけ**。24:30 は翌日 0:30 に直す
-- 最終回の日付は分からないので、予定は今日の7日前〜**8週間先**だけ作り、読み直すたびに延びる。**初回から13週を過ぎた分は作らない**（2クール目を推測しない）
-- 窓口は Vercel の配信網に6時間置く（s-maxage=21600）。作品の組ごとにアドレスが1つ（番号順に並べる）。Firestore の読み取りは30分使い回し版だけなので、購読者が増えても増えない
-- 計測：ev=cal（ボタンを押した）。Functions の PV_EVENTS に足した（**pv の配置が必要**）
+**カレンダー（2026-12-04〜。案3）**：2種類ある（`lib/calendarIcs.ts`・`lib/calendarServer.ts`・`components/CalendarSubscribe.tsx`）
+- **作品ページ「カレンダーに追加」（CalendarAdd）**：購読ではなく、いつものカレンダーに**毎週の予定を1つ**足す。最初は購読にしたが、作品ごとに「アニミル！ 視聴予定」というカレンダーが増えてしまった（シンさんの指摘）ので変えた。
+  Google は予定の作成画面（`calendar/render?action=TEMPLATE&recur=RRULE:FREQ=WEEKLY;COUNT=n`）、iPhone・Mac は `/cal/add/{作品番号}`（RRULE 付きの予定1つの .ics。開くと「追加」が出る）。
+  日時の元：放送中＝しょぼいカレンダーの次回の放送（全局のうち最初）から、話数が分かれば最終話まで／分からなければ次回の1回だけ。放送前＝公式サイトで確かめた開始日と枠から、話数が未発表なら12回（画面に明記）。映画は出さない
+- **マイリスト・視聴表の「購読」（CalendarSubscribe、/cal/anime.ics?n=mylist|table&w=…）**：カレンダーが1つ増える（名前は「アニミル！ マイリスト」「アニミル！ 視聴表」）。公式の開始日と枠がある作品は今日の7日前〜8週間先（初回から13週まで）を毎週分、
+  それ以外（放送中の作品）は番組表の実際の放送（約1週間先まで）だけ。読み直すたびに延びる
+- 番組表から作るときは再放送を除く（`programsOf`：話数の無い番組、新しい話より後に流れる古い話、最新話より2話以上古い話は入れない。薬屋のひとりごとで再放送の第56話が混ざったため）
+- 窓口は Vercel の配信網に6時間置く。読むのは30分使い回しの番組表・配信データと AniList だけで、Firestore の読み取りは使う人が増えても増えない
+- 計測：ev=cal（ボタンを押した）
 
 **サブスク診断（/streaming/planner、2026-11-03〜）**：見たい作品を選ぶと、全部見るのにいちばん安い組み合わせと月額を計算する。選んだ作品はアドレスの ?w= に入るのでそのまま共有できる（保存はしない）。ページ本体に「1社・2社・3社で最多の組み合わせ」「全部見るときの最安」「料金表」がHTMLで入る。
 - 料金は `content/service-prices.json`。**料金が変わったらここだけ直す**（値上げが多い：2026年に dアニメ・ABEMA・Lemino・Hulu・FOD が改定）。Hulu 1,320円・Lemino 1,540円・FOD 1,320円は比較サイトより新しい。バンダイチャンネルは料金を確かめられなかったので計算に入れていない
