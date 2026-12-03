@@ -15,6 +15,7 @@ import { publicSearchUrl, searchTitle, STREAM_SERVICES } from "@/lib/streaming";
 import { trackEvent } from "@/lib/track";
 import { serviceAccent } from "@/components/ServiceIcon";
 import {
+  FAMOUS_SERVICES,
   SEASON_COLOR,
   SEASON_ORDER,
   SORTS,
@@ -129,6 +130,13 @@ export default function AnimeList({
     return sortWorks(list, f.sort);
   }, [works, f, subKeys]);
 
+  // 札は有名な6社を先に（作品数の多い順）。残りは「その他」を押すと出る。選んでいるサービスは常に見せる
+  const [moreSvc, setMoreSvc] = useState(false);
+  const famous = services.filter((sv) => FAMOUS_SERVICES.includes(sv.key));
+  const others = services.filter((sv) => !FAMOUS_SERVICES.includes(sv.key));
+  const shownSvc = moreSvc ? services : [...famous, ...others.filter((sv) => sv.key === f.svc)];
+  const hiddenSvc = services.length - shownSvc.length;
+
   const filtering = !!(f.year || f.season || f.svc || f.day || f.mine);
   const preferred = new Set([lockedService, f.svc].filter((x): x is string => !!x));
 
@@ -151,7 +159,7 @@ export default function AnimeList({
           >
             すべて <span className="num text-[12px] font-normal opacity-80">{works.length}</span>
           </button>
-          {services.map((sv) => {
+          {shownSvc.map((sv) => {
             const c = serviceAccent(sv.key);
             const on = f.svc === sv.key;
             return (
@@ -169,6 +177,19 @@ export default function AnimeList({
               </button>
             );
           })}
+          {others.length > 0 && (
+            <button
+              type="button"
+              aria-expanded={moreSvc}
+              onClick={() => setMoreSvc((v) => !v)}
+              className="flex flex-none items-center gap-1 rounded-full border border-dashed border-[#5a6475] px-3 py-1.5 text-[14px] text-ink-2 transition hover:border-bell hover:text-ink"
+            >
+              {moreSvc ? "閉じる" : `その他 ${hiddenSvc}社`}
+              <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition ${moreSvc ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M2.5 4.5 6 8l3.5-3.5" />
+              </svg>
+            </button>
+          )}
         </div>
       )}
 

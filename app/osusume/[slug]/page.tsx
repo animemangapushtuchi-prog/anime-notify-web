@@ -336,7 +336,7 @@ export default async function OsusumeDetail({
                                 />
                               )}
                             </span>
-                            <span className="mt-1 line-clamp-2 block text-[11px] font-bold leading-snug text-ink">
+                            <span className="mt-1 line-clamp-2 text-[11px] font-bold leading-snug text-ink">
                               {b.title}
                             </span>
                           </Link>

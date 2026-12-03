@@ -8,6 +8,8 @@ import { seasonInfo } from "@/lib/season";
 import { STREAM_SERVICES, publicSearchUrl } from "@/lib/streaming";
 import { getWeekly, type WeeklyDay } from "@/lib/weekly";
 import PageHeader from "@/components/PageHeader";
+import { GuestCallout } from "@/components/Preview";
+import { getPreviewSchedule } from "@/lib/previewSchedule";
 import ServiceIcon from "@/components/ServiceIcon";
 import Mascot from "@/components/Mascot";
 import MyServicesFilter from "@/components/MyServicesFilter";
@@ -32,6 +34,7 @@ const sortServices = (list: PublicEntry[]) =>
 
 export default async function WeeklyPage() {
   const seasonKey = await latestSeasonKeyWithData().catch(() => "");
+  const preview = await getPreviewSchedule(1).catch(() => []);
   const [entries, seasonWorks] = await Promise.all([
     seasonKey ? getPublishedEntries(seasonKey).catch(() => []) : Promise.resolve([] as PublicEntry[]),
     fetchSeasonPopular().catch(() => []),
@@ -66,7 +69,7 @@ export default async function WeeklyPage() {
                 key={d.date}
                 href={`#day-${i}`}
                 className={`flex-none rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                  d.isToday ? "bg-ink text-paper" : "border border-line bg-panel text-ink-2 hover:border-amber hover:text-ink"
+                  d.isToday ? "bg-bell text-night" : "border border-line text-ink-2 hover:border-bell hover:text-ink"
                 }`}
               >
                 {d.isToday ? `今日 ${d.label}` : d.label}
@@ -76,6 +79,8 @@ export default async function WeeklyPage() {
           </nav>
         )}
       </PageHeader>
+
+      <GuestCallout entry={preview[0]} />
 
       {total === 0 ? (
         <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-line bg-panel p-10 text-center text-sm text-ink-2">

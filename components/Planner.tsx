@@ -94,7 +94,7 @@ export default function Planner({ works, prices }: { works: PlanWork[]; prices: 
                       <span aria-hidden="true" className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-amber-deep text-xs font-black text-white">✓</span>
                     )}
                   </span>
-                  <span className="line-clamp-2 block px-1.5 py-1 text-[11px] font-bold leading-snug text-ink">{w.title}</span>
+                  <span className="line-clamp-2 px-1.5 py-1 text-[11px] font-bold leading-snug text-ink">{w.title}</span>
                 </button>
               </li>
             );

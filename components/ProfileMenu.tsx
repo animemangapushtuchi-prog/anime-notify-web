@@ -82,7 +82,7 @@ export default function ProfileMenu() {
               マイリスト
             </Link>
             <Link href="/calendar" onClick={close} className="block px-4 py-2 text-sm text-ink hover:bg-panel-2">
-              放送カレンダー
+              マイカレンダー
             </Link>
             <Link href="/notifications" onClick={close} className="block px-4 py-2 text-sm text-ink hover:bg-panel-2">
               通知

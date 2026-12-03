@@ -108,3 +108,34 @@ export const SEASON_COLOR: Record<string, string> = {
   summer: "#74E0AE",
   fall: "#FFB27A",
 };
+
+// 絞り込みの札で最初から並べる「よく知られた配信サービス」（残りは「その他」にたたむ）
+export const FAMOUS_SERVICES = ["u-next", "d-anime", "abema", "prime-video", "netflix", "dmm-tv"];
+
+const SLOT_WD = ["日", "月", "火", "水", "木", "金", "土"];
+// 「12/5（土）23:00」。0〜4時台は前日の「24〜28時」で表す（番組表の慣習）
+export function slotLabel(at: number): string {
+  const d = new Date((at + 9 * 3600) * 1000);
+  let h = d.getUTCHours();
+  let dd = d;
+  if (h < 5) {
+    h += 24;
+    dd = new Date(d.getTime() - 86400000);
+  }
+  return `${dd.getUTCMonth() + 1}/${dd.getUTCDate()}（${SLOT_WD[dd.getUTCDay()]}）${h}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+}
+
+
+// 通知の見本の文面。実際の通知（別リポジトリ functions/index.js の notifyBcSoon・配信開始の通知）と同じ書き方にそろえる
+function jstHHMM(at: number): string {
+  const d = new Date((at + 9 * 3600) * 1000);
+  let h = d.getUTCHours();
+  if (h < 5) h += 24;
+  return `${h}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+}
+export function soonNotice(title: string, at: number, ep: number | null, ch: string): { title: string; body: string } {
+  return { title: "まもなく放送", body: `⏰ まもなく放送：${title} ${ep != null ? `第${ep}話 ` : ""}${jstHHMM(at)}〜 ${ch}` };
+}
+export function streamNotice(title: string, serviceName: string): { title: string; body: string } {
+  return { title: "アニメ新着情報", body: `▶ ${title}:${serviceName}で配信が始まりました` };
+}

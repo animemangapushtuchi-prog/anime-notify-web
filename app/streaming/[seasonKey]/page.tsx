@@ -14,6 +14,8 @@ import AnimeList from "@/components/AnimeList";
 import { getSeasonWorks, getUpcomingWorks } from "@/lib/animeListServer";
 import Mascot from "@/components/Mascot";
 import PageHeader from "@/components/PageHeader";
+import { GuestCallout } from "@/components/Preview";
+import { getPreviewSchedule } from "@/lib/previewSchedule";
 import UpcomingStarts from "@/components/UpcomingStarts";
 import AdSlot from "@/components/AdSlot";
 
@@ -60,6 +62,7 @@ export default async function SeasonStreamingPage({ params }: Props) {
   const { seasonKey } = await params;
   const info = servableSeason(seasonKey);
   if (!info) notFound();
+  const preview = await getPreviewSchedule(1).catch(() => []);
 
   const [entries, meta] = await Promise.all([
     loadEntries(info.key),
@@ -131,8 +134,8 @@ export default async function SeasonStreamingPage({ params }: Props) {
             <span />
           )}
           <span className="flex flex-wrap justify-center gap-2">
-            <Link href="/streaming/weekly" className="rounded-full bg-ink px-3.5 py-1.5 text-paper transition hover:bg-amber">今週の放送・配信スケジュール ›</Link>
-            <Link href="/streaming/planner" className="rounded-full bg-ink px-3.5 py-1.5 text-paper transition hover:bg-amber">見たい作品からサブスク診断 ›</Link>
+            <Link href="/streaming/weekly" className="rounded-full border border-line px-3.5 py-1.5 text-ink transition hover:border-bell hover:text-bell">今週の放送・配信スケジュール ›</Link>
+            <Link href="/streaming/planner" className="rounded-full border border-line px-3.5 py-1.5 text-ink transition hover:border-bell hover:text-bell">見たい作品からサブスク診断 ›</Link>
           </span>
           {hasNext ? (
             <Link href={`/streaming/${next.key}`} className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">{next.label} →</Link>
@@ -141,6 +144,8 @@ export default async function SeasonStreamingPage({ params }: Props) {
           )}
         </nav>
       </PageHeader>
+
+      <GuestCallout entry={preview[0]} />
 
       {upcoming ? (
         <p className="mt-6 rounded-md bg-amber-wash px-4 py-3 text-sm leading-relaxed text-ink">

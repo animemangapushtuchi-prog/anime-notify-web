@@ -78,6 +78,12 @@ html {
   scroll-padding-top: 16px;
   color-scheme: dark;
 }
+@media (min-width: 1024px) {
+  /* PC はヘッダーを上に固定しているので、ページ内リンクの行き先がヘッダーに隠れないようにする */
+  html {
+    scroll-padding-top: 150px;
+  }
+}
 
 body {
   background: var(--color-paper);

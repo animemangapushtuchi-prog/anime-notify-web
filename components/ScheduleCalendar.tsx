@@ -15,6 +15,7 @@ export type AiringEntry = {
 };
 
 const WD = ["日", "月", "火", "水", "木", "金", "土"];
+const NAV_BTN = "flex h-8 w-8 items-center justify-center rounded-full border border-line text-[18px] leading-none text-ink transition hover:border-bell hover:text-bell";
 const jst = (at: number) => new Date((at + 9 * 3600) * 1000);
 const two = (n: number) => String(n).padStart(2, "0");
 const hhmm = (at: number) => {
@@ -85,16 +86,15 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
 
   return (
     <div>
-      {/* 週/月 切り替え */}
-      <div className="flex gap-2">
+      {/* 週/月 切り替え（2026-12：ひとつながりの切り替えボタンに） */}
+      <div role="group" aria-label="表示の切り替え" className="inline-flex rounded-full border border-line p-0.5">
         {(["week", "month"] as const).map((m) => (
           <button
             key={m}
             type="button"
+            aria-pressed={mode === m}
             onClick={() => setMode(m)}
-            className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-              mode === m ? "bg-amber-deep text-white" : "bg-amber-soft text-amber"
-            }`}
+            className={`rounded-full px-4 py-1 text-[13px] font-bold transition ${mode === m ? "bg-bell text-night" : "text-ink-2 hover:text-ink"}`}
           >
             {m === "week" ? "週" : "月"}
           </button>
@@ -110,30 +110,51 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
       {mode === "week" ? (
         <div className="mt-3">
           <div className="flex items-center justify-between">
-            <button onClick={() => setWeekOffset((v) => v - 1)} className="px-3 py-1 text-sm font-bold text-amber">◀</button>
-            <span className="text-sm font-bold text-ink">
+            <button type="button" aria-label="前の週" onClick={() => setWeekOffset((v) => v - 1)} className={NAV_BTN}>‹</button>
+            <span className="text-[15px] font-bold text-ink">
               {weekOffset === 0 ? "今週" : `${weekDays[0].getMonth() + 1}/${weekDays[0].getDate()} の週`}
             </span>
-            <button onClick={() => setWeekOffset((v) => v + 1)} className="px-3 py-1 text-sm font-bold text-amber">▶</button>
+            <button type="button" aria-label="次の週" onClick={() => setWeekOffset((v) => v + 1)} className={NAV_BTN}>›</button>
           </div>
-          <div className="mt-2 space-y-2">
+          {/* スマホは日ごとに縦に、広い画面は7列のカレンダーに */}
+          <div className="mt-3 grid gap-2 md:grid-cols-7 md:gap-1.5">
             {weekDays.map((d) => {
               const list = byWeekday[d.getDay()];
               const today = d.toDateString() === now.toDateString();
+              const wd = d.getDay();
+              const wdColor = wd === 0 ? "text-[#FF8FB8]" : wd === 6 ? "text-[#9CCBFF]" : "text-ink-2";
               return (
                 <div
                   key={d.toISOString()}
-                  className={`rounded-2xl border p-3 ${today ? "border-amber/40 bg-amber-wash" : "border-line bg-panel"}`}
+                  className={`rounded-xl border p-2.5 md:min-h-[180px] ${
+                    today ? "border-bell/60 bg-[#ffca74]/[0.06] shadow-[0_0_0_1px_rgba(255,202,116,0.25)_inset]" : "border-line-soft bg-panel/60"
+                  } ${list.length === 0 ? "max-md:py-1.5" : ""}`}
                 >
-                  <p className="text-xs font-bold text-ink-2">
-                    {d.getMonth() + 1}/{d.getDate()}（{WD[d.getDay()]}）{today ? " ・今日" : ""}
+                  <p className="flex items-baseline gap-1.5 md:flex-col md:items-start md:gap-0">
+                    <span className={`text-[12px] font-bold ${wdColor}`}>{WD[wd]}</span>
+                    <span className={`num text-[15px] font-black md:text-[20px] ${today ? "text-bell" : "text-ink"}`}>
+                      {d.getMonth() + 1}/{d.getDate()}
+                    </span>
+                    {today && <span className="rounded-full bg-bell px-1.5 text-[10px] font-black text-night md:mt-0.5">今日</span>}
+                    {list.length === 0 && <span className="ml-auto text-[11px] text-ink-2/70 md:ml-0 md:mt-2">予定なし</span>}
                   </p>
-                  {list.length === 0 ? (
-                    <p className="mt-1 text-[11px] text-ink-2">予定なし</p>
-                  ) : (
-                    <div className="mt-1 divide-y divide-line">
+                  {list.length > 0 && (
+                    <div className="mt-1.5 grid gap-1.5">
                       {list.map((e) => (
-                        <EntryRow key={e.id} e={e} />
+                        <Link key={e.id} href={`/work/${e.id}`} className="group flex gap-2 rounded-lg p-1 transition hover:bg-panel-2 md:flex-col md:gap-1">
+                          {e.cover && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={e.cover} alt="" className="h-12 w-[34px] flex-none rounded object-cover md:hidden" />
+                          )}
+                          <span className="min-w-0">
+                            <span className="num block text-[12px] font-bold text-bell">{hhmm(e.at)}</span>
+                            <span className="line-clamp-2 text-[13px] font-bold leading-snug text-ink group-hover:text-bell md:text-[12px]">{e.title}</span>
+                            <span className="block text-[11px] text-ink-2">
+                              {e.station}
+                              {e.ep != null ? ` 第${e.ep}話` : ""}
+                            </span>
+                          </span>
+                        </Link>
                       ))}
                     </div>
                   )}
@@ -145,9 +166,9 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
       ) : (
         <div className="mt-3">
           <div className="flex items-center justify-between">
-            <button onClick={() => { setMonthOffset((v) => v - 1); setSelDay(-1); }} className="px-3 py-1 text-sm font-bold text-amber">◀</button>
+            <button type="button" aria-label="前の月" onClick={() => { setMonthOffset((v) => v - 1); setSelDay(-1); }} className={NAV_BTN}>‹</button>
             <span className="text-sm font-bold text-ink">{mYear}年{mMonth + 1}月</span>
-            <button onClick={() => { setMonthOffset((v) => v + 1); setSelDay(-1); }} className="px-3 py-1 text-sm font-bold text-amber">▶</button>
+            <button type="button" aria-label="次の月" onClick={() => { setMonthOffset((v) => v + 1); setSelDay(-1); }} className={NAV_BTN}>›</button>
           </div>
           <p className="mt-1 text-center text-[10px] text-ink-2">
             作品画像を押すと詳細を開けます

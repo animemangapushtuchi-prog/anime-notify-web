@@ -21,6 +21,9 @@ import StreamingLinks from "@/components/StreamingLinks";
 import NextBroadcast from "@/components/NextBroadcast";
 import AdSlot from "@/components/AdSlot";
 import AffiliateLinks from "@/components/AffiliateLinks";
+import { GuestOnly, NotifyMock, SampleFrame } from "@/components/Preview";
+import { soonNotice, streamNotice } from "@/lib/animeList";
+import { serviceNameOf } from "@/lib/streaming";
 
 // ISR：1時間ごとに再生成
 export const revalidate = 3600;
@@ -175,6 +178,13 @@ export default async function WorkPage({
   const season = servableSeason(seasonKeyFromLabel(d.seasonLabel) ?? "");
   const seasonServices = season ? orderServices(confirmed).slice(0, 3) : [];
   const showTv = d.status !== "放送終了" && d.status !== "中止";
+  // 未ログインの人に見せる「通知の見本」。この作品の実際の次回放送か、確認済みの配信先から作る（推測の日付は入れない）
+  const firstSvc = orderServices(confirmed)[0];
+  const mock = nextProg
+    ? soonNotice(d.title, nextProg.st, nextProg.count, nextProg.ch)
+    : firstSvc
+      ? streamNotice(d.title, serviceNameOf(firstSvc.serviceKey))
+      : null;
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 pb-6 sm:px-6 xl:px-[52px]">
@@ -300,6 +310,13 @@ export default async function WorkPage({
                 }}
               />
             </div>
+            {mock && (
+            <GuestOnly>
+              <SampleFrame className="mt-5 max-w-md" caption="登録すると、こんな通知が届きます（スマホ・パソコンのブラウザ）">
+                <NotifyMock title={mock.title} body={mock.body} />
+              </SampleFrame>
+            </GuestOnly>
+            )}
           </section>
 
           {/* よくある質問：確認済みのデータだけで作る。1問だけだと上の文と同じになるので2問以上のときに出す */}

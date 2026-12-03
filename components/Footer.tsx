@@ -44,7 +44,7 @@ export default function Footer() {
               <h2 className="num text-[11px] font-bold uppercase tracking-[0.2em] text-bell">Use</h2>
               <ul className="mt-3 space-y-2 text-[13px]">
                 <li><Link href="/guide" className={LINK}>使い方ガイド</Link></li>
-                <li><Link href="/calendar" className={LINK}>放送カレンダー</Link></li>
+                <li><Link href="/calendar" className={LINK}>マイカレンダー</Link></li>
                 <li><Link href="/login" className={LINK}>ログイン / 新規登録</Link></li>
               </ul>
             </div>

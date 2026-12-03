@@ -47,7 +47,7 @@ function Icon({ name, active }: { name: string; active: boolean }) {
 const TABS = [
   { href: "/", label: "ホーム", icon: "home" },
   { href: "/me", label: "マイリスト", icon: "list" },
-  { href: "/calendar", label: "カレンダー", icon: "calendar" },
+  { href: "/calendar", label: "マイカレンダー", icon: "calendar" },
   { href: "/notifications", label: "通知", icon: "bell" },
   { href: "/settings", label: "設定", icon: "gear" },
 ];

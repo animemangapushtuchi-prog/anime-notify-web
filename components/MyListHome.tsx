@@ -31,6 +31,9 @@ import StatusPicker from "@/components/StatusPicker";
 import EpisodeProgress from "@/components/EpisodeProgress";
 import AdSlot from "@/components/AdSlot";
 import Mascot from "@/components/Mascot";
+import { NotifyMock, SampleFrame, SampleWorks } from "@/components/Preview";
+import { soonNotice } from "@/lib/animeList";
+import type { PreviewEntry } from "@/lib/previewSchedule";
 
 const WD = ["日", "月", "火", "水", "木", "金", "土"];
 function fmtNext(nextEp: number | null, nextAt: number | null, station: string): string | null {
@@ -45,7 +48,7 @@ function fmtNext(nextEp: number | null, nextAt: number | null, station: string):
 type Sort = "air" | "added";
 type Filter = WatchStatus | "all";
 
-export default function MyListHome() {
+export default function MyListHome({ preview = [] }: { preview?: PreviewEntry[] }) {
   const { user, loading, slotCap, loginBonusToday, isGuest, accountType, loginDays } = useAuth();
   const [works, setWorks] = useState<Work[] | null>(null);
   const [watched, setWatched] = useState<Map<number, WatchedInfo>>(new Map());
@@ -206,14 +209,10 @@ export default function MyListHome() {
       { pose: "cheer" as const, n: "03", t: "あとは待つだけ", d: "新しい話の放送日と、配信サービスに入った日を、アニミル！がお知らせします。" },
     ];
     return (
-      <section className="mx-auto max-w-2xl px-4 pt-16 lg:max-w-[1400px] lg:px-8 lg:pt-24" aria-labelledby="howto-title">
+      <section className="mx-auto max-w-[1440px] px-4 pt-14 sm:px-6 xl:px-[52px]" aria-labelledby="howto-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="num flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-amber-ink">
-              <span aria-hidden="true" className="h-px w-6 bg-[#C2772A]" />
-              How it works
-            </p>
-            <h2 id="howto-title" className="mt-2 text-[26px] font-black leading-tight text-ink lg:text-[34px]">
+            <h2 id="howto-title" className="text-[26px] font-black leading-tight text-ink lg:text-[30px]">
               はじめ方は、3ステップ
             </h2>
           </div>
@@ -241,6 +240,26 @@ export default function MyListHome() {
             </li>
           ))}
         </ol>
+        {/* 登録するとこうなる（見本）：今期の人気作品の実際の放送予定で作る */}
+        {preview.length > 0 && (
+          <SampleFrame
+            className="mt-8"
+            caption="作品を登録すると、マイリストに次の放送予定つきで並び、放送の前や配信サービスに入ったときに通知が届きます（今期の人気作品・実際の番組表で作った見本）。"
+          >
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+              <SampleWorks entries={preview} />
+              <div className="grid gap-2.5">
+                {preview.slice(0, 2).map((e) => (
+                  <NotifyMock key={e.id}
+                    {...soonNotice(e.title, e.at, e.ep, e.station)} />
+                ))}
+                <Link href="/calendar" className="mt-1 text-[14px] text-ink-2 hover:text-ink hover:underline">
+                  マイカレンダーの見本を見る ›
+                </Link>
+              </div>
+            </div>
+          </SampleFrame>
+        )}
       </section>
     );
   }

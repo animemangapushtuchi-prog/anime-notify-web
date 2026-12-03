@@ -21,6 +21,7 @@ import { getSeasonWorks } from "@/lib/animeListServer";
 import { startLabel } from "@/lib/animeList";
 import { OG_IMAGE } from "@/lib/seo";
 import { serviceAccent } from "@/components/ServiceIcon";
+import { getPreviewSchedule } from "@/lib/previewSchedule";
 
 // 節の見出しの前に付ける色の印（節ごとに色を変えて、画面に色の変化をつける）
 function Mark({ color }: { color: string }) {
@@ -57,9 +58,10 @@ export default async function HomePage() {
     }),
     latestSeasonKeyWithData().catch(() => ""),
   ]);
-  const [entries, tonight] = await Promise.all([
+  const [entries, tonight, preview] = await Promise.all([
     seasonKey ? getPublishedEntries(seasonKey).catch(() => []) : Promise.resolve([]),
     getTonight(popular).catch((): Tonight => ({ label: "今夜", dateLabel: "", items: [] })),
+    getPreviewSchedule().catch(() => []),
   ]);
   const season = seasonKey ? seasonInfo(seasonKey) : null;
   const seasonWorks = season ? await getSeasonWorks(season.key, entries).catch(() => []) : [];
@@ -237,7 +239,7 @@ export default async function HomePage() {
                     </span>
                     <span className="min-w-0">
                       <span className="block text-[17px] font-bold leading-snug group-hover:text-bell sm:text-[20px]">{o.title}</span>
-                      {o.description && <span className="mt-1 line-clamp-2 block text-[14px] text-[#c2cbd7] sm:text-[15px]">{o.description}</span>}
+                      {o.description && <span className="mt-1 line-clamp-2 text-[14px] text-[#c2cbd7] sm:text-[15px]">{o.description}</span>}
                     </span>
                     <span aria-hidden="true" className="ml-auto text-[22px] text-[#e0e4ec]">›</span>
                   </Link>
@@ -249,7 +251,7 @@ export default async function HomePage() {
       </div>
 
       {/* ログイン状態に応じたマイリスト／はじめ方（クライアント側） */}
-      <MyListHome />
+      <MyListHome preview={preview} />
     </main>
   );
 }
