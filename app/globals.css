@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 /*
-  アニミル！のデザインの土台（2026-10 リニューアル）
-  コンセプト：「夜のアニメを見張るミーアキャット」
-  - 紙のような温かい背景（paper）＋白いカード＋墨色の文字（ink）
-  - ブランド色はアンバー。塗りは amber-deep（白文字と 4.7:1）、小さい文字は amber-ink（6.2:1）
-  - 夜の場面（トップの見出し・フッター）は night の紺
+  アニミル！のデザインの土台
+  2026-12 改修：全画面を濃紺の夜の配色に（docs/アニミル_レイアウト設計書 に沿う）
+  - 背景は濃紺（paper #161C29）、主要な文字は白（ink #F3F4F8）、補足は淡い灰色（ink-2 #C0C7D4）
+  - 区切りは細い線（line）と余白。箱は panel（少し明るい紺）
+  - レトロゲームらしさは琥珀色の番組時計（bell #FFCA74）と小さなミーアキャットに持たせる
+  - 塗りのボタンは amber-deep（白文字と 4.7:1）。小さい琥珀色の文字は amber-ink（濃紺の上で 11:1）
+  トークン名は以前の紙の配色のときのまま（paper＝背景、ink＝文字）。新しく書くときもトークンを使う
 */
 @theme inline {
   /* 本文：欧文は Geist、日本語は端末のフォント（通信量ゼロ） */
@@ -15,21 +17,25 @@
   --font-mono: var(--font-geist-mono);
   --font-num: var(--font-geist-sans), "Hiragino Sans", "Noto Sans JP", sans-serif;
 
-  --color-paper: #faf6ef;
-  --color-paper-2: #f2ece3;
-  --color-line: #ece5da;
-  --color-ink: #1a1523;
-  --color-ink-2: #625b6e;
-  --color-amber: #c2772a;
+  --color-paper: #161c29;
+  --color-paper-2: #1c2432;
+  --color-panel: #1c2432;
+  --color-panel-2: #222b39;
+  --color-line: #404958;
+  --color-line-soft: #343c4b;
+  --color-ink: #f3f4f8;
+  --color-ink-2: #c0c7d4;
+  --color-amber: #e9a65a;
   --color-amber-deep: #a8621f;
-  --color-amber-ink: #8a5518;
-  --color-amber-soft: #f6e9d5;
-  --color-amber-wash: #fbf3e6;
-  --color-bell: #e8b33c;
-  --color-night: #15112a;
-  --color-night-2: #221b40;
-  --color-night-3: #2f2656;
-  --color-collar: #c0392b;
+  --color-amber-ink: #ffca74;
+  --color-amber-soft: #3a3022;
+  --color-amber-wash: #202838;
+  --color-period: #e2c89f;
+  --color-bell: #ffca74;
+  --color-night: #10151f;
+  --color-night-2: #1c2432;
+  --color-night-3: #273244;
+  --color-collar: #ff4958;
 
   --animate-twinkle: twinkle 4s ease-in-out infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -69,7 +75,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 16px;
+  color-scheme: dark;
 }
 
 body {
@@ -94,13 +101,13 @@ h1, h2, .font-display {
 }
 
 ::selection {
-  background: #f3d9a9;
-  color: var(--color-ink);
+  background: #6b4a1f;
+  color: #fff;
 }
 
 /* キーボード操作のときだけ、はっきり見えるフォーカス枠を出す */
 :focus-visible {
-  outline: 2.5px solid var(--color-amber-deep);
+  outline: 2.5px solid var(--color-bell);
   outline-offset: 2px;
   border-radius: 6px;
 }

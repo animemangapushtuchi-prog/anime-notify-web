@@ -18,9 +18,9 @@ export default function AffiliateLinks({
   if (links.length === 0) return null;
 
   return (
-    <aside aria-label="配信サービスの紹介（PR）" className={`rounded-2xl border border-line bg-white p-4 ${className}`}>
+    <aside aria-label="配信サービスの紹介（PR）" className={`rounded-2xl border border-line bg-panel p-4 ${className}`}>
       <p className="flex items-center gap-2 text-xs font-bold text-ink">
-        <span className="rounded bg-ink px-1.5 py-0.5 text-[10px] text-white">PR</span>
+        <span className="rounded bg-ink px-1.5 py-0.5 text-[10px] text-paper">PR</span>
         配信サービスに登録する
       </p>
       <ul className="mt-3 flex flex-wrap gap-2">

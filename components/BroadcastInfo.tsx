@@ -12,7 +12,7 @@ const fmtDate = (at: number) => {
 export default function BroadcastInfo({ slots }: { slots: BroadcastSlot[] }) {
   if (slots.length === 0)
     return (
-      <p className="mt-2 text-xs text-[#625B6E]">
+      <p className="mt-2 text-xs text-ink-2">
         テレビ放送の情報は見つかりませんでした（配信のみ、または放送前の可能性があります）。
       </p>
     );
@@ -26,16 +26,16 @@ export default function BroadcastInfo({ slots }: { slots: BroadcastSlot[] }) {
   }
 
   return (
-    <ul className="mt-1 divide-y divide-[#F2ECE3]">
+    <ul className="mt-1 divide-y divide-line">
       {[...byCh.entries()].map(([ch, list]) => (
         <li key={ch} className="py-2">
-          <p className="text-sm font-bold text-[#1A1523]">{ch}</p>
+          <p className="text-sm font-bold text-ink">{ch}</p>
           <div className="mt-0.5 space-y-0.5">
             {list.map((s, i) => (
-              <p key={i} className="text-[12px] text-[#3A3342]">
+              <p key={i} className="text-[12px] text-ink">
                 {i === 0 ? "" : "リピート："}
                 毎週{WD[s.weekday]}曜 {s.hhmm}〜
-                {s.nextAt ? <span className="ml-1 text-[#625B6E]">（次 {fmtDate(s.nextAt)}）</span> : null}
+                {s.nextAt ? <span className="ml-1 text-ink-2">（次 {fmtDate(s.nextAt)}）</span> : null}
               </p>
             ))}
           </div>

@@ -109,10 +109,10 @@ export default function StreamingLinks({
   return (
     <div>
       {sorted.length === 0 ? (
-        <p className="mt-2 text-xs text-[#625B6E]">日本で見られる配信情報は現在確認中です</p>
+        <p className="mt-2 text-xs text-ink-2">日本で見られる配信情報は現在確認中です</p>
       ) : (
         <>
-          <p className="mt-1 text-xs text-[#625B6E]">
+          <p className="mt-1 text-xs text-ink-2">
             配信日時は取得できた公式相当の番組表情報のみ表示しています
           </p>
           <ul className="mt-2 grid gap-1 sm:grid-cols-2">
@@ -126,44 +126,44 @@ export default function StreamingLinks({
                   <ServiceIcon name={s.name} size={22} />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-1">
-                      <span className="truncate text-sm font-bold text-[#1A1523]">{s.name}</span>
+                      <span className="truncate text-sm font-bold text-ink">{s.name}</span>
                       {confirmedOf(s.key)?.availability &&
                         AVAILABILITY_JA[confirmedOf(s.key)!.availability] && (
-                          <span className="rounded bg-[#F6E9D5] px-1.5 py-0.5 text-[10px] font-bold text-[#8A5518]">
+                          <span className="rounded bg-amber-soft px-1.5 py-0.5 text-[10px] font-bold text-amber-ink">
                             {AVAILABILITY_JA[confirmedOf(s.key)!.availability]}
                           </span>
                         )}
                       {confirmedOf(s.key)?.isExclusive && (
-                        <span className="rounded bg-[#FDEAEA] px-1.5 py-0.5 text-[10px] font-bold text-[#DC2626]">独占</span>
+                        <span className="rounded bg-[#3A1F26] px-1.5 py-0.5 text-[10px] font-bold text-[#FF8A8A]">独占</span>
                       )}
                       {confirmedOf(s.key)?.isFastest && (
-                        <span className="rounded bg-[#EAF3DE] px-1.5 py-0.5 text-[10px] font-bold text-[#3B6D11]">最速</span>
+                        <span className="rounded bg-[#1D3328] px-1.5 py-0.5 text-[10px] font-bold text-[#8FD6A8]">最速</span>
                       )}
                     </span>
                     {s.nextAt != null && (
-                      <span className="block text-[10px] text-[#625B6E]">
+                      <span className="block text-[10px] text-ink-2">
                         次回：{fmtAt(s.nextAt)}
                         {s.nextEp != null ? `　第${s.nextEp}話` : ""}
                       </span>
                     )}
                     {s.nextAt == null &&
                       weeklyLabel(confirmedOf(s.key)?.weeklyDay ?? null, confirmedOf(s.key)?.weeklyTime ?? null) && (
-                        <span className="block text-[10px] text-[#625B6E]">
+                        <span className="block text-[10px] text-ink-2">
                           {weeklyLabel(confirmedOf(s.key)!.weeklyDay, confirmedOf(s.key)!.weeklyTime)}
                         </span>
                       )}
                   </span>
                   {isSub && (
-                    <span className="flex-none rounded-full border border-[#C2772A] bg-[#F6E9D5] px-2 py-0.5 text-[10px] font-bold text-[#8A5518]">
+                    <span className="flex-none rounded-full border border-amber bg-amber-soft px-2 py-0.5 text-[10px] font-bold text-amber-ink">
                       ✓ 契約中
                     </span>
                   )}
                   {s.url ? (
-                    <span className="flex-none text-xs font-bold text-[#8A5518]">開く ›</span>
+                    <span className="flex-none text-xs font-bold text-amber-ink">開く ›</span>
                   ) : search ? (
-                    <span className="flex-none text-xs font-bold text-[#8A5518]">検索 ›</span>
+                    <span className="flex-none text-xs font-bold text-amber-ink">検索 ›</span>
                   ) : (
-                    <span className="flex-none text-[10px] text-black/40">リンクなし</span>
+                    <span className="flex-none text-[10px] text-ink-2">リンクなし</span>
                   )}
                 </>
               );
@@ -175,35 +175,35 @@ export default function StreamingLinks({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={search ? `${s.name}で「${searchTitle(title)}」を検索` : `${s.name}で見る`}
-                      className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 transition hover:bg-[#FBF3E6]"
+                      className="flex items-center gap-3 rounded-xl bg-panel px-3 py-2 transition hover:bg-amber-wash"
                     >
                       {inner}
                     </a>
                   ) : (
-                    <div className="flex items-center gap-3 rounded-xl bg-white px-3 py-2">{inner}</div>
+                    <div className="flex items-center gap-3 rounded-xl bg-panel px-3 py-2">{inner}</div>
                   )}
                 </li>
               );
             })}
           </ul>
           {confirmedOf("prime-video")?.availability === "unknown" && (
-            <p className="mt-2 text-[10px] leading-relaxed text-[#625B6E]">
+            <p className="mt-2 text-[10px] leading-relaxed text-ink-2">
               Prime Videoは、見放題か、1話ごとに料金がかかるレンタルかを確認できていません。見る前にPrime Videoでご確認ください。
             </p>
           )}
         </>
       )}
-      <p className="mt-2 text-[10px] text-[#625B6E]">
+      <p className="mt-2 text-[10px] text-ink-2">
         出典：{confirmed.length > 0 ? "作品公式サイト・各配信サービス（確認済み）／" : ""}AniList／しょぼいカレンダー
         {streamUpdatedAt != null ? `　配信情報の最終更新：${jstStamp(streamUpdatedAt)}` : ""}
       </p>
       <p className="mt-1 flex flex-wrap gap-3 text-[10px]">
-        <a href={mailto} className="font-bold text-[#C2772A] underline-offset-2 hover:underline">
+        <a href={mailto} className="font-bold text-amber underline-offset-2 hover:underline">
           情報の不足・誤りを報告
         </a>
         <Link
           href={`/streaming/${season.key}`}
-          className="font-bold text-[#C2772A] underline-offset-2 hover:underline"
+          className="font-bold text-amber underline-offset-2 hover:underline"
         >
           {season.label}の配信サービス別一覧を見る ›
         </Link>

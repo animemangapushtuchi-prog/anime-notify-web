@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-[#ECE5DA] bg-white p-4">
-      <h2 className="text-sm font-extrabold text-[#1A1523]">{title}</h2>
-      <div className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-black/70">
+    <section className="rounded-2xl border border-line bg-panel p-4">
+      <h2 className="text-sm font-extrabold text-ink">{title}</h2>
+      <div className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-ink-2">
         {children}
       </div>
     </section>
@@ -32,7 +32,7 @@ export default function GuidePage() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-6">
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">使い方ガイド</h1>
-      <p className="mt-1 text-sm text-black/60">
+      <p className="mt-1 text-sm text-ink-2">
         登録した作品の「新話の放送」「配信入り」を自動で通知するアプリです。
       </p>
 
@@ -77,7 +77,7 @@ export default function GuidePage() {
           <p>
             設定 →「ブラウザ通知を有効にする」でこの端末に通知が届きます。
           </p>
-          <p className="font-bold text-[#DC2626]">
+          <p className="font-bold text-[#FF8A8A]">
             iPhoneの場合：Safariで開き「ホーム画面に追加」してから、追加したアイコンで開かないと通知が使えません（iOSの仕様です）。
           </p>
         </Section>
@@ -102,7 +102,7 @@ export default function GuidePage() {
         </Section>
       </div>
 
-      <Link href="/" className="mt-5 inline-block text-sm font-bold text-[#C2772A]">
+      <Link href="/" className="mt-5 inline-block text-sm font-bold text-amber">
         ← マイリストへ
       </Link>
     </main>

@@ -1,6 +1,6 @@
 # アニミル！ 引き継ぎ資料（Claude Code 向け）
 
-最終更新: 2026-11-12 ／ 前任: Claude Code セッション（SEO・完成度の一括改修）
+最終更新: 2026-12-03 ／ 前任: Claude Code セッション（レイアウト改修：暗い紺の配色・上部メニュー・作品一覧）
 
 このファイルは「このリポジトリで次に作業する AI / 開発者」が最初に読む前提で書いています。
 運営者（ユーザー）は **シン**。非エンジニア寄りなので、**変更前に何をするか平易な日本語で説明すること**
@@ -125,21 +125,38 @@ Firebase は従量課金（Blaze）で、予算アラートは月1,000円。無�
 - トップの「今夜の放送」は `lib/tonight.ts`（`cache/tvSchedule` から翌朝5時まで。AniList の今期作品と題名が一致したものだけ表紙とリンクを付ける）
 - SNS 共有画像は `public/og.png`（1200×630。`lib/seo.ts` の `OG_IMAGE`）。作り直すときは夜空＋ミーアキャット＋コピーの構成で
 - 見た目の確認は、ローカルの本番ビルドをヘッドレス Chrome で縦長に撮影して行った（1440px と 390px）
-- PC は左 `Sidebar.tsx`、モバイルは `BottomTabs.tsx`（6タブ: マイリスト/カレンダー/検索/今期配信/おすすめ/通知）
-  → **ナビを増やすときは両方に追加すること**（過去に片方だけ追加して事故った）
+- ~~PC は左 `Sidebar.tsx`~~ → 2026-12 の改修で廃止。**全画面で上部の `SiteHeader.tsx`**（ロゴ → 検索 → メニュー）、スマホは下部に `BottomTabs.tsx`（ホーム/マイリスト/カレンダー/通知/設定）
+  → **ナビを増やすときは SiteHeader の NAV と BottomTabs の両方を検討すること**（過去に片方だけ追加して事故った）
+
+### 2026-12 レイアウト改修（設計書「アニミル_レイアウト設計書」、Codex が作った見本に沿って）
+- **配色は暗い紺**：背景 #161C29・文字 #F3F4F8・補足 #C0C7D4・罫線 #404958、見せ場は琥珀色 #FFCA74。
+  `app/globals.css` のトークン名はそのまま（`paper`＝背景、`ink`＝文字 のように**名前と色の明暗が逆**になっている点に注意）。新しく `panel` `panel-2` `line-soft` `period`（放送年・季節の文字）を足した。
+  上の「2026-10 デザイン刷新」の色の説明（紙の背景・アンバー）は古い。ロゴは白い「アニミル」＋赤い「！」だけ
+- **上部メニュー**（`components/SiteHeader.tsx` の NAV）：今夜の放送(/streaming/weekly)・今期のアニメ(/streaming)・過去のアニメ(/streaming/archive)・配信サービス(/streaming/services)・記事(/osusume)。検索欄は /search?q= へ。マイリスト・カレンダー・通知・設定は右上のアカウントメニュー
+- **トップ**（`app/page.tsx`）：左に今夜の放送（`components/DotClock.tsx` の琥珀色のドット時計。25:30 表記）とサービス別、右に今期の注目作品（縦表紙4枚）、下に記事
+- **作品一覧の共通部品 `components/AnimeList.tsx`**：今期・サービス別・過去のアニメ・検索で使う。表紙は横5：縦7、罫線区切り、1180px以上3列／961px以上2列／それ以下1列。
+  絞り込み（放送年・季節・配信サービス・曜日・契約中のサービス）と並べ替え（新しい順・古い順・作品名順）はアドレスの ?year=&season=&svc=&day=&sort= に残るので、作品ページから戻っても元に戻る。
+  配信先は4社以上なら2社＋「ほか○件」。**作品名順は文字コード順に近い（読みがなのデータが無いので、漢字の題名は読み順にならない）**
+- **作品の放送年・季節・開始日**は `content/work-dates.json`（AniList から作る。`node scripts/gen-work-dates.mjs`、約1分）。ページを作るたびに AniList に数百作品問い合わせるとビルドが回数制限で止まったため。
+  ここに無い作品だけページ側で問い合わせる（1日使い回し）。**配信データに作品を足したら、ときどき実行して commit する**
+- 検索結果の配信先は `/api/works/services`（全季節＋定番枠の確認済み配信先。6時間ごとに作り直し、Vercel の配信網から返る。Firestore の読み取りは増えない）
+- 作品ページは「表紙と題名 → どこで見られるか（ネット配信・テレビ放送）→ 通知を受け取る → よくある質問 → 作品について」の順
 
 ## 5. 主要ディレクトリ
 
 ```
 app/
-  page.tsx                 トップ（夜空の見出し＋今夜の放送＋今期の注目など。マイリストは components/MyListHome.tsx）
+  page.tsx                 トップ（今夜の放送＋サービス別＋今期の注目4作品＋記事。マイリストは components/MyListHome.tsx）
   work/[id]/page.tsx       作品詳細（SSR, revalidate 3600）
   streaming/               今期配信一覧（/streaming → データがある最新シーズンへredirect）
     [seasonKey]/page.tsx
     [seasonKey]/[serviceKey]/page.tsx
+    archive/page.tsx       過去のアニメ（前の季節＋定番枠。放送年・季節で絞り込み）
+    services/page.tsx      配信サービスから探す（今期・人気アニメの作品数と月額）
   osusume/                 おすすめ記事（一覧＋[slug]）
   admin/streaming/         配信データ管理画面（管理者のみ）
   api/syobocal/route.ts    しょぼいカレンダー中継
+  api/works/services/      作品ID→確認済み配信先（検索結果用。6時間ごとに作り直し）
   sitemap.ts / robots.ts
 components/                UI部品（OsusumeThumb, StreamingList, StreamingLinks など）
 lib/
@@ -571,7 +588,7 @@ AniList FALL 2026 と完全一致したのは13件で、CSVを `~/dev/2026-fall_
 - ビルド確認はユーザーの PC で `npm run build`。デプロイは
   `npm run build; git add -A; git commit -m "..."; git push`（Web リポジトリのみ `-A` 可）
 - PowerShell ではコマンドを `;` で区切る。`cd ...\anime-notify-web.\scripts\...` のように**スペース抜け**に注意
-- 新しいナビ項目は Sidebar と BottomTabs の両方に
+- 新しいナビ項目は SiteHeader の NAV と BottomTabs の両方を検討する（Sidebar は 2026-12 に廃止）
 - 「準備中」表示・押しても動かないボタンは AdSense の減点要因。置かない
 - ユーザーに URL を案内するときは `[id]` などのプレースホルダではなく**実在するURL**を示す
 - 本番の状態確認は `https://www.animiru.com/...` を実際に取得して確かめる

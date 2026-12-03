@@ -23,16 +23,16 @@ export default function WorkRow({
       )}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-sm font-bold text-[#1A1523]">{title}</span>
+          <span className="text-sm font-bold text-ink">{title}</span>
           {format && (
-            <span className="rounded-full bg-[#F6E9D5] px-2 py-0.5 text-[10px] font-bold text-[#8A5518]">
+            <span className="rounded-full bg-amber-soft px-2 py-0.5 text-[10px] font-bold text-amber-ink">
               {format}
             </span>
           )}
           {status && (
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                airing ? "bg-[#FDEAEA] text-[#DC2626]" : "bg-black/5 text-black/50"
+                airing ? "bg-[#3A1F26] text-[#FF8A8A]" : "bg-black/5 text-ink-2"
               }`}
             >
               {status}
@@ -40,7 +40,7 @@ export default function WorkRow({
           )}
         </div>
       </div>
-      <span className="flex-none text-black/30">›</span>
+      <span className="flex-none text-ink-2">›</span>
     </Link>
   );
 }

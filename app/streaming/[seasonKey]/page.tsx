@@ -10,8 +10,8 @@ import {
 } from "@/lib/season";
 import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
 import { upcomingSeason } from "@/lib/upcoming";
-import StreamingList from "@/components/StreamingList";
-import UpcomingSeasonList from "@/components/UpcomingSeasonList";
+import AnimeList from "@/components/AnimeList";
+import { getSeasonWorks, getUpcomingWorks } from "@/lib/animeListServer";
 import Mascot from "@/components/Mascot";
 import PageHeader from "@/components/PageHeader";
 import UpcomingStarts from "@/components/UpcomingStarts";
@@ -74,6 +74,8 @@ export default async function SeasonStreamingPage({ params }: Props) {
   const hasNext = (nextMeta?.confirmedCount ?? 0) > 0;
 
   const upcoming = upcomingSeason(info.key);
+  // 一覧の行（作品ごとに、放送開始日・配信先をまとめたもの）
+  const listWorks = upcoming ? await getUpcomingWorks(upcoming, entries) : await getSeasonWorks(info.key, entries);
   const works = new Set(entries.map((e) => e.anilistId)).size;
   const services = new Set(entries.map((e) => e.serviceKey)).size;
 
@@ -104,12 +106,12 @@ export default async function SeasonStreamingPage({ params }: Props) {
         }
         aside={
           upcoming ? (
-            <div className="rounded-2xl border border-line bg-white px-5 py-3">
+            <div className="rounded-2xl border border-line bg-panel px-5 py-3">
               <p className="text-[11px] text-ink-2">作品</p>
               <p className="num text-2xl font-bold text-ink">{upcoming.works.length}</p>
             </div>
           ) : entries.length > 0 ? (
-            <dl className="flex gap-6 rounded-2xl border border-line bg-white px-5 py-3">
+            <dl className="flex gap-6 rounded-2xl border border-line bg-panel px-5 py-3">
               <div>
                 <dt className="text-[11px] text-ink-2">作品</dt>
                 <dd className="num text-2xl font-bold text-ink">{works}</dd>
@@ -124,31 +126,38 @@ export default async function SeasonStreamingPage({ params }: Props) {
       >
         <nav aria-label="シーズン" className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
           {hasPrev ? (
-            <Link href={`/streaming/${prev.key}`} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-amber-ink transition hover:border-amber">← {prev.label}</Link>
+            <Link href={`/streaming/${prev.key}`} className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">← {prev.label}</Link>
           ) : (
             <span />
           )}
           <span className="flex flex-wrap justify-center gap-2">
-            <Link href="/streaming/weekly" className="rounded-full bg-ink px-3.5 py-1.5 text-white transition hover:bg-night-2">今週の放送・配信スケジュール ›</Link>
-            <Link href="/streaming/planner" className="rounded-full bg-ink px-3.5 py-1.5 text-white transition hover:bg-night-2">見たい作品からサブスク診断 ›</Link>
+            <Link href="/streaming/weekly" className="rounded-full bg-ink px-3.5 py-1.5 text-paper transition hover:bg-amber">今週の放送・配信スケジュール ›</Link>
+            <Link href="/streaming/planner" className="rounded-full bg-ink px-3.5 py-1.5 text-paper transition hover:bg-amber">見たい作品からサブスク診断 ›</Link>
           </span>
           {hasNext ? (
-            <Link href={`/streaming/${next.key}`} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-amber-ink transition hover:border-amber">{next.label} →</Link>
+            <Link href={`/streaming/${next.key}`} className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">{next.label} →</Link>
           ) : (
             <span />
           )}
         </nav>
       </PageHeader>
 
-      {upcoming ? <UpcomingSeasonList data={upcoming} entries={entries} /> : <UpcomingStarts entries={entries} />}
+      {upcoming ? (
+        <p className="mt-6 rounded-md bg-amber-wash px-4 py-3 text-sm leading-relaxed text-ink">
+          気になる作品は、作品ページで通知登録しておくと、放送が始まったときや新しい話が出たときにお知らせします。
+          配信先は発表された作品だけに載せています。
+        </p>
+      ) : (
+        <UpcomingStarts entries={entries} />
+      )}
 
-      {upcoming ? null : entries.length === 0 ? (
-        <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-line bg-white p-10 text-center text-sm text-ink-2">
+      {!upcoming && entries.length === 0 ? (
+        <div className="mt-8 flex flex-col items-center gap-3 rounded-md border border-line bg-panel p-10 text-center text-sm text-ink-2">
           <Mascot pose="sit" h={120} />
           <p>このシーズンの配信情報は現在確認中です。確認でき次第、順次掲載します。</p>
         </div>
       ) : (
-        <StreamingList entries={entries} />
+        <AnimeList works={listWorks} serviceFilter dayFilter={!upcoming} showWeekly={!upcoming} defaultSort={upcoming ? "old" : "new"} />
       )}
 
       <AdSlot name="streaming" className="mt-8" />

@@ -39,10 +39,10 @@ function isStandalone(): boolean {
 function Row({ label, mark, text }: { label: string; mark: "ok" | "warn" | "ng" | "none"; text: string }) {
   const icon = mark === "ok" ? "✓" : mark === "warn" ? "！" : mark === "ng" ? "✕" : "－";
   const color =
-    mark === "ok" ? "text-emerald-600" : mark === "warn" ? "text-[#C2772A]" : mark === "ng" ? "text-[#DC2626]" : "text-black/40";
+    mark === "ok" ? "text-emerald-600" : mark === "warn" ? "text-amber" : mark === "ng" ? "text-[#FF8A8A]" : "text-ink-2";
   return (
     <li className="flex items-center justify-between gap-3 py-1.5 text-xs">
-      <span className="text-black/60">{label}</span>
+      <span className="text-ink-2">{label}</span>
       <span className={`font-bold ${color}`}>
         {icon} {text}
       </span>
@@ -50,7 +50,7 @@ function Row({ label, mark, text }: { label: string; mark: "ok" | "warn" | "ng" 
   );
 }
 
-const BTN = "rounded-xl bg-[#A8621F] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60";
+const BTN = "rounded-xl bg-amber-deep px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60";
 
 export default function PushStatusCard({ appEnabled }: { appEnabled: boolean | null }) {
   const { user } = useAuth();
@@ -114,18 +114,18 @@ export default function PushStatusCard({ appEnabled }: { appEnabled: boolean | n
 
   // 総合状態（端末の準備＋アプリ内通知設定の両方がそろって「準備完了」）
   const overall = !diag
-    ? { icon: "…", text: "状態を確認中…", cls: "text-black/50" }
+    ? { icon: "…", text: "状態を確認中…", cls: "text-ink-2" }
     : diag.status === "ready" && appEnabled === false
-      ? { icon: "⏸", text: "端末の準備はできていますが、アプリ内の通知設定がOFFのため通知は停止中です", cls: "text-[#C2772A]" }
+      ? { icon: "⏸", text: "端末の準備はできていますが、アプリ内の通知設定がOFFのため通知は停止中です", cls: "text-amber" }
       : diag.status === "ready"
         ? { icon: "✓", text: "通知を受け取る準備ができています", cls: "text-emerald-600" }
         : diag.status === "permission-required"
-          ? { icon: "！", text: "通知の許可が必要です", cls: "text-[#C2772A]" }
+          ? { icon: "！", text: "通知の許可が必要です", cls: "text-amber" }
           : diag.status === "blocked"
-            ? { icon: "✕", text: "ブラウザで通知がブロックされています", cls: "text-[#DC2626]" }
+            ? { icon: "✕", text: "ブラウザで通知がブロックされています", cls: "text-[#FF8A8A]" }
             : diag.status === "error"
-              ? { icon: "！", text: "通知の登録に失敗しています", cls: "text-[#DC2626]" }
-              : { icon: "－", text: "この環境ではブラウザ通知を利用できません", cls: "text-black/50" };
+              ? { icon: "！", text: "通知の登録に失敗しています", cls: "text-[#FF8A8A]" }
+              : { icon: "－", text: "この環境ではブラウザ通知を利用できません", cls: "text-ink-2" };
 
   const showGuide =
     !!diag &&
@@ -135,19 +135,19 @@ export default function PushStatusCard({ appEnabled }: { appEnabled: boolean | n
       (device === "ios" && !standalone && diag.status !== "ready"));
 
   return (
-    <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-      <h2 className="mb-1 text-xs font-bold text-black/50">🔔 この端末の通知状態</h2>
+    <div className="mt-4 rounded-2xl border border-line bg-panel p-4">
+      <h2 className="mb-1 text-xs font-bold text-ink-2">🔔 この端末の通知状態</h2>
 
       {/* 総合状態と操作結果（スクリーンリーダーにも伝える） */}
       <div aria-live="polite">
         <p className={`text-sm font-bold ${overall.cls}`}>
           {overall.icon} {overall.text}
         </p>
-        {notice && <p className="mt-1 text-[11px] leading-snug text-black/60">{notice}</p>}
+        {notice && <p className="mt-1 text-[11px] leading-snug text-ink-2">{notice}</p>}
       </div>
 
       {diag && (
-        <ul className="mt-2 border-t border-black/5">
+        <ul className="mt-2 border-t border-line">
           <Row
             label="ブラウザ対応"
             mark={diag.supported ? "ok" : "none"}
@@ -191,7 +191,7 @@ export default function PushStatusCard({ appEnabled }: { appEnabled: boolean | n
             <button type="button" onClick={test} disabled={busy !== null} className={BTN}>
               {busy === "test" ? "テスト中…" : "この端末で表示テスト"}
             </button>
-            <p className="text-[10px] leading-snug text-black/40">
+            <p className="text-[10px] leading-snug text-ink-2">
               ※ この端末内で通知を表示できるかのテストです。新話などの定期通知（サーバーからの配信）のテストではありません。
             </p>
           </>
@@ -202,12 +202,12 @@ export default function PushStatusCard({ appEnabled }: { appEnabled: boolean | n
           </button>
         )}
         {diag?.status === "blocked" && (
-          <p className="text-[11px] leading-snug text-black/60">
+          <p className="text-[11px] leading-snug text-ink-2">
             ブラウザのサイト設定（アドレスバー付近のサイト情報アイコン）から、このサイトの通知を「許可」に変更してください。変更後にこのページを開き直すと反映されます。
           </p>
         )}
         {diag?.status === "ready" && appEnabled === false && (
-          <p className="text-[11px] leading-snug text-[#8A5518]">
+          <p className="text-[11px] leading-snug text-amber-ink">
             下の「🔔 通知」にある「通知を受け取る」をONにすると、通知が再開されます。
           </p>
         )}
@@ -215,9 +215,9 @@ export default function PushStatusCard({ appEnabled }: { appEnabled: boolean | n
 
       {/* 問題があるときだけ端末別の案内を出す */}
       {showGuide && (
-        <details className="mt-3 rounded-xl bg-[#FBF3E6] px-3 py-2">
-          <summary className="cursor-pointer text-xs font-bold text-[#8A5518]">お使いの端末での対処方法</summary>
-          <div className="mt-2 space-y-1 text-[11px] leading-relaxed text-black/70">
+        <details className="mt-3 rounded-xl bg-amber-wash px-3 py-2">
+          <summary className="cursor-pointer text-xs font-bold text-amber-ink">お使いの端末での対処方法</summary>
+          <div className="mt-2 space-y-1 text-[11px] leading-relaxed text-ink-2">
             {device === "ios" && (
               <>
                 {!standalone && <p>・Safariの共有メニューから「ホーム画面に追加」し、ホーム画面のアニミルから起動して通知を有効にしてください。</p>}
@@ -240,7 +240,7 @@ export default function PushStatusCard({ appEnabled }: { appEnabled: boolean | n
         </details>
       )}
 
-      <p className="mt-3 text-[11px] leading-relaxed text-black/50">
+      <p className="mt-3 text-[11px] leading-relaxed text-ink-2">
         有効にすると、この端末に新話・配信入りのブラウザ通知が届きます。ログアウトすると、この端末への通知は止まります。
       </p>
     </div>

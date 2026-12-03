@@ -28,7 +28,7 @@ export default function EnablePush() {
 
   if (perm === "unsupported") {
     return (
-      <p className="text-xs text-black/50">
+      <p className="text-xs text-ink-2">
         このブラウザはブラウザ通知に対応していません。iPhoneの場合はSafariで「ホーム画面に追加」すると通知が使えます。
       </p>
     );
@@ -38,7 +38,7 @@ export default function EnablePush() {
   }
   if (perm === "denied") {
     return (
-      <p className="text-xs text-black/50">
+      <p className="text-xs text-ink-2">
         ブラウザ通知がブロックされています。アドレスバーの🔒アイコンから、このサイトの通知を「許可」に変更してください。
       </p>
     );
@@ -48,7 +48,7 @@ export default function EnablePush() {
       type="button"
       onClick={enable}
       disabled={busy}
-      className="rounded-xl bg-[#A8621F] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60"
+      className="rounded-xl bg-amber-deep px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60"
     >
       {busy ? "設定中…" : "🔔 ブラウザ通知を有効にする"}
     </button>

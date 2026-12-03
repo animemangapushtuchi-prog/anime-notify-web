@@ -209,35 +209,35 @@ export default function MyListHome() {
       <section className="mx-auto max-w-2xl px-4 pt-16 lg:max-w-[1400px] lg:px-8 lg:pt-24" aria-labelledby="howto-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="num flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A5518]">
+            <p className="num flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-amber-ink">
               <span aria-hidden="true" className="h-px w-6 bg-[#C2772A]" />
               How it works
             </p>
-            <h2 id="howto-title" className="mt-2 text-[26px] font-black leading-tight text-[#1A1523] lg:text-[34px]">
+            <h2 id="howto-title" className="mt-2 text-[26px] font-black leading-tight text-ink lg:text-[34px]">
               はじめ方は、3ステップ
             </h2>
           </div>
           <Link
             href="/login"
-            className="rounded-full bg-[#A8621F] px-5 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#8A5518]"
+            className="rounded-full bg-amber-deep px-5 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#8A5518]"
           >
             はじめる（ログイン / 新規登録）
           </Link>
         </div>
         <ol className="mt-7 grid gap-3 sm:grid-cols-3 lg:gap-4">
           {steps.map((s) => (
-            <li key={s.n} className="reveal relative overflow-hidden rounded-3xl border border-[#ECE5DA] bg-white p-6">
-              <span aria-hidden="true" className="num absolute -right-2 -top-6 text-[110px] font-black leading-none text-[#FBF3E6]">
+            <li key={s.n} className="reveal relative overflow-hidden rounded-3xl border border-line bg-panel p-6">
+              <span aria-hidden="true" className="num absolute -right-2 -top-6 text-[110px] font-black leading-none text-amber-wash">
                 {s.n}
               </span>
               <div className="relative flex h-28 items-end">
                 <Mascot pose={s.pose} h={104} />
               </div>
-              <h3 className="relative mt-4 text-lg font-black text-[#1A1523]">
-                <span className="num mr-2 text-sm text-[#8A5518]">{s.n}</span>
+              <h3 className="relative mt-4 text-lg font-black text-ink">
+                <span className="num mr-2 text-sm text-amber-ink">{s.n}</span>
                 {s.t}
               </h3>
-              <p className="relative mt-1.5 text-sm leading-relaxed text-[#625B6E]">{s.d}</p>
+              <p className="relative mt-1.5 text-sm leading-relaxed text-ink-2">{s.d}</p>
             </li>
           ))}
         </ol>
@@ -284,7 +284,7 @@ export default function MyListHome() {
   return (
     <section className="mx-auto max-w-2xl px-4 py-5 lg:max-w-[1400px] lg:px-8">
       {loginBonusToday && (
-        <div className="mb-3 flex items-center gap-2 rounded-2xl bg-[#F6E9D5] px-4 py-2 text-xs font-bold text-[#8A5518]">
+        <div className="mb-3 flex items-center gap-2 rounded-2xl bg-amber-soft px-4 py-2 text-xs font-bold text-amber-ink">
           <Mascot pose="cheer" h={40} />
           ログインボーナス！ 登録枠が {slotCap} 枠になりました
         </div>
@@ -293,8 +293,8 @@ export default function MyListHome() {
 
       {/* ゲスト利用の状態カード（メール登録CTA＋端末依存の注意） */}
       {isGuest && works !== null && (
-        <div className="mt-3 rounded-2xl border border-[#F3D9A9] bg-[#FBF3E6] px-4 py-3">
-          <p className="text-xs font-bold text-[#1A1523]">
+        <div className="mt-3 rounded-2xl border border-amber/40 bg-amber-wash px-4 py-3">
+          <p className="text-xs font-bold text-ink">
             👤 ゲスト利用 {works.length}/{slotCap}件
             {works.length >= slotCap
               ? "　メール登録でさらに5件登録できます"
@@ -302,9 +302,9 @@ export default function MyListHome() {
                 ? "　あと1件登録できます"
                 : ""}
           </p>
-          <p className="mt-1 text-[11px] leading-snug text-[#625B6E]">
+          <p className="mt-1 text-[11px] leading-snug text-ink-2">
             ゲストデータはこのブラウザの匿名IDと結び付いています。
-            <Link href="/login" className="font-bold text-[#C2772A] underline-offset-2 hover:underline">
+            <Link href="/login" className="font-bold text-amber underline-offset-2 hover:underline">
               メール登録
             </Link>
             するとデータを引き継いで保護でき、登録枠も10件（最大15件）になります。
@@ -313,7 +313,7 @@ export default function MyListHome() {
       )}
       {/* 旧仕様で上限を超えて登録済みのユーザーへの案内 */}
       {works !== null && works.length > slotCap && (
-        <div className="mt-3 rounded-2xl border border-[#ECE5DA] bg-white px-4 py-3 text-[11px] leading-snug text-[#625B6E]">
+        <div className="mt-3 rounded-2xl border border-line bg-panel px-4 py-3 text-[11px] leading-snug text-ink-2">
           既存の登録（{works.length}件）は維持されています。新規登録には作品の整理が必要です（現在の上限：{slotCap}件）。
         </div>
       )}
@@ -322,15 +322,15 @@ export default function MyListHome() {
         <div className="flex items-center gap-2">
           <Mascot pose="stand" h={40} />
           <div>
-            <h2 className="text-xl font-extrabold text-[#1A1523]">マイリスト</h2>
-            <p className="text-[10px] text-[#625B6E]">通知登録した作品</p>
+            <h2 className="text-xl font-extrabold text-ink">マイリスト</h2>
+            <p className="text-[10px] text-ink-2">通知登録した作品</p>
           </div>
         </div>
         <span
           className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
             (works?.length ?? 0) >= slotCap
-              ? "bg-[#FDEAEA] text-[#DC2626]"
-              : "bg-[#F6E9D5] text-[#C2772A]"
+              ? "bg-[#3A1F26] text-[#FF8A8A]"
+              : "bg-amber-soft text-amber"
           }`}
         >
           {works?.length ?? 0}/{slotCap}
@@ -339,7 +339,7 @@ export default function MyListHome() {
 
       {/* 会員のログインボーナス進捗 */}
       {(accountType === "member" || accountType === "legacy") && slotCap < 15 && (
-        <p className="mt-1 text-[11px] text-[#625B6E]">
+        <p className="mt-1 text-[11px] text-ink-2">
           ログインボーナス {Math.min(Math.max(loginDays - 1, 0), 5)}/5日・現在{slotCap}件（あと{15 - slotCap}日で最大15件）
         </p>
       )}
@@ -350,7 +350,7 @@ export default function MyListHome() {
               type="button"
               onClick={() => setFilter("all")}
               className={`flex-none rounded-full px-3 py-1 text-xs font-bold transition ${
-                filter === "all" ? "bg-[#A8621F] text-white" : "bg-white text-[#625B6E] border border-[#ECE5DA]"
+                filter === "all" ? "bg-amber-deep text-white" : "bg-panel text-ink-2 border border-line"
               }`}
             >
               すべて {works?.length ?? 0}
@@ -361,7 +361,7 @@ export default function MyListHome() {
                 type="button"
                 onClick={() => setFilter(s.key)}
                 className={`flex-none rounded-full px-3 py-1 text-xs font-bold transition ${
-                  filter === s.key ? "bg-[#A8621F] text-white" : "bg-white text-[#625B6E] border border-[#ECE5DA]"
+                  filter === s.key ? "bg-amber-deep text-white" : "bg-panel text-ink-2 border border-line"
                 }`}
               >
                 {s.label} {counts[s.key] ?? 0}
@@ -374,7 +374,7 @@ export default function MyListHome() {
               <select
                 value={svc}
                 onChange={(e) => setSvc(e.target.value)}
-                className="rounded-full border border-[#ECE5DA] bg-white px-2 py-1 text-[#1A1523]"
+                className="rounded-full border border-line bg-panel px-2 py-1 text-ink"
               >
                 <option value="all">全サービス</option>
                 <option value="_sub" disabled={subKeys.length === 0}>
@@ -390,20 +390,20 @@ export default function MyListHome() {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
-              className="rounded-full border border-[#ECE5DA] bg-white px-2 py-1 text-[#1A1523]"
+              className="rounded-full border border-line bg-panel px-2 py-1 text-ink"
             >
               <option value="air">放送が近い順</option>
               <option value="added">登録が新しい順</option>
             </select>
-            <button type="button" onClick={() => setEdit((v) => !v)} className="text-[#C2772A]">
+            <button type="button" onClick={() => setEdit((v) => !v)} className="text-amber">
               {edit ? "完了" : "編集"}
             </button>
           </div>
 
           {/* 契約中サービス未設定のときは設定画面への短い導線を出す */}
           {subKeys.length === 0 && svcList.length > 0 && (
-            <p className="mt-1 text-right text-[11px] text-[#625B6E]">
-              <Link href="/settings" className="font-bold text-[#C2772A] underline-offset-2 hover:underline">
+            <p className="mt-1 text-right text-[11px] text-ink-2">
+              <Link href="/settings" className="font-bold text-amber underline-offset-2 hover:underline">
                 設定
               </Link>
               で契約中の配信サービスを選ぶと優先表示できます
@@ -411,14 +411,14 @@ export default function MyListHome() {
           )}
 
           {works === null ? (
-            <p className="mt-6 text-sm text-black/50">読み込み中…</p>
+            <p className="mt-6 text-sm text-ink-2">読み込み中…</p>
           ) : works.length === 0 ? (
-            <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-[#ECE5DA] bg-white p-6 text-center text-sm text-black/50">
+            <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-line bg-panel p-6 text-center text-sm text-ink-2">
               <Mascot pose="point" h={120} />
               <p>まだ登録がありません。「検索」タブから作品を登録すると、新話・配信入りが通知されます。</p>
             </div>
           ) : shown.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-6 text-sm text-black/50">
+            <div className="mt-4 rounded-2xl border border-line bg-panel p-6 text-sm text-ink-2">
               該当する作品はありません。
             </div>
           ) : (
@@ -429,7 +429,7 @@ export default function MyListHome() {
                   const open = openSeries.has(g.seriesId) || edit;
                   const shownItems = open ? g.items : [g.rep];
                   return (
-                    <li key={`s-${g.seriesId}`} className="rounded-2xl border border-[#ECE5DA] bg-white p-3">
+                    <li key={`s-${g.seriesId}`} className="rounded-2xl border border-line bg-panel p-3">
                       <button
                         type="button"
                         onClick={() =>
@@ -440,19 +440,19 @@ export default function MyListHome() {
                             return next;
                           })
                         }
-                        className="flex w-full items-center justify-between gap-2 border-b border-black/5 pb-2 text-left"
+                        className="flex w-full items-center justify-between gap-2 border-b border-line pb-2 text-left"
                       >
                         <span className="min-w-0">
-                          <span className="block truncate text-[13px] font-extrabold text-[#1A1523]">📚 {g.title}</span>
-                          <span className="block text-[10px] text-[#625B6E]">
+                          <span className="block truncate text-[13px] font-extrabold text-ink">📚 {g.title}</span>
+                          <span className="block text-[10px] text-ink-2">
                             シリーズ {g.items.length}作品を登録中{open ? "（公開順の目安）" : "・次に見る作品を表示中"}
                           </span>
                         </span>
-                        <span className="flex-none rounded-full bg-[#F6E9D5] px-2 py-1 text-[11px] font-bold text-[#8A5518]">
+                        <span className="flex-none rounded-full bg-amber-soft px-2 py-1 text-[11px] font-bold text-amber-ink">
                           {open ? (edit ? "編集中" : "閉じる ▴") : "展開 ▾"}
                         </span>
                       </button>
-                      <div className="divide-y divide-black/5">
+                      <div className="divide-y divide-line">
                         {shownItems.map((w) => (
                           <div key={w.id} className="pt-3 [&:not(:last-child)]:pb-3">
                             {workCard(w)}
@@ -463,7 +463,7 @@ export default function MyListHome() {
                   );
                 }
                 return (
-                  <li key={g.w.id} className="rounded-2xl border border-[#ECE5DA] bg-white p-3">
+                  <li key={g.w.id} className="rounded-2xl border border-line bg-panel p-3">
                     {workCard(g.w)}
                   </li>
                 );
@@ -499,16 +499,16 @@ export default function MyListHome() {
                         )}
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="truncate text-sm font-bold text-[#1A1523]">{w.title}</span>
+                            <span className="truncate text-sm font-bold text-ink">{w.title}</span>
                             <span
                               className={`flex-none rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                                airing ? "bg-[#FDEAEA] text-[#DC2626]" : "bg-black/5 text-black/50"
+                                airing ? "bg-[#3A1F26] text-[#FF8A8A]" : "bg-black/5 text-ink-2"
                               }`}
                             >
                               {airing ? "放送中" : "放送終了"}
                             </span>
                           </div>
-                          <p className="mt-0.5 truncate text-[11px] text-[#625B6E]">{next ?? w.meta}</p>
+                          <p className="mt-0.5 truncate text-[11px] text-ink-2">{next ?? w.meta}</p>
                           {(combinedServices.get(w.id) ?? []).length > 0 && (
                             <div className="mt-1 flex gap-1.5">
                               {/* 契約中サービスを先頭に並べ、✓マーク（色に依存しない印）を付ける */}
@@ -518,7 +518,7 @@ export default function MyListHome() {
                                     <ServiceIcon name={s} size={18} />
                                     <span
                                       aria-label="契約中"
-                                      className="absolute -right-1 -top-1 flex h-3 w-3 items-center justify-center rounded-full bg-white text-[8px] font-black leading-none text-[#C2772A] ring-1 ring-[#C2772A]"
+                                      className="absolute -right-1 -top-1 flex h-3 w-3 items-center justify-center rounded-full bg-panel text-[8px] font-black leading-none text-amber ring-1 ring-amber"
                                     >
                                       ✓
                                     </span>
@@ -536,7 +536,7 @@ export default function MyListHome() {
                           type="button"
                           onClick={() => unregister(w.id)}
                           disabled={busyId === w.id}
-                          className="flex-none rounded-full bg-[#FDEAEA] px-3 py-1 text-[11px] font-bold text-[#DC2626]"
+                          className="flex-none rounded-full bg-[#3A1F26] px-3 py-1 text-[11px] font-bold text-[#FF8A8A]"
                         >
                           {busyId === w.id ? "…" : "解除"}
                         </button>

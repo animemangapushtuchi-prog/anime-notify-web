@@ -65,14 +65,14 @@ export default async function LibraryServicePage({ params }: Props) {
           </p>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-white px-5 py-3">
+          <div className="rounded-2xl border border-line bg-panel px-5 py-3">
             <p className="text-[11px] text-ink-2">作品</p>
             <p className="num text-2xl font-bold text-ink">{list.length}</p>
           </div>
         }
       >
         <div className="mt-5">
-          <Link href="/streaming/library" className="inline-flex rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber">
+          <Link href="/streaming/library" className="inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber">
             ← 全サービスの早見表へ
           </Link>
         </div>

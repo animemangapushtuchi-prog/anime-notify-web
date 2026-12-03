@@ -65,7 +65,7 @@ export default function StatusPicker({
         className={`inline-flex flex-none items-center gap-1 rounded-full font-bold transition ${triggerCls} ${
           cur
             ? ""
-            : "border border-dashed border-[#C2772A] bg-[#FBF3E6] text-[#C2772A]"
+            : "border border-dashed border-amber bg-amber-wash text-amber"
         }`}
         style={cur ? { color: cur.color, background: cur.bg } : undefined}
       >
@@ -76,11 +76,11 @@ export default function StatusPicker({
       {open && (
         <>
           <div className="fixed inset-0 z-40 bg-black/30" onClick={() => setOpen(false)} />
-          <div className="fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-white p-4 pb-8 shadow-2xl">
+          <div className="fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-panel p-4 pb-8 shadow-2xl">
             <div className="mx-auto max-w-md">
-              <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#E5E5EC]" />
-              <p className="text-sm font-extrabold text-[#1A1523]">視聴ステータスを選ぶ</p>
-              <p className="mt-0.5 text-[11px] text-[#625B6E]">
+              <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-paper-2" />
+              <p className="text-sm font-extrabold text-ink">視聴ステータスを選ぶ</p>
+              <p className="mt-0.5 text-[11px] text-ink-2">
                 状態によって、届く通知の内容が変わります。
               </p>
               <div className="mt-3 space-y-1.5">
@@ -93,7 +93,7 @@ export default function StatusPicker({
                       type="button"
                       onClick={() => pick(s)}
                       className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition ${
-                        on ? "border-[#C2772A] bg-[#FBF3E6]" : "border-[#ECE5DA] bg-white"
+                        on ? "border-amber bg-amber-wash" : "border-line bg-panel"
                       }`}
                     >
                       <span
@@ -106,10 +106,10 @@ export default function StatusPicker({
                       >
                         {labelFor(s)}
                       </span>
-                      <span className="min-w-0 flex-1 text-[12px] leading-snug text-[#3A3342]">
+                      <span className="min-w-0 flex-1 text-[12px] leading-snug text-ink">
                         {noteFor(s)}
                       </span>
-                      {on && <span className="flex-none text-sm font-bold text-[#C2772A]">✓</span>}
+                      {on && <span className="flex-none text-sm font-bold text-amber">✓</span>}
                     </button>
                   );
                 })}
@@ -121,7 +121,7 @@ export default function StatusPicker({
 
       {toast && (
         <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4">
-          <div className="max-w-[90%] rounded-full bg-[#1A1523] px-4 py-2 text-center text-xs font-bold text-white shadow-lg">
+          <div className="max-w-[90%] rounded-full bg-night-3 px-4 py-2 text-center text-xs font-bold text-white shadow-lg">
             {toast}
           </div>
         </div>

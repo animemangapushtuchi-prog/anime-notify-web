@@ -15,22 +15,22 @@ export default function SurveyCard() {
   }, []);
   if (!show) return null;
   return (
-    <div className="mb-4 rounded-2xl border border-[#E4DBFB] bg-[#F3EEFF] p-4">
-      <p className="text-sm font-bold text-[#1A1523]">📝 ベータ版アンケートにご協力ください</p>
-      <p className="mt-1 text-xs text-black/60">
+    <div className="mb-4 rounded-2xl border border-[#4A3D6B] bg-[#2C2442] p-4">
+      <p className="text-sm font-bold text-ink">📝 ベータ版アンケートにご協力ください</p>
+      <p className="mt-1 text-xs text-ink-2">
         匿名・1分で終わります。感想が次のアップデートに直結します。
       </p>
       <div className="mt-3 flex items-center gap-3">
         <Link
           href="/survey"
-          className="flex-1 rounded-xl bg-[#A8621F] py-2.5 text-center text-sm font-bold text-white"
+          className="flex-1 rounded-xl bg-amber-deep py-2.5 text-center text-sm font-bold text-white"
         >
           答える
         </Link>
         <button
           type="button"
           onClick={() => setShow(false)}
-          className="px-2 text-sm font-bold text-black/50"
+          className="px-2 text-sm font-bold text-ink-2"
         >
           あとで
         </button>

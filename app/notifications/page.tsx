@@ -50,17 +50,17 @@ function matchesFilter(kind: string, filter: string): boolean {
 function kindInfo(kind: string): { label: string; cls: string } {
   switch (kind) {
     case "stream":
-      return { label: "配信入り", cls: "bg-[#E6F7F1] text-[#059669]" };
+      return { label: "配信入り", cls: "bg-[#1D3328] text-[#8FD6A8]" };
     case "adapt":
-      return { label: "発表", cls: "bg-[#F1E9FE] text-[#7C3AED]" };
+      return { label: "発表", cls: "bg-[#2C2442] text-[#C4A5FF]" };
     case "bcsoon":
-      return { label: "放送前", cls: "bg-[#FDEAEA] text-[#DC2626]" };
+      return { label: "放送前", cls: "bg-[#3A1F26] text-[#FF8A8A]" };
     case "bctomorrow":
-      return { label: "明日の予定", cls: "bg-[#FEF3C7] text-[#B45309]" };
+      return { label: "明日の予定", cls: "bg-amber-soft text-amber-ink" };
     case "test":
-      return { label: "テスト", cls: "bg-black/5 text-black/50" };
+      return { label: "テスト", cls: "bg-black/5 text-ink-2" };
     default:
-      return { label: "新話", cls: "bg-[#E8F0FE] text-[#2563EB]" };
+      return { label: "新話", cls: "bg-[#1E2A44] text-[#8DB4FF]" };
   }
 }
 function bucketOf(d: Date): string {
@@ -121,15 +121,15 @@ export default function NotificationsPage() {
   }, [user]);
 
   if (loading) {
-    return <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-black/50">読み込み中…</main>;
+    return <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
   }
   if (!user) {
     return (
       <main className="mx-auto max-w-md px-4 py-10">
-        <p className="text-sm text-black/60">ログインすると通知と履歴が使えます。</p>
+        <p className="text-sm text-ink-2">ログインすると通知と履歴が使えます。</p>
         <Link
           href="/login"
-          className="mt-3 inline-block rounded-full bg-[#A8621F] px-4 py-2 text-sm font-bold text-white"
+          className="mt-3 inline-block rounded-full bg-amber-deep px-4 py-2 text-sm font-bold text-white"
         >
           ログイン
         </Link>
@@ -188,7 +188,7 @@ export default function NotificationsPage() {
           type="button"
           onClick={markAllRead}
           disabled={unreadCount === 0}
-          className="rounded-full bg-[#F6E9D5] px-3 py-1 text-xs font-bold text-[#8A5518] disabled:opacity-40"
+          className="rounded-full bg-amber-soft px-3 py-1 text-xs font-bold text-amber-ink disabled:opacity-40"
         >
           ✓✓ 全既読{unreadCount > 0 ? `（${unreadCount}）` : ""}
         </button>
@@ -200,8 +200,8 @@ export default function NotificationsPage() {
           onClick={() => setUnreadOnly((value) => !value)}
           className={`rounded-full px-3 py-1 text-xs font-bold transition ${
             unreadOnly
-              ? "bg-[#1A1523] text-white"
-              : "border border-[#ECE5DA] bg-white text-[#625B6E]"
+              ? "bg-night-3 text-white"
+              : "border border-line bg-panel text-ink-2"
           }`}
         >
           未読のみ {unreadCount}
@@ -212,7 +212,7 @@ export default function NotificationsPage() {
             type="button"
             onClick={() => setFilter(t.key)}
             className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-              filter === t.key ? "bg-[#A8621F] text-white" : "bg-[#F6E9D5] text-[#C2772A]"
+              filter === t.key ? "bg-amber-deep text-white" : "bg-amber-soft text-amber"
             }`}
           >
             {t.label}
@@ -221,9 +221,9 @@ export default function NotificationsPage() {
       </div>
 
       {notifs === null ? (
-        <p className="mt-6 text-sm text-black/50">読み込み中…</p>
+        <p className="mt-6 text-sm text-ink-2">読み込み中…</p>
       ) : shown.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-[#ECE5DA] bg-white p-6 text-center text-sm text-black/50">
+        <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-line bg-panel p-6 text-center text-sm text-ink-2">
           {notifs.length === 0 ? (
             <>
               <Mascot pose="sleep" h={120} />
@@ -237,7 +237,7 @@ export default function NotificationsPage() {
         <div className="mt-5 space-y-6">
           {groups.map((g) => (
             <section key={g.label}>
-              <h2 className="text-xs font-bold text-black/40">{g.label}</h2>
+              <h2 className="text-xs font-bold text-ink-2">{g.label}</h2>
               <ul className="mt-2 space-y-2">
                 {g.items.map((n) => {
                   const k = kindInfo(n.kind);
@@ -267,8 +267,8 @@ export default function NotificationsPage() {
                       key={n.id}
                       className={`rounded-2xl border p-3 ${
                         n.read
-                          ? "border-[#ECE5DA] bg-white"
-                          : "border-[#C2772A]/30 bg-[#FBF3E6]"
+                          ? "border-line bg-panel"
+                          : "border-amber/30 bg-amber-wash"
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -278,28 +278,28 @@ export default function NotificationsPage() {
                           {k.label}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block whitespace-pre-line text-sm text-[#1A1523]">
+                          <span className="block whitespace-pre-line text-sm text-ink">
                             {n.text}
                           </span>
-                          <span className="mt-0.5 block text-[10px] text-black/40">
+                          <span className="mt-0.5 block text-[10px] text-ink-2">
                             {n.at ? fmtTime(n.at.toDate()) : ""}
                           </span>
                         </span>
                         {!n.read && (
-                          <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-[#A8621F]" />
+                          <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-amber-deep" />
                         )}
                       </div>
 
                       <div
                         className={`mt-3 flex flex-wrap items-center gap-2 border-t pt-2.5 ${
-                          n.read ? "border-[#ECE5DA]" : "border-[#C2772A]/15"
+                          n.read ? "border-line" : "border-amber/15"
                         }`}
                       >
                         {actionHref && (
                           <Link
                             href={actionHref}
                             onClick={() => markRead(n)}
-                            className="rounded-full bg-[#A8621F] px-3 py-1.5 text-[11px] font-bold text-white"
+                            className="rounded-full bg-amber-deep px-3 py-1.5 text-[11px] font-bold text-white"
                           >
                             {actionLabel} ›
                           </Link>
@@ -315,7 +315,7 @@ export default function NotificationsPage() {
                           <button
                             type="button"
                             onClick={() => markRead(n)}
-                            className="ml-auto px-2 py-1 text-[11px] font-bold text-[#625B6E]"
+                            className="ml-auto px-2 py-1 text-[11px] font-bold text-ink-2"
                           >
                             既読にする
                           </button>

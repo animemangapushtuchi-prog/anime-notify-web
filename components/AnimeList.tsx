@@ -1,0 +1,381 @@
+"use client";
+
+// 作品一覧（今期・過去・来期・サービス別・検索結果で共通。2026-12 レイアウト改修）。
+// 設計：上から「絞り込み・並べ替え」「該当作品数」「作品一覧」。PC は絞り込みを左、並べ替えを右。
+// 一覧は 1180px 以上で3列・961〜1179px で2列・960px 以下で1列。各作品は左に表紙（横5：縦7）、右に文字。
+// 右側は「放送年・季節」「作品名」「放送開始日」「配信先」の順。放送日と配信先は行の下側に揃える。
+// 配信先は公式ロゴを使わず名前の文字で出し、1件ずつ押せる（作品ページのリンクが無ければサービス内の検索へ）。
+// 配信先が3件以上あるときは代表2件と「ほか○件」。押すと全件を出す。
+// 絞り込み・並べ替えはアドレスの ?year=&season=&svc=&day=&sort= に残す（作品を開いて戻ったときに条件が残るように）。
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { useAuth } from "@/lib/auth";
+import { getUserPrefs, isSubscribedService } from "@/lib/subscriptions";
+import { publicSearchUrl, searchTitle, STREAM_SERVICES } from "@/lib/streaming";
+import { trackEvent } from "@/lib/track";
+import {
+  SEASON_ORDER,
+  SORTS,
+  periodLabel,
+  rankServices,
+  seasonJa,
+  serviceNameOf,
+  sortWorks,
+  startLabel,
+  type ListService,
+  type ListWork,
+  type SortKey,
+} from "@/lib/animeList";
+
+const PAGE = 60; // 一度に出す作品数（多いときは「さらに表示」）
+const WD = ["日", "月", "火", "水", "木", "金", "土"];
+
+type Filters = { year: string; season: string; svc: string; day: string; sort: SortKey; mine: boolean };
+
+export type AnimeListProps = {
+  works: ListWork[];
+  yearSeason?: boolean; // 放送年・季節の絞り込み（過去のアニメ）
+  serviceFilter?: boolean; // 配信サービスの絞り込み
+  dayFilter?: boolean; // 配信の曜日の絞り込み（今期）
+  lockedService?: string; // サービス別ページ：このサービスを先頭に出す
+  defaultSort?: SortKey;
+  emptyText?: string;
+  showWeekly?: boolean; // 「毎週○曜 ○○:○○ 配信」を出す（今期）
+};
+
+const DEFAULTS = (sort: SortKey): Filters => ({ year: "", season: "", svc: "", day: "", sort, mine: false });
+
+export default function AnimeList({
+  works,
+  yearSeason = false,
+  serviceFilter = false,
+  dayFilter = false,
+  lockedService,
+  defaultSort = "new",
+  emptyText = "該当する作品はありません。",
+  showWeekly = false,
+}: AnimeListProps) {
+  const { user } = useAuth();
+  const [f, setF] = useState<Filters>(DEFAULTS(defaultSort));
+  const [limit, setLimit] = useState(PAGE);
+  const [open, setOpen] = useState<Set<number>>(new Set());
+  const [subKeys, setSubKeys] = useState<string[]>([]);
+
+  // アドレスに残した条件を戻す（戻る操作で開き直したとき）
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const sort = SORTS.some((s) => s.key === sp.get("sort")) ? (sp.get("sort") as SortKey) : defaultSort;
+    const next: Filters = {
+      year: sp.get("year") ?? "",
+      season: sp.get("season") ?? "",
+      svc: sp.get("svc") ?? "",
+      day: sp.get("day") ?? "",
+      sort,
+      mine: sp.get("mine") === "1",
+    };
+    if (JSON.stringify(next) !== JSON.stringify(DEFAULTS(defaultSort))) setF(next);
+    const n = Number(sessionStorage.getItem(`listLimit:${location.pathname}${location.search}`));
+    if (n > PAGE) setLimit(n);
+  }, [defaultSort]);
+
+  useEffect(() => {
+    if (!user) return;
+    getUserPrefs(user.uid).then((p) => setSubKeys(p.services)).catch(() => {});
+  }, [user]);
+
+  const update = (patch: Partial<Filters>) => {
+    const next = { ...f, ...patch };
+    setF(next);
+    setLimit(PAGE);
+    if (patch.svc || patch.mine) trackEvent("filter");
+    const sp = new URLSearchParams(window.location.search);
+    for (const k of ["year", "season", "svc", "day"] as const) {
+      if (next[k]) sp.set(k, next[k]);
+      else sp.delete(k);
+    }
+    if (next.sort !== defaultSort) sp.set("sort", next.sort);
+    else sp.delete("sort");
+    if (next.mine) sp.set("mine", "1");
+    else sp.delete("mine");
+    const qs = sp.toString();
+    window.history.replaceState(window.history.state, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
+  };
+  const reset = () => update(DEFAULTS(defaultSort));
+
+  // 選べる年・サービス（データにあるものだけ）
+  const years = useMemo(
+    () => [...new Set(works.map((w) => w.year).filter((y): y is number => !!y))].sort((a, b) => b - a),
+    [works]
+  );
+  const services = useMemo(() => {
+    const c = new Map<string, number>();
+    for (const w of works) for (const s of w.services) c.set(s.key, (c.get(s.key) ?? 0) + 1);
+    return STREAM_SERVICES.filter((s) => c.has(s.key))
+      .map((s) => ({ key: s.key, name: serviceNameOf(s.key), count: c.get(s.key)! }))
+      .sort((a, b) => b.count - a.count);
+  }, [works]);
+
+  const shown = useMemo(() => {
+    const list = works.filter((w) => {
+      if (f.year && String(w.year) !== f.year) return false;
+      if (f.season && w.season !== f.season) return false;
+      if (f.svc && !w.services.some((s) => s.key === f.svc)) return false;
+      if (f.day && !w.weekly?.startsWith(`毎週${WD[Number(f.day)]}曜`)) return false;
+      if (f.mine && !w.services.some((s) => isSubscribedService(serviceNameOf(s.key), subKeys))) return false;
+      return true;
+    });
+    return sortWorks(list, f.sort);
+  }, [works, f, subKeys]);
+
+  const filtering = !!(f.year || f.season || f.svc || f.day || f.mine);
+  const preferred = new Set([lockedService, f.svc].filter((x): x is string => !!x));
+
+  // スマホは「見出しの下に選択欄」を2列に並べ、PC は1行に「絞り込みを左・並べ替えを右」
+  const select = "w-full rounded-[5px] border border-[#637085] bg-panel-2 py-2 pl-3 pr-8 text-[15px] text-ink sm:w-auto";
+  const label = "grid min-w-0 gap-1 text-[13px] text-[#c6ceda] sm:flex sm:items-center sm:gap-2.5 sm:text-[15px]";
+
+  return (
+    <div>
+      {/* 絞り込み・並べ替え */}
+      <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-3 border-y border-line py-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5">
+        {yearSeason && (
+          <>
+            <label className={label}>
+              放送年
+              <select value={f.year} onChange={(e) => update({ year: e.target.value })} className={select}>
+                <option value="">すべての年</option>
+                {years.map((y) => (
+                  <option key={y} value={y}>{y}年</option>
+                ))}
+              </select>
+            </label>
+            <label className={label}>
+              季節
+              <select value={f.season} onChange={(e) => update({ season: e.target.value })} className={select}>
+                <option value="">すべての季節</option>
+                {SEASON_ORDER.map((s) => (
+                  <option key={s} value={s}>{seasonJa(s)}</option>
+                ))}
+              </select>
+            </label>
+          </>
+        )}
+        {serviceFilter && services.length > 1 && (
+          <label className={label}>
+            配信サービス
+            <select value={f.svc} onChange={(e) => update({ svc: e.target.value })} className={select}>
+              <option value="">すべて</option>
+              {services.map((s) => (
+                <option key={s.key} value={s.key}>
+                  {s.name}（{s.count}）
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {dayFilter && (
+          <label className={label}>
+            曜日
+            <select value={f.day} onChange={(e) => update({ day: e.target.value })} className={select}>
+              <option value="">すべて</option>
+              {WD.map((w, i) => (
+                <option key={w} value={i}>{w}曜</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {serviceFilter && user && subKeys.length > 0 && (
+          <label className="col-span-2 flex items-center gap-2 text-[15px] text-[#c6ceda]">
+            <input type="checkbox" checked={f.mine} onChange={(e) => update({ mine: e.target.checked })} className="h-4 w-4 accent-[#ffca74]" />
+            契約中のサービスだけ
+          </label>
+        )}
+        <label className={`${label} sm:ml-auto`}>
+          並べ替え
+          <select value={f.sort} onChange={(e) => update({ sort: e.target.value as SortKey })} className={select}>
+            {SORTS.map((s) => (
+              <option key={s.key} value={s.key}>{s.label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <p className="mt-4 text-[14px] text-ink-2" aria-live="polite">
+        {shown.length > 0 ? `${shown.length}作品` : emptyText}
+      </p>
+      {shown.length === 0 && filtering && (
+        <button type="button" onClick={reset} className="mt-3 rounded-md border border-line px-4 py-2 text-sm font-bold text-ink hover:border-bell">
+          条件をすべて戻す
+        </button>
+      )}
+
+      {shown.length > 0 && (
+        <ul className="mt-1 grid grid-cols-1 min-[961px]:grid-cols-2 min-[961px]:gap-x-[42px] min-[1180px]:grid-cols-3 min-[1180px]:gap-x-[26px]">
+          {shown.slice(0, limit).map((w) => (
+            <AnimeRow
+              key={w.id}
+              w={w}
+              preferred={preferred}
+              expanded={open.has(w.id)}
+              onExpand={() => setOpen((p) => new Set(p).add(w.id))}
+              showWeekly={showWeekly}
+            />
+          ))}
+        </ul>
+      )}
+
+      {shown.length > limit && (
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              const n = limit + PAGE;
+              setLimit(n);
+              try {
+                sessionStorage.setItem(`listLimit:${location.pathname}${location.search}`, String(n));
+              } catch {
+                /* noop */
+              }
+            }}
+            className="rounded-md border border-line px-5 py-2.5 text-sm font-bold text-ink transition hover:border-bell"
+          >
+            さらに表示（残り {shown.length - limit} 作品）
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// 表紙：横5：縦7。原画像は縦横同じ割合で拡大・縮小し、はみ出す部分だけ切る（顔が上寄りの絵が多いので中央より少し上を残す）
+export function Cover({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <span className={`block aspect-[5/7] overflow-hidden rounded-md bg-panel-2 ${className}`}>
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[center_17%]" />
+      ) : (
+        <span aria-hidden="true" className="flex h-full w-full items-center justify-center text-[11px] text-ink-2/70">
+          画像なし
+        </span>
+      )}
+    </span>
+  );
+}
+
+function ServiceChip({ s, title }: { s: ListService; title: string }) {
+  const name = serviceNameOf(s.key);
+  const search = s.url ? null : publicSearchUrl(s.key, title);
+  const href = s.url ?? search;
+  const marks = [s.exclusive && "独占", s.fastest && "最速", s.rental && "レンタル"].filter(Boolean) as string[];
+  const inner = (
+    <>
+      {name}
+      {s.url && <span aria-hidden="true" className="text-[10px] text-ink-2">↗</span>}
+      {marks.map((m) => (
+        <span key={m} className={`text-[10px] font-bold ${m === "独占" ? "text-[#FF9C9C]" : m === "最速" ? "text-[#8FD6A8]" : "text-ink-2"}`}>
+          {m}
+        </span>
+      ))}
+    </>
+  );
+  const cls = "inline-flex items-center gap-1 rounded border border-[#414d60] px-[7px] py-0.5 text-[12px] leading-[1.5] text-[#e0e5ed]";
+  return href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={search ? `${name}で「${searchTitle(title)}」を検索` : `${name}の作品ページ`}
+      aria-label={search ? `${name}で「${searchTitle(title)}」を検索（新しいタブ）` : `${name}で「${title}」を見る（新しいタブ）${marks.length ? `・${marks.join("・")}` : ""}`}
+      className={`${cls} transition hover:border-bell hover:text-ink`}
+    >
+      {inner}
+    </a>
+  ) : (
+    <span className={cls}>{inner}</span>
+  );
+}
+
+// 今日（日本時間、YYYY-MM-DD）。放送開始前の作品だけ「未発表・確認中」と出すのに使う
+const TODAY_JST = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+
+export function AnimeRow({
+  w,
+  preferred = new Set(),
+  expanded = false,
+  onExpand,
+  showWeekly = false,
+  extra,
+}: {
+  w: ListWork;
+  preferred?: Set<string>;
+  expanded?: boolean;
+  onExpand?: () => void;
+  showWeekly?: boolean;
+  extra?: ReactNode; // 行の下に足す要素（検索結果の「シリーズ全○作品」など）
+}) {
+  const ranked = rankServices(w.services, preferred);
+  const visible = expanded || ranked.length <= 3 ? ranked : ranked.slice(0, 2);
+  const hidden = ranked.length - visible.length;
+  const period = periodLabel(w);
+  return (
+    <li className="grid grid-cols-[92px_minmax(0,1fr)] gap-3.5 border-b border-line-soft py-5 min-[551px]:grid-cols-[125px_minmax(0,1fr)] min-[551px]:gap-[23px] min-[1180px]:grid-cols-[110px_minmax(0,1fr)] min-[1180px]:gap-4">
+      <Link href={`/work/${w.id}`} tabIndex={-1} aria-hidden="true" className="self-start">
+        <Cover src={w.cover} />
+      </Link>
+      <div className="flex min-w-0 flex-col items-start py-0.5">
+        {period && <p className="text-[13px] tracking-[0.05em] text-period">{period}</p>}
+        <h3 className="mb-3 mt-1.5 text-[19px] font-bold leading-[1.4] [overflow-wrap:anywhere] min-[551px]:text-[22px] min-[1180px]:text-[20px]">
+          <Link href={`/work/${w.id}`} className="hover:text-bell hover:underline">
+            {w.title}
+          </Link>
+        </h3>
+        <dl className="mt-auto grid w-full gap-2">
+          <div className="grid grid-cols-1 items-baseline gap-0.5 min-[551px]:grid-cols-[60px_minmax(0,1fr)] min-[551px]:gap-2">
+            <dt className="whitespace-nowrap text-[13px] text-[#b6bfcc]">{w.movie ? "公開" : "放送開始"}</dt>
+            <dd className={`num text-[14px] ${w.start ? "text-ink" : "text-ink-2"}`}>{startLabel(w.start)}</dd>
+          </div>
+          {w.broadcast && (
+            <div className="grid grid-cols-1 items-baseline gap-0.5 min-[551px]:grid-cols-[60px_minmax(0,1fr)] min-[551px]:gap-2">
+              <dt className="whitespace-nowrap text-[13px] text-[#b6bfcc]">テレビ</dt>
+              <dd className="num text-[14px] text-ink">{w.broadcast}</dd>
+            </div>
+          )}
+          {showWeekly && w.weekly && (
+            <div className="grid grid-cols-1 items-baseline gap-0.5 min-[551px]:grid-cols-[60px_minmax(0,1fr)] min-[551px]:gap-2">
+              <dt className="whitespace-nowrap text-[13px] text-[#b6bfcc]">配信</dt>
+              <dd className="num text-[14px] text-ink">{w.weekly}</dd>
+            </div>
+          )}
+          <div className="grid grid-cols-1 items-baseline gap-1 min-[551px]:grid-cols-[60px_minmax(0,1fr)] min-[551px]:gap-2">
+            <dt className="whitespace-nowrap text-[13px] text-[#b6bfcc]">配信先</dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {ranked.length === 0 ? (
+                <span className="text-[13px] text-ink-2">
+                  {w.start && w.start > TODAY_JST ? "未発表・確認中" : "アニミル！では未確認"}
+                </span>
+              ) : (
+                <>
+                  {visible.map((s) => (
+                    <ServiceChip key={s.key} s={s} title={w.title} />
+                  ))}
+                  {hidden > 0 && (
+                    <button
+                      type="button"
+                      onClick={onExpand}
+                      aria-label={`${w.title}の配信先をすべて表示（ほか${hidden}件）`}
+                      className="rounded px-1.5 py-0.5 text-[12px] font-bold text-bell underline-offset-2 hover:underline"
+                    >
+                      ほか{hidden}件
+                    </button>
+                  )}
+                </>
+              )}
+            </dd>
+          </div>
+        </dl>
+        {extra}
+      </div>
+    </li>
+  );
+}

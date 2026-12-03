@@ -19,7 +19,7 @@ import { getWorks, addWorks, type Work } from "@/lib/works";
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-[11px] font-bold text-[#625B6E]">{title}</p>
+      <p className="text-[11px] font-bold text-ink-2">{title}</p>
       <div className="mt-1">{children}</div>
     </div>
   );
@@ -27,8 +27,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function AnimeRow({ id, label }: { id: number; label: string }) {
   return (
     <a href={`/work/${id}`} className="flex items-center justify-between py-1 text-sm">
-      <span className="font-semibold text-[#C2772A] hover:underline">{label}</span>
-      <span className="flex-none text-black/30">›</span>
+      <span className="font-semibold text-amber hover:underline">{label}</span>
+      <span className="flex-none text-ink-2">›</span>
     </a>
   );
 }
@@ -36,22 +36,22 @@ function AnimeRow({ id, label }: { id: number; label: string }) {
 // チェーン作品の状態バッジ（色だけに依存せず文言で区別）
 function ChainBadge({ mine, isCurrent }: { mine: Work | undefined; isCurrent: boolean }) {
   if (isCurrent) {
-    return <span className="flex-none rounded-full bg-[#F6E9D5] px-2 py-0.5 text-[10px] font-bold text-[#8A5518]">この作品</span>;
+    return <span className="flex-none rounded-full bg-amber-soft px-2 py-0.5 text-[10px] font-bold text-amber-ink">この作品</span>;
   }
   if (!mine) {
-    return <span className="flex-none rounded-full border border-[#ECE5DA] px-2 py-0.5 text-[10px] font-bold text-black/40">未登録</span>;
+    return <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[10px] font-bold text-ink-2">未登録</span>;
   }
   if (mine.watchStatus === "watched") {
-    return <span className="flex-none rounded-full bg-[#F1E9FE] px-2 py-0.5 text-[10px] font-bold text-[#7C3AED]">✓ 視聴済み</span>;
+    return <span className="flex-none rounded-full bg-[#2C2442] px-2 py-0.5 text-[10px] font-bold text-[#C4A5FF]">✓ 視聴済み</span>;
   }
   if (mine.watchedEpisode && mine.watchedEpisode > 0) {
     return (
-      <span className="flex-none rounded-full bg-[#E6F7F1] px-2 py-0.5 text-[10px] font-bold text-[#047857]">
+      <span className="flex-none rounded-full bg-[#1D3328] px-2 py-0.5 text-[10px] font-bold text-[#8FD6A8]">
         第{mine.watchedEpisode}話まで視聴
       </span>
     );
   }
-  return <span className="flex-none rounded-full bg-[#E6F7F1] px-2 py-0.5 text-[10px] font-bold text-[#047857]">🔔 通知登録中</span>;
+  return <span className="flex-none rounded-full bg-[#1D3328] px-2 py-0.5 text-[10px] font-bold text-[#8FD6A8]">🔔 通知登録中</span>;
 }
 
 // チェーンから一括登録候補（Work）を作る。seriesIdは公開順で最初の作品ID
@@ -112,7 +112,7 @@ export default function RelatedWorks({
   }, [user]);
 
   if (!data) {
-    return <p className="py-1 text-xs text-black/50">シリーズ全体を確認中…</p>;
+    return <p className="py-1 text-xs text-ink-2">シリーズ全体を確認中…</p>;
   }
 
   const related = data.related.length > 0 ? data.related : fallback;
@@ -187,7 +187,7 @@ export default function RelatedWorks({
     <div className="space-y-3">
       {data.chain.length > 0 && (
         <Section title="テレビシリーズ（公開順の目安）">
-          <div className="divide-y divide-black/5">
+          <div className="divide-y divide-line">
             {data.chain.map((c, i) => {
               const mine = (works ?? []).find((w) => w.id === c.id);
               return (
@@ -199,10 +199,10 @@ export default function RelatedWorks({
                     <span className="h-12 w-8 flex-none rounded bg-black/5" />
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className={`block truncate text-sm font-semibold ${c.isCurrent ? "text-[#1A1523]" : "text-[#C2772A] hover:underline"}`}>
+                    <span className={`block truncate text-sm font-semibold ${c.isCurrent ? "text-ink" : "text-amber hover:underline"}`}>
                       {i + 1}. {c.title}
                     </span>
-                    <span className="block text-[10px] text-[#625B6E]">
+                    <span className="block text-[10px] text-ink-2">
                       {[seasonLabel(c.season, c.seasonYear) || (c.startYear ? `${c.startYear}年` : ""), c.episodes ? `全${c.episodes}話` : "", formatJa(c.format)]
                         .filter(Boolean)
                         .join("　")}
@@ -216,13 +216,13 @@ export default function RelatedWorks({
 
           {/* シリーズをまとめて登録（現在見つかっているテレビシリーズのみ。劇場版・OVA等は個別登録） */}
           {showBulk && (
-            <div className="mt-2 rounded-xl bg-[#FBF3E6] p-3">
+            <div className="mt-2 rounded-xl bg-amber-wash p-3">
               {user ? (
                 works === null ? (
-                  <p className="text-xs text-black/40">登録状況を確認中…</p>
+                  <p className="text-xs text-ink-2">登録状況を確認中…</p>
                 ) : (
                   <>
-                    <p className="text-[11px] text-[#625B6E]">
+                    <p className="text-[11px] text-ink-2">
                       登録済み {registeredCount}作品／未登録 {unregistered.length}作品　（使用枠 {unregistered.length}・空き枠 {freeSlots}）
                     </p>
                     <button
@@ -231,8 +231,8 @@ export default function RelatedWorks({
                       disabled={busy || unregistered.length === 0}
                       className={`mt-2 w-full rounded-xl py-2.5 text-sm font-bold ${
                         unregistered.length === 0
-                          ? "bg-[#E6F7F1] text-[#047857]"
-                          : "bg-[#A8621F] text-white disabled:opacity-60"
+                          ? "bg-[#1D3328] text-[#8FD6A8]"
+                          : "bg-amber-deep text-white disabled:opacity-60"
                       }`}
                     >
                       {busy
@@ -251,22 +251,22 @@ export default function RelatedWorks({
                     type="button"
                     onClick={guestBulkRegister}
                     disabled={busy}
-                    className="block w-full rounded-xl bg-[#A8621F] py-2.5 text-center text-sm font-bold text-white disabled:opacity-60"
+                    className="block w-full rounded-xl bg-amber-deep py-2.5 text-center text-sm font-bold text-white disabled:opacity-60"
                   >
                     {busy ? "登録中…" : "🔔 シリーズをまとめて登録（登録なしでOK）"}
                   </button>
-                  <p className="mt-1 text-[10px] leading-snug text-black/40">
+                  <p className="mt-1 text-[10px] leading-snug text-ink-2">
                     メール登録なしでも5作品まで使えます（押すとゲスト利用が始まります）。
-                    <Link href={`/login?next=${encodeURIComponent(`/work/${id}`)}`} className="font-bold text-[#C2772A]">
+                    <Link href={`/login?next=${encodeURIComponent(`/work/${id}`)}`} className="font-bold text-amber">
                       ログイン／メール登録
                     </Link>
                   </p>
                 </>
               )}
               <p aria-live="polite" className="mt-1">
-                {msg && <span className="block text-[11px] font-semibold text-[#1A1523]">{msg}</span>}
+                {msg && <span className="block text-[11px] font-semibold text-ink">{msg}</span>}
               </p>
-              <p className="mt-1 text-[10px] leading-snug text-black/40">
+              <p className="mt-1 text-[10px] leading-snug text-ink-2">
                 現在見つかっているテレビシリーズをまとめて登録します。将来発表される続編は含まれません。
               </p>
             </div>
@@ -290,18 +290,18 @@ export default function RelatedWorks({
       {manga.length > 0 && (
         <Section title="原作・漫画・小説">
           {manga.map((r) => (
-            <p key={r.id} className="py-1 text-sm text-[#1A1523]">
+            <p key={r.id} className="py-1 text-sm text-ink">
               {r.title}
-              <span className="ml-1 text-xs text-[#625B6E]">
+              <span className="ml-1 text-xs text-ink-2">
                 （{formatJa(r.format)}）
               </span>
             </p>
           ))}
         </Section>
       )}
-      {empty && <p className="py-1 text-xs text-black/50">関連作品は見つかりませんでした。</p>}
+      {empty && <p className="py-1 text-xs text-ink-2">関連作品は見つかりませんでした。</p>}
       {!data.complete && (
-        <p className="text-[10px] text-black/40">
+        <p className="text-[10px] text-ink-2">
           ※ 一部を取得できませんでした（開き直すと再取得します）
         </p>
       )}

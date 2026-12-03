@@ -6,8 +6,11 @@
 //   万一空ページに当たっても直前の有効ページへ戻る（操作不能を防止）。
 // ・セッション内キャッシュ：遷移復帰でも再取得せず位置復元。
 // ・詳細ページの声優クリック → /search?person=名前 で自動表示。
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+// ・2026-12 レイアウト改修：上部の検索欄から /search?q=作品名 で来る（今期・過去の両方＝「アニメ」で探す）。
+//   結果は作品一覧と同じ3列の行（components/AnimeList.tsx の AnimeRow）。配信先は確認済みのものだけ /api/works/services から添える。
+//   並べ替えに「放送開始が新しい順・古い順・作品名順」を足し、既定は新しい順。
+import { Fragment, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   searchMediaPage,
   studioWorksPage,
@@ -19,7 +22,8 @@ import {
   type SeasonAnime,
   type Suggestion,
 } from "@/lib/anilist";
-import WorkCard from "@/components/WorkCard";
+import { AnimeRow } from "@/components/AnimeList";
+import type { ListService, ListWork } from "@/lib/animeList";
 import AdSlot from "@/components/AdSlot";
 import Mascot from "@/components/Mascot";
 
@@ -44,12 +48,40 @@ const MODES: Mode[] = [
 ];
 
 const SORTS = [
+  { key: "new", label: "放送開始が新しい順" },
+  { key: "old", label: "放送開始が古い順" },
+  { key: "name", label: "作品名順" },
   { key: "match", label: "関連順" },
+  { key: "popular", label: "人気順" },
   { key: "trending", label: "急上昇" },
-  { key: "popular", label: "人気" },
   { key: "score", label: "評価順" },
-  { key: "new", label: "新しい順" },
 ] as const;
+
+// 作品ID → 確認済みの配信先（1回だけ読む。窓口は6時間ごとに作り直される）
+let serviceIndex: Promise<Record<number, ListService[]>> | null = null;
+function loadServiceIndex(): Promise<Record<number, ListService[]>> {
+  if (!serviceIndex)
+    serviceIndex = fetch("/api/works/services")
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => {
+        serviceIndex = null;
+        return {};
+      });
+  return serviceIndex;
+}
+
+function toListWork(a: SeasonAnime, services: Record<number, ListService[]>): ListWork {
+  return {
+    id: a.id,
+    title: a.title,
+    cover: a.coverUrl,
+    year: a.seasonYear ?? null,
+    season: a.season ?? null,
+    start: a.start ?? null,
+    movie: a.format === "劇場版" || a.format === "映画",
+    services: services[a.id] ?? [],
+  };
+}
 
 type Target = { kind: "studio" | "person"; id: number; name: string } | null;
 type PageData = { items: SeasonAnime[]; hasNext: boolean };
@@ -64,10 +96,21 @@ const makeKey = (mode: string, target: Target, q: string, sk: string, tags: stri
     : JSON.stringify({ mode, q: q.trim(), sk, tags: [...tags].sort() });
 
 export default function SearchPage() {
+  // 上部の検索欄から来たときの ?q= を読むため（読み込みはブラウザ側だけ）
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-[1440px] px-4 pb-6 pt-6 text-sm text-ink-2 sm:px-6 xl:px-[52px]">読み込み中…</main>}>
+      <SearchInner />
+    </Suspense>
+  );
+}
+
+function SearchInner() {
   const router = useRouter();
+  const params = useSearchParams();
+  const urlQ = params.get("q");
   const [q, setQ] = useState(() => lastState?.q ?? "");
   const [mode, setMode] = useState<string>(() => lastState?.mode ?? "airing");
-  const [sortKey, setSortKey] = useState<string>(() => lastState?.sortKey ?? "popular");
+  const [sortKey, setSortKey] = useState<string>(() => lastState?.sortKey ?? "new");
   const [tags, setTags] = useState<string[]>(() => lastState?.tags ?? []);
   const [target, setTarget] = useState<Target>(() => lastState?.target ?? null);
 
@@ -116,6 +159,22 @@ export default function SearchPage() {
     }
     return out;
   }, [items]);
+
+  // 上部の検索欄からの検索語（今期・過去の両方を探すので「アニメ」で探す）
+  useEffect(() => {
+    if (urlQ == null || urlQ === q) return;
+    setQ(urlQ);
+    setMode("anime");
+    setTarget(null);
+    setTags([]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlQ]);
+
+  const [svcIndex, setSvcIndex] = useState<Record<number, ListService[]>>({});
+  useEffect(() => {
+    loadServiceIndex().then(setSvcIndex);
+  }, []);
+  const [openSvc, setOpenSvc] = useState<Set<number>>(new Set());
 
   const keyRef = useRef<string>("");
   const listTopRef = useRef<HTMLDivElement | null>(null);
@@ -306,11 +365,10 @@ export default function SearchPage() {
       : cur.label;
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 pt-4 lg:max-w-[1400px] lg:px-8 lg:pt-6">
-      <div className="flex items-center gap-3">
-        <Mascot pose="search" h={60} />
-        <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">検索</h1>
-      </div>
+    <main className="mx-auto max-w-[1440px] px-4 pb-6 pt-5 sm:px-6 lg:pt-7 xl:px-[52px]">
+      <h1 className="text-[26px] font-black leading-tight tracking-[0.03em] text-ink sm:text-[32px]">
+        {q.trim() && cur.kind === "media" && !target ? "作品の検索結果" : "作品をさがす"}
+      </h1>
 
       <div className="relative mt-5">
         <svg aria-hidden="true" className="pointer-events-none absolute left-5 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-ink-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
@@ -332,10 +390,10 @@ export default function SearchPage() {
                 ? "声優・スタッフ名（例：宮野真守）"
                 : "作品名で検索"
           }
-          className="w-full rounded-2xl border border-line bg-white py-4 pl-14 pr-5 text-base shadow-[0_10px_30px_-20px_rgba(26,21,35,0.4)] outline-none transition focus:border-amber focus:shadow-[0_0_0_4px_rgba(194,119,42,0.15)]"
+          className="w-full rounded-2xl border border-line bg-panel py-4 pl-14 pr-5 text-base shadow-[0_10px_30px_-20px_rgba(26,21,35,0.4)] outline-none transition focus:border-amber focus:shadow-[0_0_0_4px_rgba(194,119,42,0.15)]"
         />
         {sugOpen && sug.length > 0 && (
-          <div className="absolute z-30 mt-1 w-full overflow-hidden rounded-xl border border-[#ECE5DA] bg-white shadow-xl">
+          <div className="absolute z-30 mt-1 w-full overflow-hidden rounded-xl border border-line bg-panel shadow-xl">
             {sug.map((s) => (
               <button
                 key={`${s.kind}-${s.id}`}
@@ -344,21 +402,21 @@ export default function SearchPage() {
                   e.preventDefault();
                   pickSuggestion(s);
                 }}
-                className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-[#FBF3E6]"
+                className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-amber-wash"
               >
                 {s.kind === "work" && s.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={s.cover} alt="" className="h-10 w-7 flex-none rounded object-cover" />
                 ) : (
-                  <span className="flex h-10 w-7 flex-none items-center justify-center rounded bg-[#F6E9D5] text-sm">
+                  <span className="flex h-10 w-7 flex-none items-center justify-center rounded bg-amber-soft text-sm">
                     {s.kind === "studio" ? "🎬" : s.kind === "person" ? "🎤" : "▶"}
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-bold text-[#1A1523]">{s.label}</span>
-                  <span className="block text-[10px] text-[#625B6E]">{s.sub}</span>
+                  <span className="block truncate text-[13px] font-bold text-ink">{s.label}</span>
+                  <span className="block text-[10px] text-ink-2">{s.sub}</span>
                 </span>
-                <span className="flex-none text-black/25">›</span>
+                <span className="flex-none text-ink-2">›</span>
               </button>
             ))}
           </div>
@@ -374,7 +432,7 @@ export default function SearchPage() {
               setMode(m.key);
               setTarget(null);
             }}
-            className={`rounded-full px-3 py-1 text-xs font-bold transition ${mode === m.key ? "bg-[#A8621F] text-white" : "bg-[#F6E9D5] text-[#8A5518]"}`}
+            className={`rounded-full px-3 py-1 text-xs font-bold transition ${mode === m.key ? "bg-amber-deep text-white" : "bg-amber-soft text-amber-ink"}`}
           >
             {m.label}
           </button>
@@ -383,10 +441,10 @@ export default function SearchPage() {
 
       {target && (
         <div className="mt-2 flex items-center gap-2">
-          <span className="rounded-full bg-[#F1E9FE] px-3 py-1 text-xs font-bold text-[#7C3AED]">
+          <span className="rounded-full bg-[#2C2442] px-3 py-1 text-xs font-bold text-[#C4A5FF]">
             {target.kind === "studio" ? "🎬" : "🎤"} {target.name}
           </span>
-          <button type="button" onClick={() => setTarget(null)} className="rounded-full border border-[#ECE5DA] bg-white px-2 py-1 text-[11px] font-bold text-[#625B6E]">
+          <button type="button" onClick={() => setTarget(null)} className="rounded-full border border-line bg-panel px-2 py-1 text-[11px] font-bold text-ink-2">
             解除 ×
           </button>
         </div>
@@ -395,7 +453,7 @@ export default function SearchPage() {
       {!entity && tags.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-2">
           {tags.map((t) => (
-            <button key={t} type="button" onClick={() => removeTag(t)} className="flex items-center gap-1 rounded-full bg-[#F1E9FE] px-3 py-1 text-xs font-bold text-[#7C3AED]">
+            <button key={t} type="button" onClick={() => removeTag(t)} className="flex items-center gap-1 rounded-full bg-[#2C2442] px-3 py-1 text-xs font-bold text-[#C4A5FF]">
               #{genreJa(t)} <span className="text-[10px]">×</span>
             </button>
           ))}
@@ -403,9 +461,9 @@ export default function SearchPage() {
       )}
 
       <div ref={listTopRef} className="mt-3 flex items-center justify-between scroll-mt-4">
-        <h2 className="text-xs font-bold text-[#8A5518]">{header}</h2>
+        <h2 className="text-xs font-bold text-amber-ink">{header}</h2>
         {!entity && (
-          <select value={sortKey} onChange={(e) => setSortKey(e.target.value)} className="rounded-full border border-[#ECE5DA] bg-white px-2 py-1 text-xs font-bold text-[#1A1523]">
+          <select value={sortKey} onChange={(e) => setSortKey(e.target.value)} className="rounded-full border border-line bg-panel px-2 py-1 text-xs font-bold text-ink">
             {SORTS.map((s) => (
               <option key={s.key} value={s.key}>{s.label}</option>
             ))}
@@ -414,56 +472,65 @@ export default function SearchPage() {
       </div>
 
       {entity && !target ? (
-        <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-6 text-sm text-black/50">
+        <div className="mt-4 rounded-2xl border border-line bg-panel p-6 text-sm text-ink-2">
           {cur.kind === "studio"
             ? "制作会社名を入力し、候補から選ぶと、その会社の制作作品が一覧表示されます（例：MAPPA、京アニ、ジブリ、ufotable）。"
             : "声優・スタッフ名を入力し、候補から選ぶと、その人の出演・参加作品が一覧表示されます。"}
         </div>
       ) : loading ? (
-        <p className="mt-4 text-sm text-black/50">読み込み中…</p>
+        <p className="mt-4 text-sm text-ink-2">読み込み中…</p>
       ) : items.length === 0 && searched ? (
-        <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-[#ECE5DA] bg-white p-6 text-center text-sm text-black/50">
+        <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-line bg-panel p-6 text-center text-sm text-ink-2">
           <Mascot pose="worried" h={110} />
           <p>見つかりませんでした。条件を変えてみてください。</p>
           {page > 1 && (
-            <button type="button" onClick={() => goToPage(1)} className="mt-3 rounded-lg border border-[#ECE5DA] bg-white px-3 py-1.5 text-xs font-bold text-[#8A5518]">
+            <button type="button" onClick={() => goToPage(1)} className="mt-3 rounded-lg border border-line bg-panel px-3 py-1.5 text-xs font-bold text-amber-ink">
               ← 最初のページに戻る
             </button>
           )}
         </div>
       ) : (
         <>
-          <ul className={`mt-4 grid grid-cols-2 gap-x-3 gap-y-5 transition-opacity sm:grid-cols-3 lg:grid-cols-5 ${paging ? "opacity-50" : ""}`}>
-            {groups.map((g) => {
+          <ul className={`mt-1 grid grid-cols-1 transition-opacity min-[961px]:grid-cols-2 min-[961px]:gap-x-[42px] min-[1180px]:grid-cols-3 min-[1180px]:gap-x-[26px] ${paging ? "opacity-50" : ""}`}>
+            {groups.map((g0) => {
+              // シリーズの代表は、確認済みの配信先がある作品を先にする（配信先の発表前の続編が代表になって、見られる作品が隠れないように）
+              const all = [g0.rep, ...g0.members];
+              const rep = all.find((a) => svcIndex[a.id]?.length) ?? g0.rep;
+              const g = { rep, members: all.filter((a) => a !== rep) };
               const total = g.members.length + 1;
-              const open = openGroups.has(g.rep.id);
+              const open = openGroups.has(g0.rep.id);
+              const row = (a: SeasonAnime, extra?: ReactNode) => (
+                <AnimeRow
+                  key={a.id}
+                  w={toListWork(a, svcIndex)}
+                  expanded={openSvc.has(a.id)}
+                  onExpand={() => setOpenSvc((p) => new Set(p).add(a.id))}
+                  extra={extra}
+                />
+              );
               return (
-                <Fragment key={g.rep.id}>
-                  <li>
-                    <WorkCard {...g.rep} />
-                    {g.members.length > 0 && (
+                <Fragment key={g0.rep.id}>
+                  {row(
+                    g.rep,
+                    g.members.length > 0 ? (
                       <button
                         type="button"
                         onClick={() =>
                           setOpenGroups((prev) => {
                             const next = new Set(prev);
-                            if (next.has(g.rep.id)) next.delete(g.rep.id);
-                            else next.add(g.rep.id);
+                            if (next.has(g0.rep.id)) next.delete(g0.rep.id);
+                            else next.add(g0.rep.id);
                             return next;
                           })
                         }
-                        className="mt-1 w-full rounded-lg bg-[#F6E9D5] px-2 py-1.5 text-[11px] font-bold text-[#8A5518]"
+                        aria-expanded={open}
+                        className="mt-2 rounded px-0 py-0.5 text-[12px] font-bold text-bell underline-offset-2 hover:underline"
                       >
-                        📚 シリーズ全{total}作品 {open ? "▴" : "▾"}
+                        シリーズ全{total}作品を{open ? "閉じる ▴" : "表示 ▾"}
                       </button>
-                    )}
-                  </li>
-                  {open &&
-                    g.members.map((m) => (
-                      <li key={m.id}>
-                        <WorkCard {...m} />
-                      </li>
-                    ))}
+                    ) : undefined
+                  )}
+                  {open && g.members.map((m) => row(m))}
                 </Fragment>
               );
             })}
@@ -472,19 +539,19 @@ export default function SearchPage() {
           {(page > 1 || hasNext) && (
             <>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-                <button type="button" onClick={() => goToPage(page - 1)} disabled={page <= 1 || paging} className="rounded-lg border border-[#ECE5DA] bg-white px-3 py-1.5 text-xs font-bold text-[#8A5518] disabled:opacity-40">← 前へ</button>
+                <button type="button" onClick={() => goToPage(page - 1)} disabled={page <= 1 || paging} className="rounded-lg border border-line bg-panel px-3 py-1.5 text-xs font-bold text-amber-ink disabled:opacity-40">← 前へ</button>
                 {lo > 1 && (
                   <>
-                    <button type="button" onClick={() => goToPage(1)} className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#625B6E]">1</button>
-                    {lo > 2 && <span className="px-1 text-xs text-black/30">…</span>}
+                    <button type="button" onClick={() => goToPage(1)} className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-ink-2">1</button>
+                    {lo > 2 && <span className="px-1 text-xs text-ink-2">…</span>}
                   </>
                 )}
                 {windowNums.map((n) => (
-                  <button key={n} type="button" onClick={() => goToPage(n)} disabled={paging} className={`rounded-lg px-2.5 py-1.5 text-xs font-bold ${n === page ? "bg-[#A8621F] text-white" : "text-[#625B6E]"}`}>{n}</button>
+                  <button key={n} type="button" onClick={() => goToPage(n)} disabled={paging} className={`rounded-lg px-2.5 py-1.5 text-xs font-bold ${n === page ? "bg-amber-deep text-white" : "text-ink-2"}`}>{n}</button>
                 ))}
-                <button type="button" onClick={() => goToPage(page + 1)} disabled={!hasNext || paging} className="rounded-lg border border-[#ECE5DA] bg-white px-3 py-1.5 text-xs font-bold text-[#8A5518] disabled:opacity-40">次へ →</button>
+                <button type="button" onClick={() => goToPage(page + 1)} disabled={!hasNext || paging} className="rounded-lg border border-line bg-panel px-3 py-1.5 text-xs font-bold text-amber-ink disabled:opacity-40">次へ →</button>
               </div>
-              <p className="mt-2 text-center text-[11px] text-black/40">
+              <p className="mt-2 text-center text-[11px] text-ink-2">
                 ページ {page}
                 {paging ? "　読み込み中…" : !hasNext ? "（最後）" : ""}
               </p>
@@ -495,7 +562,7 @@ export default function SearchPage() {
 
       {items.length > 0 && <AdSlot name="search" className="mt-8" />}
 
-      <p className="mt-6 text-[10px] text-black/40">出典：AniList</p>
+      <p className="mt-6 text-[10px] text-ink-2">出典：AniList</p>
     </main>
   );
 }

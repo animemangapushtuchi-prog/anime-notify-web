@@ -30,18 +30,18 @@ function Toggle({
   divider?: boolean;
 }) {
   return (
-    <div className={`flex items-center justify-between gap-4 py-3 ${divider ? "border-b border-black/5" : ""}`}>
+    <div className={`flex items-center justify-between gap-4 py-3 ${divider ? "border-b border-line" : ""}`}>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-[#1A1523]">{label}</p>
-        {note && <p className="mt-0.5 text-[11px] leading-snug text-black/50">{note}</p>}
+        <p className="text-sm font-semibold text-ink">{label}</p>
+        {note && <p className="mt-0.5 text-[11px] leading-snug text-ink-2">{note}</p>}
       </div>
       <button
         type="button"
         aria-pressed={value}
         onClick={() => onChange(!value)}
-        className={`relative h-6 w-11 flex-none rounded-full transition ${value ? "bg-[#A8621F]" : "bg-black/20"}`}
+        className={`relative h-6 w-11 flex-none rounded-full transition ${value ? "bg-amber-deep" : "bg-black/20"}`}
       >
-        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${value ? "left-[22px]" : "left-0.5"}`} />
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-panel transition-all ${value ? "left-[22px]" : "left-0.5"}`} />
       </button>
     </div>
   );
@@ -92,13 +92,13 @@ export default function SettingsPage() {
   }, [user]);
 
   if (loading) {
-    return <main className="mx-auto max-w-md px-4 py-10 text-sm text-black/50">読み込み中…</main>;
+    return <main className="mx-auto max-w-md px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
   }
   if (!user) {
     return (
       <main className="mx-auto max-w-md px-4 py-10">
-        <p className="text-sm text-black/60">ログインすると設定を保存できます。</p>
-        <Link href="/login" className="mt-3 inline-block rounded-full bg-[#A8621F] px-4 py-2 text-sm font-bold text-white">
+        <p className="text-sm text-ink-2">ログインすると設定を保存できます。</p>
+        <Link href="/login" className="mt-3 inline-block rounded-full bg-amber-deep px-4 py-2 text-sm font-bold text-white">
           ログイン
         </Link>
       </main>
@@ -161,16 +161,16 @@ export default function SettingsPage() {
       </div>
 
       {/* プロフィールカード */}
-      <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-        <div className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#F6E9D5]">
+      <div className="mt-5 flex items-center gap-3 rounded-2xl border border-line bg-panel p-4">
+        <div className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-amber-soft">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2772A" strokeWidth="2">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
           </svg>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-extrabold text-[#1A1523]">{idLabel}</p>
-          <p className="text-[11px] text-[#625B6E]">
+          <p className="truncate text-sm font-extrabold text-ink">{idLabel}</p>
+          <p className="text-[11px] text-ink-2">
             {accountType === "guest"
               ? "ゲスト利用"
               : accountType === "pending"
@@ -185,7 +185,7 @@ export default function SettingsPage() {
         {(isGuest || accountType === "pending") && (
           <Link
             href="/login"
-            className="flex-none rounded-xl bg-[#A8621F] px-3 py-1.5 text-xs font-bold text-white"
+            className="flex-none rounded-xl bg-amber-deep px-3 py-1.5 text-xs font-bold text-white"
           >
             {isGuest ? "メール登録" : "認証を確認"}
           </Link>
@@ -194,9 +194,9 @@ export default function SettingsPage() {
 
       {/* ゲストデータの注意（ゲスト時のみ） */}
       {isGuest && (
-        <p className="mt-2 rounded-2xl bg-[#FBF3E6] px-4 py-3 text-[11px] leading-relaxed text-[#625B6E]">
+        <p className="mt-2 rounded-2xl bg-amber-wash px-4 py-3 text-[11px] leading-relaxed text-ink-2">
           ゲストデータはこのブラウザに保存された匿名IDと結び付いています。ブラウザデータの削除、端末変更、ゲスト状態でのログアウト後は利用できなくなる場合があります。
-          <Link href="/login" className="font-bold text-[#C2772A] underline-offset-2 hover:underline">メール登録</Link>
+          <Link href="/login" className="font-bold text-amber underline-offset-2 hover:underline">メール登録</Link>
           するとデータを引き継いで保護できます。
         </p>
       )}
@@ -206,8 +206,8 @@ export default function SettingsPage() {
 
       {/* 通知トグル */}
       {s && (
-        <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-          <h2 className="mb-1 text-xs font-bold text-black/50">🔔 通知</h2>
+        <div className="mt-4 rounded-2xl border border-line bg-panel p-4">
+          <h2 className="mb-1 text-xs font-bold text-ink-2">🔔 通知</h2>
           <Toggle label="通知を受け取る" note="OFFにするとすべての通知が停止します（サーバー側で尊重）" value={s.enabled} onChange={(v) => save({ ...s, enabled: v })} />
           {s.enabled && (
             <>
@@ -220,19 +220,19 @@ export default function SettingsPage() {
       )}
 
       {/* 視聴できるテレビ放送＋放送リマインド */}
-      <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-        <h2 className="mb-1 text-xs font-bold text-black/50">📺 視聴できるテレビ放送（複数選択可）</h2>
-        <p className="mb-2 text-[11px] leading-snug text-black/50">
+      <div className="mt-4 rounded-2xl border border-line bg-panel p-4">
+        <h2 className="mb-1 text-xs font-bold text-ink-2">📺 視聴できるテレビ放送（複数選択可）</h2>
+        <p className="mb-2 text-[11px] leading-snug text-ink-2">
           選んだ放送局を「次回の放送」に優先表示し、下のリマインド通知にも使います。
         </p>
         {allChannels.length === 0 ? (
-          <p className="py-2 text-xs text-black/40">放送局を読み込み中…</p>
+          <p className="py-2 text-xs text-ink-2">放送局を読み込み中…</p>
         ) : (
           <div className="space-y-3">
             {GROUPS.map((g) =>
               grouped[g].length === 0 ? null : (
                 <div key={g}>
-                  <p className="text-[11px] font-bold text-[#625B6E]">{g}</p>
+                  <p className="text-[11px] font-bold text-ink-2">{g}</p>
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     {grouped[g].map((ch) => {
                       const on = channels.includes(ch);
@@ -241,7 +241,7 @@ export default function SettingsPage() {
                           key={ch}
                           type="button"
                           onClick={() => toggleChannel(ch)}
-                          className={`rounded-full px-3 py-1 text-xs font-bold transition ${on ? "bg-[#A8621F] text-white" : "bg-[#F6E9D5] text-[#8A5518]"}`}
+                          className={`rounded-full px-3 py-1 text-xs font-bold transition ${on ? "bg-amber-deep text-white" : "bg-amber-soft text-amber-ink"}`}
                         >
                           {ch}
                         </button>
@@ -253,36 +253,36 @@ export default function SettingsPage() {
             )}
           </div>
         )}
-        {channels.length > 0 && <p className="mt-2 text-[11px] text-[#625B6E]">選択中：{channels.length}局</p>}
+        {channels.length > 0 && <p className="mt-2 text-[11px] text-ink-2">選択中：{channels.length}局</p>}
 
-        <div className="mt-3 border-t border-black/5 pt-1">
-          <p className="pt-2 text-[11px] font-bold text-[#625B6E]">⏰ 放送リマインド（登録作品が上の局で放送されるとき）</p>
+        <div className="mt-3 border-t border-line pt-1">
+          <p className="pt-2 text-[11px] font-bold text-ink-2">⏰ 放送リマインド（登録作品が上の局で放送されるとき）</p>
           <Toggle label="放送30分前に通知" value={bn.before30} onChange={(v) => saveBn({ ...bn, before30: v })} />
           <Toggle label="前日にまとめて通知（前夜）" value={bn.dayBefore} onChange={(v) => saveBn({ ...bn, dayBefore: v })} divider={false} />
           {channels.length === 0 && (
-            <p className="mt-1 text-[11px] text-[#DC2626]">※ リマインドには、視聴できる放送局の選択が必要です。</p>
+            <p className="mt-1 text-[11px] text-[#FF8A8A]">※ リマインドには、視聴できる放送局の選択が必要です。</p>
           )}
         </div>
       </div>
 
       {/* 契約中の配信サービス */}
-      <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-        <h2 className="mb-1 text-xs font-bold text-black/50">📡 契約中の配信サービス</h2>
-        <p className="mb-2 text-[11px] leading-snug text-black/50">
+      <div className="mt-4 rounded-2xl border border-line bg-panel p-4">
+        <h2 className="mb-1 text-xs font-bold text-ink-2">📡 契約中の配信サービス</h2>
+        <p className="mb-2 text-[11px] leading-snug text-ink-2">
           選んだサービスを作品詳細とマイリストで優先表示します。未選択の場合はすべての配信先を同じ順序で表示します。
         </p>
         {SERVICE_KEYS.map((key, i) => (
           <Toggle key={key} label={key} value={services[key] ?? false} onChange={() => toggleService(key)} divider={i !== SERVICE_KEYS.length - 1} />
         ))}
         {Object.values(services).filter(Boolean).length > 0 && (
-          <p className="mt-2 text-[11px] text-[#625B6E]">
+          <p className="mt-2 text-[11px] text-ink-2">
             選択中：{Object.values(services).filter(Boolean).length}件
           </p>
         )}
-        <p className="mt-2 text-[11px] text-black/50">対応サービスは順次追加予定です。</p>
+        <p className="mt-2 text-[11px] text-ink-2">対応サービスは順次追加予定です。</p>
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-black/50">変更は自動で保存されます。</p>
+      <p className="mt-4 text-[11px] leading-relaxed text-ink-2">変更は自動で保存されます。</p>
     </main>
   );
 }

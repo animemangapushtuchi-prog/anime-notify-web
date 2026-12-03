@@ -14,17 +14,17 @@ function chipCls(c: string): string {
   switch (c) {
     case "アニメ化決定":
     case "発表":
-      return "bg-[#F1E9FE] text-[#7C3AED]";
+      return "bg-[#2C2442] text-[#C4A5FF]";
     case "PV公開":
-      return "bg-[#FDEAEA] text-[#DC2626]";
+      return "bg-[#3A1F26] text-[#FF8A8A]";
     case "放送日決定":
     case "放送開始":
-      return "bg-[#E8F0FE] text-[#2563EB]";
+      return "bg-[#1E2A44] text-[#8DB4FF]";
     case "配信入り":
     case "配信決定":
-      return "bg-[#E6F7F1] text-[#059669]";
+      return "bg-[#1D3328] text-[#8FD6A8]";
     default:
-      return "bg-[#F6E9D5] text-[#C2772A]";
+      return "bg-amber-soft text-amber";
   }
 }
 function dotColor(c: string): string {
@@ -47,14 +47,14 @@ function dotColor(c: string): string {
 
 export default function NewsTimeline() {
   return (
-    <ol className="relative ml-1 border-l-2 border-[#ECE5DA]">
+    <ol className="relative ml-1 border-l-2 border-line">
       {DUMMY.map((it, i) => (
         <li key={i} className="relative pb-4 pl-4 last:pb-0">
           <span
-            className="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-white"
+            className="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-paper"
             style={{ backgroundColor: dotColor(it.category) }}
           />
-          <p className="text-[11px] text-[#625B6E]">{it.date}</p>
+          <p className="text-[11px] text-ink-2">{it.date}</p>
           <div className="mt-0.5 flex items-start gap-2">
             <span
               className={`flex-none rounded-full px-2 py-0.5 text-[10px] font-bold ${chipCls(
@@ -63,7 +63,7 @@ export default function NewsTimeline() {
             >
               {it.category}
             </span>
-            <span className="text-[13px] font-bold text-[#1A1523]">{it.title}</span>
+            <span className="text-[13px] font-bold text-ink">{it.title}</span>
           </div>
         </li>
       ))}

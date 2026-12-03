@@ -66,12 +66,11 @@ export default function NextBroadcast({
   const at = useSyoboi ? prog!.st : (fallbackAt as number);
 
   return (
-    <section className="relative mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 overflow-hidden rounded-3xl bg-night px-5 py-4 text-white lg:px-6">
-      <div aria-hidden="true" className="starfield absolute inset-0 opacity-60" />
-      <h2 className="relative flex items-center gap-2 text-xs font-bold text-white/60">
+    <div className="relative mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 rounded-md bg-panel px-4 py-3 text-white">
+      <p className="relative flex items-center gap-2 text-xs font-bold text-white/60">
         <span className="h-2 w-2 animate-pulse-dot rounded-full bg-bell" />
         次回のテレビ放送
-      </h2>
+      </p>
       <p className="relative flex flex-wrap items-baseline gap-x-3 text-lg font-black">
         {ep != null && <span>第<span className="num">{ep}</span>話</span>}
         <span className="num text-bell">{fmt(at)}</span>
@@ -84,6 +83,6 @@ export default function NextBroadcast({
           ? `出典：しょぼいカレンダー（${scoped ? "視聴局を反映" : "全局から最速"}）`
           : "出典：AniList（日本時間）／テレビ局は未確認"}
       </p>
-    </section>
+    </div>
   );
 }

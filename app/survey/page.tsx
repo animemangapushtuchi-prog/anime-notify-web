@@ -30,8 +30,8 @@ function RadioRow({
   onChange: (v: string) => void;
 }) {
   return (
-    <div className="rounded-2xl border border-[#ECE5DA] bg-white p-4">
-      <p className="text-sm font-bold text-[#1A1523]">{q}</p>
+    <div className="rounded-2xl border border-line bg-panel p-4">
+      <p className="text-sm font-bold text-ink">{q}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {opts.map((o) => (
           <button
@@ -39,7 +39,7 @@ function RadioRow({
             type="button"
             onClick={() => onChange(o)}
             className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
-              value === o ? "bg-[#A8621F] text-white" : "bg-[#F6E9D5] text-[#C2772A]"
+              value === o ? "bg-amber-deep text-white" : "bg-amber-soft text-amber"
             }`}
           >
             {o}
@@ -92,9 +92,9 @@ export default function SurveyPage() {
     return (
       <main className="mx-auto max-w-md px-4 py-16 text-center">
         <p className="text-2xl">🙏</p>
-        <p className="mt-2 text-lg font-extrabold text-[#1A1523]">ご協力ありがとうございました！</p>
-        <p className="mt-1 text-sm text-black/60">いただいた感想は次の改善に活かします。</p>
-        <Link href="/" className="mt-5 inline-block rounded-full bg-[#A8621F] px-5 py-2.5 text-sm font-bold text-white">
+        <p className="mt-2 text-lg font-extrabold text-ink">ご協力ありがとうございました！</p>
+        <p className="mt-1 text-sm text-ink-2">いただいた感想は次の改善に活かします。</p>
+        <Link href="/" className="mt-5 inline-block rounded-full bg-amber-deep px-5 py-2.5 text-sm font-bold text-white">
           ホームへ
         </Link>
       </main>
@@ -104,15 +104,15 @@ export default function SurveyPage() {
   return (
     <main className="mx-auto max-w-md px-4 py-6">
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">ベータ版アンケート</h1>
-      <p className="mt-1 text-sm text-black/60">匿名・1分で終わります。感想が次のアップデートに直結します。</p>
+      <p className="mt-1 text-sm text-ink-2">匿名・1分で終わります。感想が次のアップデートに直結します。</p>
 
       <form onSubmit={submit} className="mt-4 space-y-3">
         {Object.entries(RADIOS).map(([k, v]) => (
           <RadioRow key={k} name={k} q={v.q} opts={[...v.opts]} value={ans[k] ?? ""} onChange={(x) => set(k, x)} />
         ))}
 
-        <div className="rounded-2xl border border-[#ECE5DA] bg-white p-4">
-          <p className="text-sm font-bold text-[#1A1523]">よく使う機能は？（複数可）</p>
+        <div className="rounded-2xl border border-line bg-panel p-4">
+          <p className="text-sm font-bold text-ink">よく使う機能は？（複数可）</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {FEATURES.map((f) => (
               <button
@@ -120,7 +120,7 @@ export default function SurveyPage() {
                 type="button"
                 onClick={() => toggleFeature(f)}
                 className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                  features.includes(f) ? "bg-[#A8621F] text-white" : "bg-[#F6E9D5] text-[#C2772A]"
+                  features.includes(f) ? "bg-amber-deep text-white" : "bg-amber-soft text-amber"
                 }`}
               >
                 {f}
@@ -129,24 +129,24 @@ export default function SurveyPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#ECE5DA] bg-white p-4">
-          <p className="text-sm font-bold text-[#1A1523]">困ったこと・不具合があれば</p>
+        <div className="rounded-2xl border border-line bg-panel p-4">
+          <p className="text-sm font-bold text-ink">困ったこと・不具合があれば</p>
           <textarea
             value={trouble}
             onChange={(e) => setTrouble(e.target.value)}
             rows={3}
-            className="mt-2 w-full rounded-xl border border-[#ECE5DA] p-2 text-sm outline-none focus:border-[#C2772A]"
+            className="mt-2 w-full rounded-xl border border-line p-2 text-sm outline-none focus:border-amber"
             placeholder="自由記述（任意）"
           />
         </div>
 
-        <div className="rounded-2xl border border-[#ECE5DA] bg-white p-4">
-          <p className="text-sm font-bold text-[#1A1523]">ほしい機能・要望</p>
+        <div className="rounded-2xl border border-line bg-panel p-4">
+          <p className="text-sm font-bold text-ink">ほしい機能・要望</p>
           <textarea
             value={wish}
             onChange={(e) => setWish(e.target.value)}
             rows={3}
-            className="mt-2 w-full rounded-xl border border-[#ECE5DA] p-2 text-sm outline-none focus:border-[#C2772A]"
+            className="mt-2 w-full rounded-xl border border-line p-2 text-sm outline-none focus:border-amber"
             placeholder="自由記述（任意）"
           />
         </div>
@@ -154,7 +154,7 @@ export default function SurveyPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-xl bg-[#A8621F] py-3 text-sm font-bold text-white disabled:opacity-60"
+          className="w-full rounded-xl bg-amber-deep py-3 text-sm font-bold text-white disabled:opacity-60"
         >
           {busy ? "送信中…" : "回答を送信する"}
         </button>

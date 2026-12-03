@@ -82,21 +82,21 @@ export default function CalendarPage() {
   }, [channels, programs, watched, works]);
 
   if (loading) {
-    return <main className="mx-auto max-w-4xl px-4 py-10 text-sm text-black/50">読み込み中…</main>;
+    return <main className="mx-auto max-w-4xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
   }
 
   if (!user) {
     return (
       <main className="mx-auto max-w-md px-4 py-10">
-        <div className="rounded-2xl border border-[#ECE5DA] bg-white p-6 text-center">
+        <div className="rounded-2xl border border-line bg-panel p-6 text-center">
           <Mascot pose="device" h={120} />
           <h1 className="mt-3 text-[26px] font-black leading-tight text-ink">放送カレンダー</h1>
-          <p className="mt-2 text-sm text-[#625B6E]">
+          <p className="mt-2 text-sm text-ink-2">
             ログインすると、通知登録した作品のテレビ放送予定を確認できます。
           </p>
           <Link
             href="/login?next=%2Fcalendar"
-            className="mt-4 inline-block rounded-full bg-[#A8621F] px-5 py-2.5 text-sm font-bold text-white"
+            className="mt-4 inline-block rounded-full bg-amber-deep px-5 py-2.5 text-sm font-bold text-white"
           >
             ログイン
           </Link>
@@ -111,13 +111,13 @@ export default function CalendarPage() {
         <Mascot pose="device" h={60} />
         <div>
           <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">カレンダー</h1>
-          <p className="text-xs text-[#625B6E]">マイリストのテレビ放送予定</p>
+          <p className="text-xs text-ink-2">マイリストのテレビ放送予定</p>
         </div>
       </div>
 
       <TodayAnime entries={entries} loading={!ready || works === null} />
 
-      <section className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-3 sm:p-4">
+      <section className="mt-4 rounded-2xl border border-line bg-panel p-3 sm:p-4">
         <ScheduleCalendar entries={entries} />
       </section>
     </main>

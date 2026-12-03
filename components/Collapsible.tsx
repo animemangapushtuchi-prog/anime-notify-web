@@ -14,7 +14,7 @@ export default function Collapsible({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="rounded-3xl border border-line bg-white p-5 lg:p-6">
+    <div className="rounded-3xl border border-line bg-panel p-5 lg:p-6">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

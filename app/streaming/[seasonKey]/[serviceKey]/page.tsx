@@ -7,7 +7,8 @@ import { servableSeason } from "@/lib/season";
 import { STREAM_SERVICES, serviceNameOf } from "@/lib/streaming";
 import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
 import prices from "@/content/service-prices.json";
-import StreamingList from "@/components/StreamingList";
+import AnimeList from "@/components/AnimeList";
+import { getSeasonWorks } from "@/lib/animeListServer";
 import Mascot from "@/components/Mascot";
 import PageHeader from "@/components/PageHeader";
 import ServiceIcon from "@/components/ServiceIcon";
@@ -63,6 +64,8 @@ export default async function ServiceStreamingPage({ params }: Props) {
   const fastest = entries.filter((e) => e.isFastest).length;
   const included = entries.filter((e) => e.availability === "included").length;
   const price = PRICE[serviceKey];
+  const ids = new Set(entries.map((e) => e.anilistId));
+  const serviceWorks = entries.length ? (await getSeasonWorks(info.key, all)).filter((w) => ids.has(w.id)) : [];
 
   return (
     <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8">
@@ -99,7 +102,7 @@ export default async function ServiceStreamingPage({ params }: Props) {
         }
         aside={
           entries.length > 0 ? (
-            <div className="rounded-2xl border border-line bg-white px-5 py-3">
+            <div className="rounded-2xl border border-line bg-panel px-5 py-3">
               <p className="text-[11px] text-ink-2">作品</p>
               <p className="num text-2xl font-bold text-ink">{entries.length}</p>
             </div>
@@ -116,13 +119,13 @@ export default async function ServiceStreamingPage({ params }: Props) {
         <div className="mt-5">
           <Link
             href={`/streaming/${info.key}`}
-            className="inline-flex rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
+            className="inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
           >
             ← {info.label} の全サービス一覧へ
           </Link>
           <Link
             href="/streaming/planner"
-            className="ml-2 inline-flex rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
+            className="ml-2 inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
           >
             見たい作品からサブスク診断 ›
           </Link>
@@ -132,13 +135,13 @@ export default async function ServiceStreamingPage({ params }: Props) {
       <UpcomingStarts entries={entries} showService={false} />
 
       {entries.length === 0 ? (
-        <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-line bg-white p-10 text-center text-sm text-ink-2">
+        <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-line bg-panel p-10 text-center text-sm text-ink-2">
           <Mascot pose="worried" h={110} />
           <p>現在、{name}で確認できている作品はありません。</p>
         </div>
       ) : (
-        // カードにはその作品の全サービスを出し、このサービスを強調する（作品はこのサービスがあるものだけ）
-        <StreamingList entries={all.filter((e) => entries.some((x) => x.anilistId === e.anilistId))} lockedServiceKey={serviceKey} />
+        // 行にはその作品の全サービスを出し、このサービスを先頭にする（作品はこのサービスがあるものだけ）
+        <AnimeList works={serviceWorks} lockedService={serviceKey} dayFilter showWeekly />
       )}
 
       {/* このサービスの紹介リンク（PR）。content/ads.json に登録が無ければ何も出ない */}

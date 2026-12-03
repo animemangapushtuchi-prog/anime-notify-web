@@ -263,7 +263,7 @@ export default function LoginPage() {
   // ---- 入力フォーム共通部品 ----
   const emailInput = (
     <>
-      <label className="block text-xs font-bold text-black/50">メールアドレス</label>
+      <label className="block text-xs font-bold text-ink-2">メールアドレス</label>
       <input
         type="email"
         value={email}
@@ -271,15 +271,15 @@ export default function LoginPage() {
         autoCapitalize="none"
         autoCorrect="off"
         placeholder="例）you@example.com"
-        className="mt-1.5 w-full rounded-xl border border-black/15 px-3 py-2.5 text-sm outline-none focus:border-[#C2772A]"
+        className="mt-1.5 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-amber"
       />
     </>
   );
   const pwInput = (withMeter: boolean) => (
     <>
       <div className="mt-4 flex items-center justify-between">
-        <label className="block text-xs font-bold text-black/50">パスワード</label>
-        <button type="button" onClick={() => setShowPw((v) => !v)} className="text-[11px] font-bold text-[#8A5518]">
+        <label className="block text-xs font-bold text-ink-2">パスワード</label>
+        <button type="button" onClick={() => setShowPw((v) => !v)} className="text-[11px] font-bold text-amber-ink">
           {showPw ? "隠す" : "表示"}
         </button>
       </div>
@@ -288,7 +288,7 @@ export default function LoginPage() {
         value={pw}
         onChange={(e) => setPw(e.target.value)}
         placeholder="6文字以上（8文字以上を推奨）"
-        className="mt-1.5 w-full rounded-xl border border-black/15 px-3 py-2.5 text-sm outline-none focus:border-[#C2772A]"
+        className="mt-1.5 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-amber"
       />
       {withMeter && (
         <>
@@ -311,11 +311,11 @@ export default function LoginPage() {
                 setPw(generatePw());
                 setShowPw(true);
               }}
-              className="rounded-full bg-[#F6E9D5] px-3 py-1 text-[11px] font-bold text-[#8A5518]"
+              className="rounded-full bg-amber-soft px-3 py-1 text-[11px] font-bold text-amber-ink"
             >
               🔒 強いパスワードを生成
             </button>
-            <span className="text-[10px] text-black/40">生成後はメモ/パスワード管理アプリに保存を</span>
+            <span className="text-[10px] text-ink-2">生成後はメモ/パスワード管理アプリに保存を</span>
           </div>
         </>
       )}
@@ -324,7 +324,7 @@ export default function LoginPage() {
   const feedback = (
     <>
       {err && <p className="mt-3 text-xs text-red-600">{err}</p>}
-      {msg && <p className="mt-3 text-xs text-[#059669]">{msg}</p>}
+      {msg && <p className="mt-3 text-xs text-[#8FD6A8]">{msg}</p>}
     </>
   );
 
@@ -334,10 +334,10 @@ export default function LoginPage() {
       <main className="mx-auto max-w-md px-4 py-10 text-center">
         <Mascot pose="cheer" h={110} />
         <h1 className="mt-3 text-[26px] font-black leading-tight text-ink">ログイン済みです</h1>
-        <p className="mt-2 text-sm text-black/60">このままアニミルをお楽しみください。</p>
+        <p className="mt-2 text-sm text-ink-2">このままアニミルをお楽しみください。</p>
         <div className="mt-5 flex justify-center gap-2">
-          <Link href="/" className="rounded-full bg-[#A8621F] px-4 py-2 text-sm font-bold text-white">マイリストへ</Link>
-          <Link href="/settings" className="rounded-full border border-[#C2772A] px-4 py-2 text-sm font-bold text-[#C2772A]">設定へ</Link>
+          <Link href="/" className="rounded-full bg-amber-deep px-4 py-2 text-sm font-bold text-white">マイリストへ</Link>
+          <Link href="/settings" className="rounded-full border border-amber px-4 py-2 text-sm font-bold text-amber">設定へ</Link>
         </div>
       </main>
     );
@@ -351,9 +351,9 @@ export default function LoginPage() {
           <Mascot pose="device" h={110} />
         </div>
         <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">メール確認待ち</h1>
-        <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-5">
-          <p className="text-sm leading-relaxed text-[#625B6E]">
-            <span className="font-bold text-[#1A1523]">{user?.email}</span> 宛の確認メールのリンクを開いて認証してください。
+        <div className="mt-4 rounded-2xl border border-line bg-panel p-5">
+          <p className="text-sm leading-relaxed text-ink-2">
+            <span className="font-bold text-ink">{user?.email}</span> 宛の確認メールのリンクを開いて認証してください。
             認証が完了するまで登録枠は{GUEST_SLOTS}件のままです。認証後に{MEMBER_BASE_SLOTS}件へ増えます。
           </p>
           <button
@@ -369,12 +369,12 @@ export default function LoginPage() {
                 setBusy(false);
               }
             }}
-            className="mt-4 w-full rounded-xl bg-[#A8621F] py-3 text-sm font-bold text-white disabled:opacity-60"
+            className="mt-4 w-full rounded-xl bg-amber-deep py-3 text-sm font-bold text-white disabled:opacity-60"
           >
             {busy ? "確認中…" : "認証を確認する"}
           </button>
           {checked && (
-            <p className="mt-2 text-xs text-[#DC2626]">まだ認証を確認できませんでした。メールのリンクを開いてから再度お試しください。</p>
+            <p className="mt-2 text-xs text-[#FF8A8A]">まだ認証を確認できませんでした。メールのリンクを開いてから再度お試しください。</p>
           )}
           <button
             type="button"
@@ -386,7 +386,7 @@ export default function LoginPage() {
                 setErr("再送に失敗しました。しばらくして再度お試しください。");
               }
             }}
-            className="mt-2 w-full rounded-xl border border-[#ECE5DA] bg-white py-3 text-sm font-bold text-[#C2772A]"
+            className="mt-2 w-full rounded-xl border border-line bg-panel py-3 text-sm font-bold text-amber"
           >
             確認メールを再送する
           </button>
@@ -404,7 +404,7 @@ export default function LoginPage() {
           <Mascot pose="point" h={110} />
         </div>
         <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">ゲスト利用中</h1>
-        <p className="mt-1 text-sm text-black/60">
+        <p className="mt-1 text-sm text-ink-2">
           現在の登録：{guestCount != null ? `${guestCount}/${GUEST_SLOTS}件` : `最大${GUEST_SLOTS}件`}。
           メール登録すると{MEMBER_BASE_SLOTS}件、ログインボーナスで最大{MEMBER_MAX_SLOTS}件になります。
         </p>
@@ -413,23 +413,23 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setGuestTab("link")}
-            className={`flex-1 rounded-full px-3 py-2 text-xs font-bold ${guestTab === "link" ? "bg-[#A8621F] text-white" : "bg-[#F6E9D5] text-[#8A5518]"}`}
+            className={`flex-1 rounded-full px-3 py-2 text-xs font-bold ${guestTab === "link" ? "bg-amber-deep text-white" : "bg-amber-soft text-amber-ink"}`}
           >
             メール登録（引き継ぎ）
           </button>
           <button
             type="button"
             onClick={() => setGuestTab("merge")}
-            className={`flex-1 rounded-full px-3 py-2 text-xs font-bold ${guestTab === "merge" ? "bg-[#A8621F] text-white" : "bg-[#F6E9D5] text-[#8A5518]"}`}
+            className={`flex-1 rounded-full px-3 py-2 text-xs font-bold ${guestTab === "merge" ? "bg-amber-deep text-white" : "bg-amber-soft text-amber-ink"}`}
           >
             既存アカウントへログイン
           </button>
         </div>
 
         {merge ? (
-          <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-5">
-            <h2 className="text-sm font-extrabold text-[#1A1523]">引き継ぐ作品を選んでください</h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#625B6E]">
+          <div className="mt-4 rounded-2xl border border-line bg-panel p-5">
+            <h2 className="text-sm font-extrabold text-ink">引き継ぐ作品を選んでください</h2>
+            <p className="mt-1 text-xs leading-relaxed text-ink-2">
               アカウントの登録枠（{merge.cap}件）に対して空きが{merge.free}件のため、ゲストの作品から引き継ぐものを選択してください。
               既存アカウントの{merge.memberCount}件はそのまま維持されます。
             </p>
@@ -463,22 +463,22 @@ export default function LoginPage() {
                 );
               })}
             </ul>
-            <p className="mt-2 text-[11px] text-[#DC2626]">
+            <p className="mt-2 text-[11px] text-[#FF8A8A]">
               選択：{merge.selected.length}/{merge.free}件。引き継がない作品はゲストデータ削除後に復元できません。
             </p>
             <button
               type="button"
               onClick={submitMergeSelection}
               disabled={busy}
-              className="mt-3 w-full rounded-xl bg-[#A8621F] py-3 text-sm font-bold text-white disabled:opacity-60"
+              className="mt-3 w-full rounded-xl bg-amber-deep py-3 text-sm font-bold text-white disabled:opacity-60"
             >
               {busy ? "統合中…" : "この内容で統合する"}
             </button>
             {feedback}
           </div>
         ) : guestTab === "link" ? (
-          <form onSubmit={submitLink} className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-5">
-            <p className="mb-3 text-xs leading-relaxed text-[#625B6E]">
+          <form onSubmit={submitLink} className="mt-4 rounded-2xl border border-line bg-panel p-5">
+            <p className="mb-3 text-xs leading-relaxed text-ink-2">
               いまのゲストデータ（作品・視聴状況・通知設定）をそのまま引き継いでメール登録します。
             </p>
             {emailInput}
@@ -487,14 +487,14 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="mt-5 w-full rounded-xl bg-[#A8621F] py-3 text-sm font-bold text-white disabled:opacity-60"
+              className="mt-5 w-full rounded-xl bg-amber-deep py-3 text-sm font-bold text-white disabled:opacity-60"
             >
               {busy ? "処理中…" : "ゲストデータを引き継いでメール登録"}
             </button>
           </form>
         ) : (
-          <form onSubmit={submitMergeLogin} className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-5">
-            <p className="mb-3 text-xs leading-relaxed text-[#625B6E]">
+          <form onSubmit={submitMergeLogin} className="mt-4 rounded-2xl border border-line bg-panel p-5">
+            <p className="mb-3 text-xs leading-relaxed text-ink-2">
               すでにアニミルのアカウントをお持ちの場合はこちら。ログイン後、いまのゲストデータを安全に統合します。
             </p>
             {emailInput}
@@ -503,14 +503,14 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="mt-5 w-full rounded-xl bg-[#A8621F] py-3 text-sm font-bold text-white disabled:opacity-60"
+              className="mt-5 w-full rounded-xl bg-amber-deep py-3 text-sm font-bold text-white disabled:opacity-60"
             >
               {busy ? "処理中…" : "ログインして統合する"}
             </button>
           </form>
         )}
 
-        <p className="mt-3 text-[11px] leading-relaxed text-black/50">
+        <p className="mt-3 text-[11px] leading-relaxed text-ink-2">
           ゲストデータはこのブラウザに保存された匿名IDと結び付いています。ブラウザデータの削除や端末変更で利用できなくなる場合があるため、メール登録での保護をおすすめします。
         </p>
       </main>
@@ -526,40 +526,40 @@ export default function LoginPage() {
       </div>
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">{title}</h1>
 
-      <form onSubmit={submit} className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-5">
+      <form onSubmit={submit} className="mt-6 rounded-2xl border border-line bg-panel p-5">
         {emailInput}
         {mode !== "reset" && pwInput(mode === "signup")}
         {feedback}
         <button
           type="submit"
           disabled={busy}
-          className="mt-5 w-full rounded-xl bg-[#A8621F] py-3 text-sm font-bold text-white disabled:opacity-60"
+          className="mt-5 w-full rounded-xl bg-amber-deep py-3 text-sm font-bold text-white disabled:opacity-60"
         >
           {busy ? "処理中…" : mode === "signup" ? "新規登録する" : mode === "reset" ? "再設定メールを送る" : "ログインする"}
         </button>
 
         {mode === "login" && (
-          <div className="mt-3 flex items-center justify-between text-xs font-semibold text-[#8A5518]">
+          <div className="mt-3 flex items-center justify-between text-xs font-semibold text-amber-ink">
             <button type="button" onClick={() => switchMode("signup")}>新規登録はこちら</button>
             <button type="button" onClick={() => switchMode("reset")}>パスワードをお忘れですか？</button>
           </div>
         )}
         {mode !== "login" && (
-          <button type="button" onClick={() => switchMode("login")} className="mt-3 w-full text-center text-xs font-semibold text-[#8A5518]">
+          <button type="button" onClick={() => switchMode("login")} className="mt-3 w-full text-center text-xs font-semibold text-amber-ink">
             ← ログインに戻る
           </button>
         )}
       </form>
 
-      <div className="mt-3 rounded-2xl bg-[#FBF3E6] px-4 py-3 text-xs leading-relaxed text-[#625B6E]">
-        <p className="font-bold text-[#C2772A]">登録なしでも{GUEST_SLOTS}作品まで使えます</p>
+      <div className="mt-3 rounded-2xl bg-amber-wash px-4 py-3 text-xs leading-relaxed text-ink-2">
+        <p className="font-bold text-amber">登録なしでも{GUEST_SLOTS}作品まで使えます</p>
         <p className="mt-1">
           作品詳細で「通知登録」を押すと自動でゲスト利用が始まります。メール登録すると{MEMBER_BASE_SLOTS}件、
           ログインボーナスで最大{MEMBER_MAX_SLOTS}件まで増え、端末を変えてもデータを引き継げます。
         </p>
       </div>
 
-      <p className="mt-3 text-xs leading-relaxed text-black/50">
+      <p className="mt-3 text-xs leading-relaxed text-ink-2">
         メールアドレスとパスワードで登録できます。登録後は確認メールのリンクを開いて認証してください。
         {mode === "login" && "（以前IDで登録した方は、そのIDでもログインできます）"}
       </p>

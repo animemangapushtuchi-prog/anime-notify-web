@@ -52,7 +52,7 @@ export default async function OsusumeListPage() {
               <li key={o.slug} className={`reveal ${big ? "sm:col-span-2" : ""}`}>
                 <Link
                   href={`/osusume/${o.slug}`}
-                  className={`group flex h-full overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(26,21,35,0.5)] ${
+                  className={`group flex h-full overflow-hidden rounded-3xl border border-line bg-panel transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(26,21,35,0.5)] ${
                     big ? "flex-col lg:flex-row" : "flex-col"
                   }`}
                 >

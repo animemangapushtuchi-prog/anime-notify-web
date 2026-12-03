@@ -193,18 +193,18 @@ export default async function OsusumeDetail({
       <div className="mx-auto min-w-0 max-w-[720px] lg:order-1 lg:mx-0 lg:max-w-none">
       {/* 目次：どんな内容か一目で分かり、読みたい所へ飛べる */}
       {o.body && o.body.length > 2 && (
-        <nav aria-label="目次" className="rounded-3xl border border-line bg-white p-5 lg:hidden">
-          <p className="flex items-center gap-1.5 text-[13px] font-extrabold text-[#1A1523]">
-            <span className="inline-block h-4 w-1 rounded-full bg-[#A8621F]" />
+        <nav aria-label="目次" className="rounded-3xl border border-line bg-panel p-5 lg:hidden">
+          <p className="flex items-center gap-1.5 text-[13px] font-extrabold text-ink">
+            <span className="inline-block h-4 w-1 rounded-full bg-amber-deep" />
             この記事の内容
           </p>
           <ol className="mt-2.5 space-y-1.5">
             {tocOf(o).map((t, i) => (
               <li key={t.id} className="flex gap-2">
-                <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#F6E9D5] text-[10px] font-black text-[#8A5518]">
+                <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-amber-soft text-[10px] font-black text-amber-ink">
                   {i + 1}
                 </span>
-                <a href={`#${t.id}`} className="text-[13px] leading-snug text-[#3A3342] hover:text-amber-ink hover:underline">
+                <a href={`#${t.id}`} className="text-[13px] leading-snug text-ink hover:text-amber-ink hover:underline">
                   {t.text}
                 </a>
               </li>
@@ -228,7 +228,7 @@ export default async function OsusumeDetail({
               {s.text && (
                 <div className="mt-4 space-y-5">
                   {s.text.split("\n\n").map((p, j) => (
-                    <p key={j} className="whitespace-pre-line text-[15px] leading-[2] text-[#3A3342]">
+                    <p key={j} className="whitespace-pre-line text-[15px] leading-[2] text-ink">
                       {p}
                     </p>
                   ))}
@@ -241,14 +241,14 @@ export default async function OsusumeDetail({
                   {s.stats.items.map((it, j) => (
                     <div
                       key={j}
-                      className="rounded-2xl border border-[#ECE5DA] bg-white p-3 text-center"
+                      className="rounded-2xl border border-line bg-panel p-3 text-center"
                       style={{ borderTopColor: it.color || "#C2772A", borderTopWidth: 3 }}
                     >
                       <p className="text-[20px] font-black leading-tight" style={{ color: it.color || "#C2772A" }}>
                         {it.value}
                       </p>
-                      <p className="mt-0.5 text-[11px] font-bold text-[#1A1523]">{it.label}</p>
-                      {it.note && <p className="mt-0.5 text-[10px] text-[#625B6E]">{it.note}</p>}
+                      <p className="mt-0.5 text-[11px] font-bold text-ink">{it.label}</p>
+                      {it.note && <p className="mt-0.5 text-[10px] text-ink-2">{it.note}</p>}
                     </div>
                   ))}
                 </div>
@@ -257,27 +257,27 @@ export default async function OsusumeDetail({
               {/* 良い点・注意点の対比 */}
               {s.pros && (
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-[#C0DD97] bg-[#EAF3DE] p-3.5">
-                    <p className="text-[13px] font-extrabold text-[#3B6D11]">
+                  <div className="rounded-2xl border border-[#2F5A40] bg-[#1D3328] p-3.5">
+                    <p className="text-[13px] font-extrabold text-[#8FD6A8]">
                       {s.pros.goodTitle ?? "こんな人に向いている"}
                     </p>
                     <ul className="mt-1.5 space-y-1">
                       {s.pros.good.map((g, j) => (
-                        <li key={j} className="flex gap-1.5 text-[12px] leading-snug text-[#3A3342]">
-                          <span className="flex-none font-black text-[#3B6D11]">○</span>
+                        <li key={j} className="flex gap-1.5 text-[12px] leading-snug text-ink">
+                          <span className="flex-none font-black text-[#8FD6A8]">○</span>
                           {g}
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <div className="rounded-2xl border border-[#F7C1C1] bg-[#FDEAEA] p-3.5">
-                    <p className="text-[13px] font-extrabold text-[#A32D2D]">
+                  <div className="rounded-2xl border border-[#6B3640] bg-[#3A1F26] p-3.5">
+                    <p className="text-[13px] font-extrabold text-[#FF9C9C]">
                       {s.pros.badTitle ?? "向いていない場合"}
                     </p>
                     <ul className="mt-1.5 space-y-1">
                       {s.pros.bad.map((b, j) => (
-                        <li key={j} className="flex gap-1.5 text-[12px] leading-snug text-[#3A3342]">
-                          <span className="flex-none font-black text-[#A32D2D]">×</span>
+                        <li key={j} className="flex gap-1.5 text-[12px] leading-snug text-ink">
+                          <span className="flex-none font-black text-[#FF9C9C]">×</span>
                           {b}
                         </li>
                       ))}
@@ -290,12 +290,12 @@ export default async function OsusumeDetail({
               {s.balloon && (
                 <div className="mt-3 flex items-end gap-2">
                   <Mascot pose={s.balloon.pose ?? "stand"} h={56} className="flex-none" />
-                  <div className="relative flex-1 rounded-2xl border border-[#E7C9A0] bg-[#FBF3E6] px-3.5 py-2.5">
+                  <div className="relative flex-1 rounded-2xl border border-amber/40 bg-amber-wash px-3.5 py-2.5">
                     <span
                       aria-hidden="true"
-                      className="absolute -left-1.5 bottom-4 h-3 w-3 rotate-45 border-b border-l border-[#E7C9A0] bg-[#FBF3E6]"
+                      className="absolute -left-1.5 bottom-4 h-3 w-3 rotate-45 border-b border-l border-amber/40 bg-amber-wash"
                     />
-                    <p className="whitespace-pre-line text-[13px] leading-relaxed text-[#3A3342]">
+                    <p className="whitespace-pre-line text-[13px] leading-relaxed text-ink">
                       {s.balloon.text}
                     </p>
                   </div>
@@ -307,7 +307,7 @@ export default async function OsusumeDetail({
                 <div className="mt-3">
                   {/* 1作品だけなら横組み。2作品以上は幅に合わせて並ぶ数を変える（固定の列数だと、最後の行に1枚だけ残って大きな余白ができていた） */}
                   {s.works.ids.length === 1 && briefs[s.works.ids[0]] && (
-                    <Link href={`/work/${s.works.ids[0]}`} className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-2.5 transition hover:border-amber">
+                    <Link href={`/work/${s.works.ids[0]}`} className="group flex items-center gap-3 rounded-2xl border border-line bg-panel p-2.5 transition hover:border-amber">
                       {briefs[s.works.ids[0]].cover && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={briefs[s.works.ids[0]].cover} alt="" loading="lazy" className="h-24 w-[68px] flex-none rounded-lg object-cover" />
@@ -336,7 +336,7 @@ export default async function OsusumeDetail({
                                 />
                               )}
                             </span>
-                            <span className="mt-1 line-clamp-2 block text-[11px] font-bold leading-snug text-[#1A1523]">
+                            <span className="mt-1 line-clamp-2 block text-[11px] font-bold leading-snug text-ink">
                               {b.title}
                             </span>
                           </Link>
@@ -346,7 +346,7 @@ export default async function OsusumeDetail({
                   </ul>
                   )}
                   {s.works.note && (
-                    <p className="mt-2 text-[11px] text-[#625B6E]">{s.works.note}</p>
+                    <p className="mt-2 text-[11px] text-ink-2">{s.works.note}</p>
                   )}
                 </div>
               )}
@@ -356,16 +356,16 @@ export default async function OsusumeDetail({
                 <div
                   className={`mt-3 rounded-2xl border-l-4 p-3.5 ${
                     s.callout.tone === "warn"
-                      ? "border-[#DC2626] bg-[#FDEAEA]"
+                      ? "border-[#FF8A8A] bg-[#3A1F26]"
                       : s.callout.tone === "tip"
-                        ? "border-[#3B6D11] bg-[#EAF3DE]"
-                        : "border-[#C2772A] bg-[#FBF3E6]"
+                        ? "border-[#8FD6A8] bg-[#1D3328]"
+                        : "border-amber bg-amber-wash"
                   }`}
                 >
                   {s.callout.title && (
-                    <p className="text-[13px] font-extrabold text-[#1A1523]">{s.callout.title}</p>
+                    <p className="text-[13px] font-extrabold text-ink">{s.callout.title}</p>
                   )}
-                  <p className="mt-0.5 whitespace-pre-line text-[13px] leading-relaxed text-[#3A3342]">
+                  <p className="mt-0.5 whitespace-pre-line text-[13px] leading-relaxed text-ink">
                     {s.callout.text}
                   </p>
                 </div>
@@ -373,21 +373,21 @@ export default async function OsusumeDetail({
 
               {/* 横棒グラフ（カバー率などの比較） */}
               {s.bars && (
-                <div className="mt-3 rounded-2xl border border-[#ECE5DA] bg-white p-4">
+                <div className="mt-3 rounded-2xl border border-line bg-panel p-4">
                   <div className="space-y-2.5">
                     {s.bars.items.map((b, j) => {
                       const max = b.max ?? Math.max(...s.bars!.items.map((x) => x.value));
                       const pct = max > 0 ? Math.round((b.value / max) * 100) : 0;
                       return (
                         <div key={j} className="flex items-center gap-2">
-                          <span className="w-28 flex-none text-[12px] font-bold text-[#1A1523]">{b.label}</span>
-                          <span className="h-4 flex-1 overflow-hidden rounded-full bg-[#F2ECE3]">
+                          <span className="w-28 flex-none text-[12px] font-bold text-ink">{b.label}</span>
+                          <span className="h-4 flex-1 overflow-hidden rounded-full bg-paper-2">
                             <span
                               className="block h-full rounded-full"
                               style={{ width: `${pct}%`, background: b.color || "#C2772A" }}
                             />
                           </span>
-                          <span className="w-16 flex-none text-right text-[12px] font-bold text-[#1A1523]">
+                          <span className="w-16 flex-none text-right text-[12px] font-bold text-ink">
                             {b.value}
                             {b.suffix ?? ""}
                           </span>
@@ -395,21 +395,21 @@ export default async function OsusumeDetail({
                       );
                     })}
                   </div>
-                  {s.bars.note && <p className="mt-2.5 text-[11px] text-[#625B6E]">{s.bars.note}</p>}
+                  {s.bars.note && <p className="mt-2.5 text-[11px] text-ink-2">{s.bars.note}</p>}
                 </div>
               )}
 
               {/* 比較表 */}
               {s.table && (
                 <div className="mt-3">
-                  <div className="overflow-x-auto rounded-2xl border border-[#ECE5DA]">
-                    <table className="w-full border-collapse bg-white text-[13px]">
+                  <div className="overflow-x-auto rounded-2xl border border-line">
+                    <table className="w-full border-collapse bg-panel text-[13px]">
                       <thead>
-                        <tr className="bg-[#FBF3E6]">
+                        <tr className="bg-amber-wash">
                           {s.table.head.map((h, j) => (
                             <th
                               key={j}
-                              className="whitespace-nowrap border-b border-[#ECE5DA] px-3 py-2 text-left font-bold text-[#8A5518]"
+                              className="whitespace-nowrap border-b border-line px-3 py-2 text-left font-bold text-amber-ink"
                             >
                               {h}
                             </th>
@@ -418,11 +418,11 @@ export default async function OsusumeDetail({
                       </thead>
                       <tbody>
                         {s.table.rows.map((r, j) => (
-                          <tr key={j} className="border-b border-[#F2ECE3] last:border-0">
+                          <tr key={j} className="border-b border-line last:border-0">
                             {r.map((c, k) => (
                               <td
                                 key={k}
-                                className={`px-3 py-2 align-top ${k === 0 ? "font-bold text-[#1A1523]" : "text-[#3A3342]"}`}
+                                className={`px-3 py-2 align-top ${k === 0 ? "font-bold text-ink" : "text-ink"}`}
                               >
                                 {c}
                               </td>
@@ -432,7 +432,7 @@ export default async function OsusumeDetail({
                       </tbody>
                     </table>
                   </div>
-                  {s.table.note && <p className="mt-2 text-[11px] text-[#625B6E]">{s.table.note}</p>}
+                  {s.table.note && <p className="mt-2 text-[11px] text-ink-2">{s.table.note}</p>}
                 </div>
               )}
             </section>
@@ -441,13 +441,13 @@ export default async function OsusumeDetail({
       )}
 
       {faq.length > 0 && (
-        <section aria-labelledby="faq-h" className="mt-12 rounded-3xl border border-line bg-white p-5">
+        <section aria-labelledby="faq-h" className="mt-12 rounded-3xl border border-line bg-panel p-5">
           <h2 id="faq-h" className="text-[17px] font-black text-ink">よくある質問</h2>
           <dl className="mt-3 divide-y divide-line">
             {faq.map((f) => (
               <div key={f.q} className="py-3 first:pt-0 last:pb-0">
                 <dt className="text-sm font-bold text-ink">{f.q}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-[#3A3342]">{f.a}</dd>
+                <dd className="mt-1 text-sm leading-relaxed text-ink">{f.a}</dd>
               </div>
             ))}
           </dl>
@@ -460,7 +460,7 @@ export default async function OsusumeDetail({
           const img = e.image || (e.workId ? covers[e.workId] : "") || "";
           const rankColor = RANK_BG[e.rank - 1] ?? "#C2772A";
           return (
-            <li key={`${e.rank}-${e.title}`} className="overflow-hidden rounded-2xl border border-[#ECE5DA] bg-white">
+            <li key={`${e.rank}-${e.title}`} className="overflow-hidden rounded-2xl border border-line bg-panel">
               <div className="flex gap-3 p-3">
                 <span
                   className="flex h-7 w-7 flex-none items-center justify-center rounded-full text-sm font-black text-white"
@@ -474,28 +474,28 @@ export default async function OsusumeDetail({
                 )}
                 <div className="min-w-0 flex-1">
                   {e.workId ? (
-                    <Link href={`/work/${e.workId}`} className="text-[15px] font-extrabold text-[#1A1523] hover:text-[#C2772A]">
+                    <Link href={`/work/${e.workId}`} className="text-[15px] font-extrabold text-ink hover:text-amber">
                       {e.title}
                     </Link>
                   ) : (
-                    <p className="text-[15px] font-extrabold text-[#1A1523]">{e.title}</p>
+                    <p className="text-[15px] font-extrabold text-ink">{e.title}</p>
                   )}
-                  {e.reviewTitle && <p className="mt-1 text-[13px] font-bold text-[#C2772A]">{e.reviewTitle}</p>}
+                  {e.reviewTitle && <p className="mt-1 text-[13px] font-bold text-amber">{e.reviewTitle}</p>}
                   {e.reviewBody && (
-                    <p className="mt-1 whitespace-pre-line text-[13px] leading-relaxed text-[#3A3342]">{e.reviewBody}</p>
+                    <p className="mt-1 whitespace-pre-line text-[13px] leading-relaxed text-ink">{e.reviewBody}</p>
                   )}
                 </div>
               </div>
 
               {((e.streaming && e.streaming.length > 0) || e.workId) && (
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#F2ECE3] px-3 py-2">
+                <div className="flex flex-wrap items-center gap-2 border-t border-line px-3 py-2">
                   {e.streaming?.map((s) => (
-                    <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#F6E9D5] px-3 py-1 text-[11px] font-bold text-[#8A5518]">
+                    <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="rounded-full bg-amber-soft px-3 py-1 text-[11px] font-bold text-amber-ink">
                       {s.name}で見る ↗
                     </a>
                   ))}
                   {e.workId && (
-                    <Link href={`/work/${e.workId}`} className="ml-auto rounded-full bg-[#A8621F] px-3 py-1 text-[11px] font-bold text-white">
+                    <Link href={`/work/${e.workId}`} className="ml-auto rounded-full bg-amber-deep px-3 py-1 text-[11px] font-bold text-white">
                       詳細・＋通知登録 ›
                     </Link>
                   )}
@@ -524,7 +524,7 @@ export default async function OsusumeDetail({
       {/* 目次（PC）：右側に固定して、今どこを読んでいるか分かるようにする */}
       {o.body && o.body.length > 2 && (
         <aside className="hidden lg:order-2 lg:block">
-          <nav aria-label="目次" className="sticky top-6 rounded-3xl border border-line bg-white p-5">
+          <nav aria-label="目次" className="sticky top-6 rounded-3xl border border-line bg-panel p-5">
             <p className="num text-[11px] font-bold uppercase tracking-[0.2em] text-amber-ink">Contents</p>
             <ol className="mt-3 space-y-2.5">
               {tocOf(o).map((t, i) => (
@@ -551,7 +551,7 @@ export default async function OsusumeDetail({
               <li key={x.slug}>
                 <Link
                   href={`/osusume/${x.slug}`}
-                  className="group flex h-full items-start justify-between gap-3 rounded-2xl border border-line bg-white px-5 py-4 text-sm font-bold leading-snug text-ink transition hover:-translate-y-0.5 hover:border-amber"
+                  className="group flex h-full items-start justify-between gap-3 rounded-2xl border border-line bg-panel px-5 py-4 text-sm font-bold leading-snug text-ink transition hover:-translate-y-0.5 hover:border-amber"
                 >
                   <span className="group-hover:text-amber-ink">{x.title}</span>
                   <span aria-hidden="true" className="text-amber-ink transition group-hover:translate-x-0.5">→</span>

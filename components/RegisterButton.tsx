@@ -144,16 +144,16 @@ export default function RegisterButton({ work }: { work: Work }) {
           type="button"
           onClick={guestRegister}
           disabled={busy}
-          className="block w-full rounded-2xl bg-[#A8621F] py-3.5 shadow-[0_12px_30px_-16px_rgba(168,98,31,0.9)] transition hover:bg-[#8A5518] text-center text-sm font-bold text-white disabled:opacity-60"
+          className="block w-full rounded-2xl bg-amber-deep py-3.5 shadow-[0_12px_30px_-16px_rgba(168,98,31,0.9)] transition hover:bg-[#8A5518] text-center text-sm font-bold text-white disabled:opacity-60"
         >
           {busy ? "登録中…" : "🔔 この作品を通知登録（登録なしでOK）"}
         </button>
         <p aria-live="polite" className="mt-1">
-          {guestMsg && <span className="block text-[11px] font-semibold text-[#DC2626]">{guestMsg}</span>}
+          {guestMsg && <span className="block text-[11px] font-semibold text-[#FF8A8A]">{guestMsg}</span>}
         </p>
-        <p className="mt-1 text-[10px] leading-snug text-black/40">
+        <p className="mt-1 text-[10px] leading-snug text-ink-2">
           メール登録なしでも{GUEST_SLOTS}作品まで通知登録できます（押すとゲスト利用が始まります）。
-          <Link href="/login" className="font-bold text-[#C2772A]">ログイン／メール登録はこちら</Link>
+          <Link href="/login" className="font-bold text-amber">ログイン／メール登録はこちら</Link>
         </p>
       </div>
     );
@@ -161,7 +161,7 @@ export default function RegisterButton({ work }: { work: Work }) {
 
   if (works === null) {
     return (
-      <div className="w-full rounded-xl border border-[#ECE5DA] py-3 text-center text-sm text-black/40">
+      <div className="w-full rounded-xl border border-line py-3 text-center text-sm text-ink-2">
         …
       </div>
     );
@@ -219,7 +219,7 @@ export default function RegisterButton({ work }: { work: Work }) {
           type="button"
           onClick={toggle}
           disabled={busy || full}
-          className="w-full rounded-2xl bg-[#A8621F] py-3.5 shadow-[0_12px_30px_-16px_rgba(168,98,31,0.9)] transition hover:bg-[#8A5518] text-sm font-bold text-white transition disabled:opacity-60"
+          className="w-full rounded-2xl bg-amber-deep py-3.5 shadow-[0_12px_30px_-16px_rgba(168,98,31,0.9)] transition hover:bg-[#8A5518] text-sm font-bold text-white transition disabled:opacity-60"
         >
           {busy
             ? "通知登録中…"
@@ -230,7 +230,7 @@ export default function RegisterButton({ work }: { work: Work }) {
               : "🔔 この作品を通知登録"}
         </button>
         {full && isGuest && (
-          <p className="mt-1 text-[11px] text-[#8A5518]">
+          <p className="mt-1 text-[11px] text-amber-ink">
             <Link href="/login" className="font-bold underline-offset-2 hover:underline">
               メール登録
             </Link>
@@ -239,17 +239,17 @@ export default function RegisterButton({ work }: { work: Work }) {
         )}
         </>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#B9E5D3] bg-white">
-          <div className="bg-[#E6F7F1] px-4 py-3">
-            <p className="text-sm font-extrabold text-[#047857]">
+        <div className="overflow-hidden rounded-2xl border border-[#2F5A40] bg-panel">
+          <div className="bg-[#1D3328] px-4 py-3">
+            <p className="text-sm font-extrabold text-[#8FD6A8]">
               {justRegistered ? "✓ 通知登録しました" : "✓ この作品を通知登録中"}
             </p>
-            <p className="mt-0.5 text-[11px] text-[#047857]/80">
+            <p className="mt-0.5 text-[11px] text-[#8FD6A8]/80">
               現在の設定に合わせて、新着情報をお知らせします。
             </p>
           </div>
 
-          <div className="divide-y divide-[#ECE5DA] px-4">
+          <div className="divide-y divide-line px-4">
             <NoticeRow
               icon="📺"
               title="テレビ放送"
@@ -274,17 +274,17 @@ export default function RegisterButton({ work }: { work: Work }) {
             />
           </div>
 
-          <div className="border-t border-[#ECE5DA] bg-[#FBF8F3] px-4 py-3">
+          <div className="border-t border-line bg-paper-2 px-4 py-3">
             <EnablePush />
             <div className="mt-3 flex items-center justify-between gap-3">
-              <Link href="/settings" className="text-xs font-bold text-[#8A5518]">
+              <Link href="/settings" className="text-xs font-bold text-amber-ink">
                 通知設定を変更 ›
               </Link>
               <button
                 type="button"
                 onClick={toggle}
                 disabled={busy}
-                className="text-[11px] font-semibold text-[#625B6E] underline underline-offset-2 disabled:opacity-60"
+                className="text-[11px] font-semibold text-ink-2 underline underline-offset-2 disabled:opacity-60"
               >
                 {busy ? "解除中…" : "登録を解除する"}
               </button>
@@ -294,17 +294,17 @@ export default function RegisterButton({ work }: { work: Work }) {
       )}
 
       {registered && isGuest && (
-        <p className="mt-2 rounded-xl bg-[#FBF3E6] px-3 py-2 text-[11px] leading-snug text-[#625B6E]">
+        <p className="mt-2 rounded-xl bg-amber-wash px-3 py-2 text-[11px] leading-snug text-ink-2">
           ✓ この端末へ保存しました（{works.length}/{slotCap}）。ゲストデータはこのブラウザの匿名IDと結び付いています。
-          <Link href="/login" className="font-bold text-[#C2772A]">メール登録</Link>
+          <Link href="/login" className="font-bold text-amber">メール登録</Link>
           するとデータを引き継いで保護できます。
         </p>
       )}
 
       {registered && (
-        <div className="mt-3 rounded-xl border border-[#ECE5DA] bg-white p-3">
+        <div className="mt-3 rounded-xl border border-line bg-panel p-3">
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-bold text-[#1A1523]">視聴ステータス</span>
+            <span className="text-[13px] font-bold text-ink">視聴ステータス</span>
             <StatusPicker current={me?.watchStatus} onChange={changeStatus} size="md" />
           </div>
           <EpisodeProgress
@@ -342,12 +342,12 @@ function NoticeRow({
     <div className="flex items-center gap-3 py-3">
       <span className="text-lg" aria-hidden="true">{icon}</span>
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-bold text-[#1A1523]">{title}</p>
-        <p className="truncate text-[11px] text-[#625B6E]">{detail}</p>
+        <p className="text-[13px] font-bold text-ink">{title}</p>
+        <p className="truncate text-[11px] text-ink-2">{detail}</p>
       </div>
       <span
         className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-          enabled ? "bg-[#E6F7F1] text-[#047857]" : "bg-[#F2ECE3] text-[#625B6E]"
+          enabled ? "bg-[#1D3328] text-[#8FD6A8]" : "bg-paper-2 text-ink-2"
         }`}
       >
         {enabled ? "ON" : "OFF"}

@@ -44,7 +44,7 @@ export default async function LibraryPage() {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-white px-5 py-3">
+          <div className="rounded-2xl border border-line bg-panel px-5 py-3">
             <p className="text-[11px] text-ink-2">作品</p>
             <p className="num text-2xl font-bold text-ink">{works.length}</p>
           </div>
@@ -52,7 +52,7 @@ export default async function LibraryPage() {
       >
         <nav aria-label="配信サービス" className="mt-5 flex flex-wrap gap-2">
           {services.map((s) => (
-            <Link key={s.key} href={`/streaming/library/${s.key}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-bold text-ink transition hover:border-amber">
+            <Link key={s.key} href={`/streaming/library/${s.key}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-3 py-1.5 text-xs font-bold text-ink transition hover:border-amber">
               <ServiceIcon name={s.name} size={18} />
               {s.name}
               <span className="num text-ink-2">{s.count}</span>

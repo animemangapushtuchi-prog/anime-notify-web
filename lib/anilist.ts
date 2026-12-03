@@ -397,6 +397,10 @@ export type SeasonAnime = {
   coverUrl: string;
   format: string;
   status: string;
+  // 放送年・季節・開始日（検索結果の一覧に出す。取っていない問い合わせでは無い）
+  seasonYear?: number | null;
+  season?: "winter" | "spring" | "summer" | "fall" | null;
+  start?: string | null; // "2026-10-07"／"2026-10"／"2026"
   // 検索レスポンスに含まれる前作・続編（PREQUEL/SEQUEL）のアニメID。
   // 検索結果のシリーズまとめ表示にだけ使う（追加APIは呼ばない）
   relatedIds?: number[];
@@ -512,6 +516,18 @@ query (${typeVar}$search: String) {
     status: statusJa(String(m.status ?? "")),
   }));
 }
+// 検索結果の放送年・季節・開始日（AniList の season / seasonYear / startDate から）
+function datesOf(m: any): Pick<SeasonAnime, "seasonYear" | "season" | "start"> {
+  const sd = m?.startDate ?? {};
+  const p2 = (n: number) => String(n).padStart(2, "0");
+  return {
+    seasonYear: typeof m?.seasonYear === "number" ? m.seasonYear : typeof sd.year === "number" ? sd.year : null,
+    season: m?.season ? (String(m.season).toLowerCase() as SeasonAnime["season"]) : null,
+    start: sd.year ? (sd.month ? (sd.day ? `${sd.year}-${p2(sd.month)}-${p2(sd.day)}` : `${sd.year}-${p2(sd.month)}`) : `${sd.year}`) : null,
+  };
+}
+const DATE_FIELDS = "season seasonYear startDate { year month day }";
+
 // ---- 汎用検索（フリーワード＋種別＋状態＋#ジャンルタグ＋ソート・18禁除外） ----
 export type SearchOpts = {
   search: string;
@@ -528,6 +544,8 @@ const SORT_MAP: Record<string, string> = {
   popular: "POPULARITY_DESC",
   score: "SCORE_DESC",
   new: "START_DATE_DESC",
+  old: "START_DATE",
+  name: "TITLE_NATIVE",
 };
 export const SEARCH_PER_PAGE = 30;
 
@@ -579,7 +597,7 @@ export async function searchMediaPage(
   Page(page: $page, perPage: ${SEARCH_PER_PAGE}) {
     pageInfo { hasNextPage lastPage }
     media(${args.join(", ")}) {
-      id title { native romaji } format status coverImage { large }
+      id title { native romaji } format status coverImage { large } ${DATE_FIELDS}
       relations { edges { relationType node { id type } } }
     }
   }
@@ -611,6 +629,7 @@ export async function searchMediaPage(
         coverUrl: String(m.coverImage?.large ?? ""),
         format: formatJa(String(m.format ?? "")),
         status: statusJa(String(m.status ?? "")),
+        ...datesOf(m),
         relatedIds,
       };
     }),
@@ -728,6 +747,7 @@ function mapMediaNode(m: MediaNode): SeasonAnime {
     coverUrl: String(m.coverImage?.large ?? ""),
     format: formatJa(String(m.format ?? "")),
     status: statusJa(String(m.status ?? "")),
+    ...datesOf(m),
   };
 }
 
@@ -852,7 +872,7 @@ export async function studioWorksPage(
     name
     media(sort: POPULARITY_DESC, page: $page, perPage: ${SEARCH_PER_PAGE}) {
       pageInfo { hasNextPage lastPage }
-      nodes { id title { native romaji } format status coverImage { large } isAdult }
+      nodes { id title { native romaji } format status coverImage { large } isAdult ${DATE_FIELDS} }
     }
   }
 }`;
@@ -885,11 +905,11 @@ export async function personWorksPage(
     name { native full }
     characterMedia(sort: POPULARITY_DESC, page: $page, perPage: ${SEARCH_PER_PAGE}) {
       pageInfo { hasNextPage lastPage }
-      nodes { id title { native romaji } format status coverImage { large } isAdult }
+      nodes { id title { native romaji } format status coverImage { large } isAdult ${DATE_FIELDS} }
     }
     staffMedia(sort: POPULARITY_DESC, page: $page, perPage: ${SEARCH_PER_PAGE}) {
       pageInfo { hasNextPage lastPage }
-      nodes { id title { native romaji } format status coverImage { large } isAdult }
+      nodes { id title { native romaji } format status coverImage { large } isAdult ${DATE_FIELDS} }
     }
   }
 }`;

@@ -31,8 +31,8 @@ function EntryRow({ e }: { e: AiringEntry }) {
         <img src={e.cover} alt={e.title} className="h-10 w-7 flex-none rounded object-cover" />
       )}
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[13px] font-bold text-[#1A1523]">{e.title}</p>
-        <p className="text-[10px] text-[#625B6E]">
+        <p className="truncate text-[13px] font-bold text-ink">{e.title}</p>
+        <p className="text-[10px] text-ink-2">
           {hhmm(e.at)}
           {e.ep != null ? `　第${e.ep}話` : ""}
           {e.station ? `　${e.station}` : ""}
@@ -93,7 +93,7 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
             type="button"
             onClick={() => setMode(m)}
             className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-              mode === m ? "bg-[#A8621F] text-white" : "bg-[#F6E9D5] text-[#C2772A]"
+              mode === m ? "bg-amber-deep text-white" : "bg-amber-soft text-amber"
             }`}
           >
             {m === "week" ? "週" : "月"}
@@ -102,7 +102,7 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
       </div>
 
       {entries.length === 0 && (
-        <p className="mt-4 text-sm text-black/50">
+        <p className="mt-4 text-sm text-ink-2">
           放送予定のある登録作品がありません（放送中の作品を登録すると、ここに予定が並びます）。
         </p>
       )}
@@ -110,11 +110,11 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
       {mode === "week" ? (
         <div className="mt-3">
           <div className="flex items-center justify-between">
-            <button onClick={() => setWeekOffset((v) => v - 1)} className="px-3 py-1 text-sm font-bold text-[#C2772A]">◀</button>
-            <span className="text-sm font-bold text-[#1A1523]">
+            <button onClick={() => setWeekOffset((v) => v - 1)} className="px-3 py-1 text-sm font-bold text-amber">◀</button>
+            <span className="text-sm font-bold text-ink">
               {weekOffset === 0 ? "今週" : `${weekDays[0].getMonth() + 1}/${weekDays[0].getDate()} の週`}
             </span>
-            <button onClick={() => setWeekOffset((v) => v + 1)} className="px-3 py-1 text-sm font-bold text-[#C2772A]">▶</button>
+            <button onClick={() => setWeekOffset((v) => v + 1)} className="px-3 py-1 text-sm font-bold text-amber">▶</button>
           </div>
           <div className="mt-2 space-y-2">
             {weekDays.map((d) => {
@@ -123,15 +123,15 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
               return (
                 <div
                   key={d.toISOString()}
-                  className={`rounded-2xl border p-3 ${today ? "border-[#C2772A]/40 bg-[#FBF3E6]" : "border-[#ECE5DA] bg-white"}`}
+                  className={`rounded-2xl border p-3 ${today ? "border-amber/40 bg-amber-wash" : "border-line bg-panel"}`}
                 >
-                  <p className="text-xs font-bold text-[#625B6E]">
+                  <p className="text-xs font-bold text-ink-2">
                     {d.getMonth() + 1}/{d.getDate()}（{WD[d.getDay()]}）{today ? " ・今日" : ""}
                   </p>
                   {list.length === 0 ? (
-                    <p className="mt-1 text-[11px] text-black/30">予定なし</p>
+                    <p className="mt-1 text-[11px] text-ink-2">予定なし</p>
                   ) : (
-                    <div className="mt-1 divide-y divide-[#F2ECE3]">
+                    <div className="mt-1 divide-y divide-line">
                       {list.map((e) => (
                         <EntryRow key={e.id} e={e} />
                       ))}
@@ -145,17 +145,17 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
       ) : (
         <div className="mt-3">
           <div className="flex items-center justify-between">
-            <button onClick={() => { setMonthOffset((v) => v - 1); setSelDay(-1); }} className="px-3 py-1 text-sm font-bold text-[#C2772A]">◀</button>
-            <span className="text-sm font-bold text-[#1A1523]">{mYear}年{mMonth + 1}月</span>
-            <button onClick={() => { setMonthOffset((v) => v + 1); setSelDay(-1); }} className="px-3 py-1 text-sm font-bold text-[#C2772A]">▶</button>
+            <button onClick={() => { setMonthOffset((v) => v - 1); setSelDay(-1); }} className="px-3 py-1 text-sm font-bold text-amber">◀</button>
+            <span className="text-sm font-bold text-ink">{mYear}年{mMonth + 1}月</span>
+            <button onClick={() => { setMonthOffset((v) => v + 1); setSelDay(-1); }} className="px-3 py-1 text-sm font-bold text-amber">▶</button>
           </div>
-          <p className="mt-1 text-center text-[10px] text-[#625B6E]">
+          <p className="mt-1 text-center text-[10px] text-ink-2">
             作品画像を押すと詳細を開けます
           </p>
 
           <div className="mt-2 grid grid-cols-7 gap-1">
             {WD.map((w) => (
-              <div key={w} className="py-1 text-center text-[10px] font-bold text-[#625B6E]">{w}</div>
+              <div key={w} className="py-1 text-center text-[10px] font-bold text-ink-2">{w}</div>
             ))}
             {cells.map((d, i) => {
               if (d == null) return <div key={i} className="min-h-16 sm:min-h-24" />;
@@ -166,10 +166,10 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
                   key={i}
                   className={`min-h-16 rounded-lg border p-1 sm:min-h-24 ${
                     sel
-                      ? "border-[#C2772A] bg-[#FBF3E6]"
+                      ? "border-amber bg-amber-wash"
                       : isToday(d)
-                        ? "border-[#F3D9A9] bg-[#FFF9EE]"
-                        : "border-[#ECE5DA] bg-white"
+                        ? "border-amber/40 bg-amber-wash"
+                        : "border-line bg-panel"
                   }`}
                 >
                   <button
@@ -177,7 +177,7 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
                     onClick={() => setSelDay(d)}
                     aria-label={`${mMonth + 1}月${d}日の予定を表示`}
                     className={`block w-full text-left text-[10px] font-bold sm:text-xs ${
-                      sel || isToday(d) ? "text-[#C2772A]" : "text-[#1A1523]"
+                      sel || isToday(d) ? "text-amber" : "text-ink"
                     }`}
                   >
                     {d}
@@ -200,7 +200,7 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
                             className="h-5 w-5 rounded-sm object-cover ring-1 ring-black/5 sm:h-7 sm:w-7"
                           />
                         ) : (
-                          <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-[#F6E9D5] text-[8px] font-bold text-[#C2772A] sm:h-7 sm:w-7">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-amber-soft text-[8px] font-bold text-amber sm:h-7 sm:w-7">
                             {entry.title.slice(0, 1)}
                           </span>
                         )}
@@ -210,7 +210,7 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
                       <button
                         type="button"
                         onClick={() => setSelDay(d)}
-                        className="flex h-5 min-w-5 items-center justify-center rounded-sm bg-black/5 px-0.5 text-[8px] font-bold text-[#625B6E] sm:h-7"
+                        className="flex h-5 min-w-5 items-center justify-center rounded-sm bg-black/5 px-0.5 text-[8px] font-bold text-ink-2 sm:h-7"
                         aria-label={`${dayEntries.length - 4}作品をさらに表示`}
                       >
                         +{dayEntries.length - 4}
@@ -222,14 +222,14 @@ export default function ScheduleCalendar({ entries }: { entries: AiringEntry[] }
             })}
           </div>
 
-          <div className="mt-3 rounded-2xl border border-[#ECE5DA] bg-white p-3">
-            <p className="text-xs font-bold text-[#625B6E]">
+          <div className="mt-3 rounded-2xl border border-line bg-panel p-3">
+            <p className="text-xs font-bold text-ink-2">
               {mMonth + 1}/{selectedDay}（{WD[selWeekday]}）の放送
             </p>
             {byWeekday[selWeekday].length === 0 ? (
-              <p className="mt-1 text-[11px] text-black/30">予定なし</p>
+              <p className="mt-1 text-[11px] text-ink-2">予定なし</p>
             ) : (
-              <div className="mt-1 divide-y divide-[#F2ECE3]">
+              <div className="mt-1 divide-y divide-line">
                 {byWeekday[selWeekday].map((e) => (
                   <EntryRow key={e.id} e={e} />
                 ))}

@@ -10,7 +10,7 @@ export default function UpcomingStarts({ entries, showService = true }: { entrie
   if (list.length === 0) return null;
 
   return (
-    <section aria-labelledby="upcoming-h" className="mt-6 rounded-3xl border border-line bg-white p-5">
+    <section aria-labelledby="upcoming-h" className="mt-6 rounded-3xl border border-line bg-panel p-5">
       <h2 id="upcoming-h" className="text-[15px] font-black text-ink">これから配信が始まる作品</h2>
       <ul className="mt-2 divide-y divide-line">
         {list.map((w) => (

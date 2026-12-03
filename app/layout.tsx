@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 import SiteHeader from "@/components/SiteHeader";
-import Sidebar from "@/components/Sidebar";
 import BottomTabs from "@/components/BottomTabs";
 import Footer from "@/components/Footer";
 import PushManager from "@/components/PushManager";
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESC,
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "アニミル！", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "アニミル！", statusBarStyle: "black-translucent" },
   icons: { icon: "/icon-192.png", apple: "/apple-icon.png" },
   other: { "google-adsense-account": "ca-pub-6458901222804186" },
   // SNS・LINEに貼られたときの見え方。各ページが openGraph を持つ場合はそちらで上書きされる。
@@ -67,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF6EF",
+  themeColor: "#161C29",
 };
 
 // AdSense審査コード：環境変数 NEXT_PUBLIC_ADSENSE_CLIENT（例: ca-pub-XXXXXXXXXXXXXXXX）が
@@ -86,15 +85,10 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-paper text-ink">
         <AuthProvider>
-          <div className="lg:flex">
-            <Sidebar />
-            <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-              <SiteHeader />
-              <IosBanner />
-              <div className="flex-1">
-                <VerifyGate>{children}</VerifyGate>
-              </div>
-            </div>
+          <SiteHeader />
+          <IosBanner />
+          <div className="min-h-[60vh]">
+            <VerifyGate>{children}</VerifyGate>
           </div>
           <Footer />
           <div className="lg:hidden">

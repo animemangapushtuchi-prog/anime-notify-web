@@ -33,10 +33,10 @@ export default function WorkCard({
         {status && (
           <span
             className={`absolute left-2 top-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold backdrop-blur ${
-              status === "放送中" ? "bg-[#C0392B]/90 text-white" : "bg-black/55 text-white"
+              status === "放送中" ? "bg-[#C0392B] text-white" : "bg-black/55 text-white"
             }`}
           >
-            {status === "放送中" && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+            {status === "放送中" && <span className="h-1.5 w-1.5 rounded-full bg-panel" />}
             {status}
           </span>
         )}

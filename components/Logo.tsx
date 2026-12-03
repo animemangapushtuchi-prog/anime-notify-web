@@ -1,25 +1,15 @@
 import Link from "next/link";
 
-// ブランドロゴ：キャラの顔（丸アバター）＋「アニミル！」ワードマーク。
-// 「！」は首輪の赤でアクセント。ヘッダー(sm)・サイドバー(md)で共用。
-export default function Logo({ size = "md" }: { size?: "sm" | "md" }) {
-  const face = size === "md" ? "h-9 w-9" : "h-8 w-8";
-  const text = size === "md" ? "text-xl" : "text-lg";
+// ブランドロゴ：「アニミル！」（「！」だけ首輪の赤）＋小さなミーアキャット。上部のヘッダーで使う。
+// 2026-12 改修：濃紺の配色に合わせて文字は白、マスコットは文字の右に小さく立たせる
+export default function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2">
-      <span
-        className={`flex ${face} flex-none items-center justify-center overflow-hidden rounded-full bg-amber-soft ring-2 ring-[#E7C9A0]`}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/mascot/w/face.webp"
-          alt="アニミル！"
-          className="h-full w-full scale-110 object-cover"
-        />
+    <Link href="/" className="flex flex-none items-center gap-2.5" aria-label="アニミル！ トップへ">
+      <span className={`${compact ? "text-[26px]" : "text-[26px] xl:text-[33px]"} palt font-display font-black leading-none tracking-[0.02em] text-ink`}>
+        アニミル<span className="text-collar">！</span>
       </span>
-      <span className={`${text} palt font-display font-black tracking-tight text-amber`}>
-        アニミル<span className="text-[#C0392B]">！</span>
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/mascot/w/stand.webp" alt="" aria-hidden="true" className="h-8 w-auto xl:h-9" />
     </Link>
   );
 }

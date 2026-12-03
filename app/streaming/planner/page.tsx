@@ -121,7 +121,7 @@ export default async function PlannerPage() {
           <h2 id="best-h" className="text-xl font-black text-ink">{season.label}{works.length}作品で計算した結果</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-3">
             {bests.map((p) => (
-              <li key={p.services.join("+")} className="rounded-2xl border border-line bg-white p-4">
+              <li key={p.services.join("+")} className="rounded-2xl border border-line bg-panel p-4">
                 <p className="text-[11px] font-bold text-ink-2">{p.services.length}社で最多</p>
                 <p className="mt-1 text-sm font-black leading-snug text-ink">{names(p.services)}</p>
                 <p className="mt-2 text-xs text-ink-2">
@@ -139,7 +139,7 @@ export default async function PlannerPage() {
       <section aria-labelledby="price-h" className="mt-10">
         <h2 id="price-h" className="text-xl font-black text-ink">計算に使った月額料金</h2>
         <div className="mt-3 overflow-x-auto rounded-2xl border border-line">
-          <table className="w-full border-collapse bg-white text-[13px]">
+          <table className="w-full border-collapse bg-panel text-[13px]">
             <thead>
               <tr className="bg-amber-wash text-left text-amber-ink">
                 <th scope="col" className="whitespace-nowrap px-3 py-2">サービス</th>
@@ -177,13 +177,13 @@ export default async function PlannerPage() {
       </section>
 
       {faq.length > 0 && (
-        <section aria-labelledby="faq-h" className="mt-10 rounded-3xl border border-line bg-white p-5">
+        <section aria-labelledby="faq-h" className="mt-10 rounded-3xl border border-line bg-panel p-5">
           <h2 id="faq-h" className="text-[15px] font-black text-ink">よくある質問</h2>
           <dl className="mt-3 divide-y divide-line">
             {faq.map((f) => (
               <div key={f.q} className="py-3 first:pt-0 last:pb-0">
                 <dt className="text-sm font-bold text-ink">{f.q}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-[#3A3342]">{f.a}</dd>
+                <dd className="mt-1 text-sm leading-relaxed text-ink">{f.a}</dd>
               </div>
             ))}
           </dl>
@@ -191,10 +191,10 @@ export default async function PlannerPage() {
       )}
 
       <div className="mt-8 flex flex-wrap gap-2 text-xs font-bold">
-        <Link href={`/streaming/${season.key}`} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
+        <Link href={`/streaming/${season.key}`} className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
           {season.label}の配信一覧 ›
         </Link>
-        <Link href="/streaming/weekly" className="rounded-full border border-line bg-white px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
+        <Link href="/streaming/weekly" className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
           今週の放送・配信スケジュール ›
         </Link>
       </div>

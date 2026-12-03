@@ -20,7 +20,7 @@ export default function IosBanner() {
   if (!show) return null;
   return (
     <div className="mx-auto max-w-2xl px-4 pt-3">
-      <div className="rounded-2xl border border-[#F3D9A9] bg-[#FEF3C7] p-3 text-xs leading-relaxed text-[#7C5B12]">
+      <div className="rounded-2xl border border-amber/40 bg-amber-soft p-3 text-xs leading-relaxed text-amber-ink">
         <p className="font-bold">📱 iPhoneで通知を使うには</p>
         <p className="mt-1">
           Safariの共有ボタン →「ホーム画面に追加」して、追加したアイコンから開いてください。iOSの仕様で、この操作をしないと通知が使えません。
@@ -33,7 +33,7 @@ export default function IosBanner() {
             } catch {}
             setShow(false);
           }}
-          className="mt-2 font-bold text-[#7C5B12] underline"
+          className="mt-2 font-bold text-amber-ink underline"
         >
           閉じる
         </button>

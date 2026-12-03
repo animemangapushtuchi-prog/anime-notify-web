@@ -15,9 +15,9 @@ export default function VerifyGate({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="border-b border-[#F3D9A9] bg-[#FBF3E6] px-4 py-2.5">
+      <div className="border-b border-amber/40 bg-amber-wash px-4 py-2.5">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-3 gap-y-1.5">
-          <p className="min-w-0 flex-1 text-xs leading-snug text-[#1A1523]">
+          <p className="min-w-0 flex-1 text-xs leading-snug text-ink">
             📧 <span className="font-bold">メール確認待ち：</span>
             {user?.email} 宛の確認メールのリンクを開いてください。認証まで登録枠は5件です。
           </p>
@@ -35,7 +35,7 @@ export default function VerifyGate({ children }: { children: ReactNode }) {
                   setBusy(false);
                 }
               }}
-              className="rounded-full bg-[#A8621F] px-3 py-1.5 text-[11px] font-bold text-white disabled:opacity-60"
+              className="rounded-full bg-amber-deep px-3 py-1.5 text-[11px] font-bold text-white disabled:opacity-60"
             >
               {busy ? "確認中…" : "認証を確認"}
             </button>
@@ -49,14 +49,14 @@ export default function VerifyGate({ children }: { children: ReactNode }) {
                   /* noop */
                 }
               }}
-              className="rounded-full border border-[#C2772A] bg-white px-3 py-1.5 text-[11px] font-bold text-[#8A5518]"
+              className="rounded-full border border-amber bg-panel px-3 py-1.5 text-[11px] font-bold text-amber-ink"
             >
               再送
             </button>
           </div>
-          {sent && <p className="w-full text-[11px] text-[#059669]">確認メールを再送しました。迷惑メールフォルダもご確認ください。</p>}
+          {sent && <p className="w-full text-[11px] text-[#8FD6A8]">確認メールを再送しました。迷惑メールフォルダもご確認ください。</p>}
           {checked && needsVerification(user) && (
-            <p className="w-full text-[11px] text-[#DC2626]">まだ認証を確認できませんでした。メールのリンクを開いてから再度お試しください。</p>
+            <p className="w-full text-[11px] text-[#FF8A8A]">まだ認証を確認できませんでした。メールのリンクを開いてから再度お試しください。</p>
           )}
         </div>
       </div>

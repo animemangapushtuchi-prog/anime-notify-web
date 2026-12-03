@@ -1,11 +1,12 @@
 "use client";
 
-// モバイル用の下タブ。マイリストとカレンダーを独立した項目として表示する。
+// モバイル用の下タブ（2026-12 改修）。作品を探すメニュー（今夜の放送・今期・過去・配信サービス・記事）は
+// 上部のヘッダー（SiteHeader.tsx の NAV）にあるので、ここは自分の画面（マイリスト・カレンダー・通知・設定）とホームだけ。
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 function Icon({ name, active }: { name: string; active: boolean }) {
-  const c = active ? "#A8621F" : "#625B6E";
+  const c = active ? "#FFCA74" : "#C0C7D4";
   const common = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: c, strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   if (name === "home")
     return (
@@ -22,25 +23,17 @@ function Icon({ name, active }: { name: string; active: boolean }) {
         <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
       </svg>
     );
-  if (name === "search")
+  if (name === "list")
     return (
       <svg {...common}>
-        <circle cx="11" cy="11" r="7" />
-        <path d="m21 21-4.3-4.3" />
+        <path d="M6 3h12v18l-6-4-6 4z" />
       </svg>
     );
-  if (name === "stream")
+  if (name === "gear")
     return (
       <svg {...common}>
-        <rect x="2" y="4" width="20" height="14" rx="2" />
-        <path d="M10 9l5 3-5 3z" />
-        <path d="M8 21h8" />
-      </svg>
-    );
-  if (name === "star")
-    return (
-      <svg {...common}>
-        <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17.9 6.8 20.6l1-5.8-4.3-4.1 5.9-.9L12 3.5z" />
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" />
       </svg>
     );
   return (
@@ -52,12 +45,11 @@ function Icon({ name, active }: { name: string; active: boolean }) {
 }
 
 const TABS = [
-  { href: "/", label: "マイリスト", icon: "home" },
+  { href: "/", label: "ホーム", icon: "home" },
+  { href: "/me", label: "マイリスト", icon: "list" },
   { href: "/calendar", label: "カレンダー", icon: "calendar" },
-  { href: "/search", label: "検索", icon: "search" },
-  { href: "/streaming", label: "今期配信", icon: "stream" },
-  { href: "/osusume", label: "おすすめ", icon: "star" },
   { href: "/notifications", label: "通知", icon: "bell" },
+  { href: "/settings", label: "設定", icon: "gear" },
 ];
 
 export default function BottomTabs() {
@@ -65,7 +57,7 @@ export default function BottomTabs() {
   const isActive = (href: string) =>
     href === "/" ? path === "/" : path.startsWith(href);
   return (
-    <nav aria-label="メインメニュー" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+    <nav aria-label="メインメニュー" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
       <div className="mx-auto flex max-w-2xl">
         {TABS.map((t) => {
           const on = isActive(t.href);
@@ -78,7 +70,7 @@ export default function BottomTabs() {
             >
               <span
                 className={`flex h-7 w-11 items-center justify-center rounded-full ${
-                  on ? "bg-amber-soft" : ""
+                  on ? "bg-night-3" : ""
                 }`}
               >
                 <Icon name={t.icon} active={on} />

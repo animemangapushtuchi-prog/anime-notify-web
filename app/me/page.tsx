@@ -23,7 +23,7 @@ export default function MePage() {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-black/50">
+      <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">
         読み込み中…
       </main>
     );
@@ -32,12 +32,12 @@ export default function MePage() {
   if (!user) {
     return (
       <main className="mx-auto max-w-md px-4 py-10">
-        <p className="text-sm text-black/60">
+        <p className="text-sm text-ink-2">
           ログインすると、登録した作品や通知が使えます。
         </p>
         <Link
           href="/login"
-          className="mt-3 inline-block rounded-full bg-[#A8621F] px-4 py-2 text-sm font-bold text-white"
+          className="mt-3 inline-block rounded-full bg-amber-deep px-4 py-2 text-sm font-bold text-white"
         >
           ログイン
         </Link>
@@ -62,30 +62,30 @@ export default function MePage() {
           <Mascot pose="stand" h={60} />
           <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">マイリスト</h1>
         </div>
-        <span className="text-xs font-bold text-black/50">
+        <span className="text-xs font-bold text-ink-2">
           {works?.length ?? 0}/{slotCap}
         </span>
       </div>
-      <p className="mt-1 text-sm text-black/60">
+      <p className="mt-1 text-sm text-ink-2">
         {isGuest ? idLabel : `ID: ${idLabel}`}
-        <span className="ml-2 text-xs text-black/40">
+        <span className="ml-2 text-xs text-ink-2">
           {accountType === "guest" ? "（ゲスト）" : accountType === "pending" ? "（メール確認待ち）" : "（登録済み）"}
         </span>
       </p>
       {isGuest && (
-        <p className="mt-2 rounded-2xl bg-[#FBF3E6] px-4 py-3 text-[11px] leading-relaxed text-[#625B6E]">
+        <p className="mt-2 rounded-2xl bg-amber-wash px-4 py-3 text-[11px] leading-relaxed text-ink-2">
           ゲストデータはこのブラウザの匿名IDと結び付いています。
-          <Link href="/login" className="font-bold text-[#C2772A] underline-offset-2 hover:underline">メール登録</Link>
+          <Link href="/login" className="font-bold text-amber underline-offset-2 hover:underline">メール登録</Link>
           するとデータを引き継いで保護でき、登録枠も10件（最大15件）になります。
         </p>
       )}
 
       {works === null ? (
-        <p className="mt-6 text-sm text-black/50">読み込み中…</p>
+        <p className="mt-6 text-sm text-ink-2">読み込み中…</p>
       ) : works.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-6 text-sm text-black/50">
+        <div className="mt-6 rounded-2xl border border-line bg-panel p-6 text-sm text-ink-2">
           まだ登録がありません。
-          <Link href="/" className="ml-1 font-bold text-[#C2772A]">
+          <Link href="/" className="ml-1 font-bold text-amber">
             作品を探す →
           </Link>
         </div>
@@ -104,7 +104,7 @@ export default function MePage() {
                     />
                   )}
                 </div>
-                <p className="mt-1 line-clamp-2 text-xs font-semibold text-[#1A1523]">
+                <p className="mt-1 line-clamp-2 text-xs font-semibold text-ink">
                   {w.title}
                 </p>
               </Link>
@@ -112,7 +112,7 @@ export default function MePage() {
                 type="button"
                 onClick={() => unregister(w.id)}
                 disabled={busyId === w.id}
-                className="mt-1 text-[11px] font-bold text-black/40 hover:text-red-600 disabled:opacity-50"
+                className="mt-1 text-[11px] font-bold text-ink-2 hover:text-red-600 disabled:opacity-50"
               >
                 {busyId === w.id ? "…" : "解除"}
               </button>

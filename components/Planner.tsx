@@ -59,16 +59,16 @@ export default function Planner({ works, prices }: { works: PlanWork[]; prices: 
               onChange={(e) => setQ(e.target.value)}
               placeholder="作品名でしぼる"
               aria-label="作品名でしぼる"
-              className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2 text-sm text-ink outline-none focus:border-amber"
+              className="min-w-0 flex-1 rounded-full border border-line bg-panel px-4 py-2 text-sm text-ink outline-none focus:border-amber"
             />
             {picked.size > 0 && (
-              <button type="button" onClick={() => setPicked(new Set())} className="flex-none rounded-full border border-line bg-white px-3 py-2 text-xs font-bold text-ink-2 transition hover:border-amber">
+              <button type="button" onClick={() => setPicked(new Set())} className="flex-none rounded-full border border-line bg-panel px-3 py-2 text-xs font-bold text-ink-2 transition hover:border-amber">
                 解除
               </button>
             )}
           </div>
           {/* スマホでは一覧を見ながら金額が分かるように、ここに小さく出す */}
-          <a href="#plan-result" className="mt-2 flex items-center justify-between rounded-2xl bg-ink px-4 py-2 text-sm font-bold text-white lg:hidden">
+          <a href="#plan-result" className="mt-2 flex items-center justify-between rounded-2xl bg-ink px-4 py-2 text-sm font-bold text-paper lg:hidden">
             <span>{picked.size}作品を選択中</span>
             <span className="num">月額 {result.total.toLocaleString()}円 ›</span>
           </a>
@@ -83,7 +83,7 @@ export default function Planner({ works, prices }: { works: PlanWork[]; prices: 
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(w.id)}
-                  className={`group relative block w-full overflow-hidden rounded-xl bg-white text-left ring-2 transition ${on ? "ring-amber" : "ring-transparent hover:ring-line"}`}
+                  className={`group relative block w-full overflow-hidden rounded-xl bg-panel text-left ring-2 transition ${on ? "ring-amber" : "ring-transparent hover:ring-line"}`}
                 >
                   <span className="relative block aspect-[2/3] bg-paper-2">
                     {w.cover && (
@@ -103,7 +103,7 @@ export default function Planner({ works, prices }: { works: PlanWork[]; prices: 
         {shown.length === 0 && <p className="mt-6 text-center text-sm text-ink-2">一致する作品がありません。</p>}
       </section>
 
-      <aside id="plan-result" className="mt-6 scroll-mt-4 rounded-3xl border border-line bg-white p-5 lg:sticky lg:top-6 lg:mt-0">
+      <aside id="plan-result" className="mt-6 scroll-mt-4 rounded-3xl border border-line bg-panel p-5 lg:sticky lg:top-6 lg:mt-0">
         <h2 className="text-[15px] font-black text-ink">いちばん安い組み合わせ</h2>
         {picked.size === 0 ? (
           <p className="mt-2 text-sm leading-relaxed text-ink-2">見たい作品を選ぶと、ここに必要なサービスと月額の合計が出ます。</p>

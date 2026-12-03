@@ -77,13 +77,13 @@ function topPaths(daily: Record<string, Daily>, days: string[], field: keyof Dai
 }
 
 function PathList({ rows, empty }: { rows: { path: string; value: number }[]; empty: string }) {
-  if (rows.length === 0) return <p className="mt-2 text-xs text-black/40">{empty}</p>;
+  if (rows.length === 0) return <p className="mt-2 text-xs text-ink-2">{empty}</p>;
   return (
     <ol className="mt-2 space-y-1">
       {rows.map((r) => (
         <li key={r.path} className="flex items-baseline justify-between gap-3 text-xs">
-          <a href={r.path} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate text-[#8A5518] underline-offset-2 hover:underline">{r.path}</a>
-          <span className="flex-none font-bold text-[#1A1523]">{r.value}</span>
+          <a href={r.path} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate text-amber-ink underline-offset-2 hover:underline">{r.path}</a>
+          <span className="flex-none font-bold text-ink">{r.value}</span>
         </li>
       ))}
     </ol>
@@ -111,10 +111,10 @@ function sumDays(m: Record<string, Record<string, number>> | undefined, days: st
 
 function Card({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
   return (
-    <div className="rounded-2xl border border-[#ECE5DA] bg-white p-4">
-      <p className="text-[11px] font-bold text-[#625B6E]">{label}</p>
-      <p className="mt-1 text-2xl font-extrabold text-[#1A1523]">{value}</p>
-      {sub && <p className="mt-0.5 text-[11px] text-[#625B6E]">{sub}</p>}
+    <div className="rounded-2xl border border-line bg-panel p-4">
+      <p className="text-[11px] font-bold text-ink-2">{label}</p>
+      <p className="mt-1 text-2xl font-extrabold text-ink">{value}</p>
+      {sub && <p className="mt-0.5 text-[11px] text-ink-2">{sub}</p>}
     </div>
   );
 }
@@ -125,11 +125,11 @@ function Bars({ data }: { data: { label: string; value: number }[] }) {
     <div className="space-y-1.5">
       {data.map((d, i) => (
         <div key={i} className="flex items-center gap-2">
-          <span className="w-40 flex-none truncate text-[12px] text-[#3A3342]">{d.label}</span>
-          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[#F2ECE3]">
-            <div className="h-full rounded-full bg-[#A8621F]" style={{ width: `${(d.value / max) * 100}%` }} />
+          <span className="w-40 flex-none truncate text-[12px] text-ink">{d.label}</span>
+          <div className="h-3 flex-1 overflow-hidden rounded-full bg-paper-2">
+            <div className="h-full rounded-full bg-amber-deep" style={{ width: `${(d.value / max) * 100}%` }} />
           </div>
-          <span className="w-8 flex-none text-right text-[11px] font-bold text-[#1A1523]">{d.value}</span>
+          <span className="w-8 flex-none text-right text-[11px] font-bold text-ink">{d.value}</span>
         </div>
       ))}
     </div>
@@ -170,7 +170,7 @@ export default function AdminPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [admin]);
 
-  if (loading) return <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-black/50">読み込み中…</main>;
+  if (loading) return <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
 
   // 管理者UIDが未設定 / 権限なしのときは、設定に必要な「自分のUID」を画面に出す
   if (!adminConfigured || !admin)
@@ -178,32 +178,32 @@ export default function AdminPage() {
       <main className="mx-auto max-w-2xl px-4 py-10">
         <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">ダッシュボード</h1>
         {!user ? (
-          <p className="mt-3 text-sm text-black/60">
+          <p className="mt-3 text-sm text-ink-2">
             管理に使うアカウントで
-            <a href="/login" className="font-bold text-[#8A5518] underline">ログイン</a>
+            <a href="/login" className="font-bold text-amber-ink underline">ログイン</a>
             してください。
           </p>
         ) : (
           <>
-            <p className="mt-3 text-sm text-black/60">
+            <p className="mt-3 text-sm text-ink-2">
               {adminConfigured
                 ? "このアカウントには権限がありません。"
                 : "管理者がまだ設定されていません。下のUIDを設定すると、このアカウントで管理できます。"}
             </p>
-            <div className="mt-4 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-              <p className="text-[11px] font-bold text-[#625B6E]">あなたのUID</p>
-              <p className="mt-0.5 break-all font-mono text-sm text-[#1A1523]">{user.uid}</p>
+            <div className="mt-4 rounded-2xl border border-line bg-panel p-4">
+              <p className="text-[11px] font-bold text-ink-2">あなたのUID</p>
+              <p className="mt-0.5 break-all font-mono text-sm text-ink">{user.uid}</p>
               <button
                 type="button"
                 onClick={() => {
                   navigator.clipboard?.writeText(user.uid);
                   setCopied(true);
                 }}
-                className="mt-3 rounded-full bg-[#A8621F] px-4 py-1.5 text-xs font-bold text-white"
+                className="mt-3 rounded-full bg-amber-deep px-4 py-1.5 text-xs font-bold text-white"
               >
                 UIDをコピー
               </button>
-              {copied && <p className="mt-2 text-[11px] font-bold text-[#8A5518]">UIDをコピーしました</p>}
+              {copied && <p className="mt-2 text-[11px] font-bold text-amber-ink">UIDをコピーしました</p>}
             </div>
           </>
         )}
@@ -238,12 +238,12 @@ export default function AdminPage() {
     <main className="mx-auto max-w-2xl px-4 py-6">
       <div className="flex items-center justify-between">
         <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">ダッシュボード</h1>
-        <button type="button" onClick={load} className="rounded-full border border-[#ECE5DA] bg-white px-3 py-1 text-xs font-bold text-[#8A5518]">再読み込み</button>
+        <button type="button" onClick={load} className="rounded-full border border-line bg-panel px-3 py-1 text-xs font-bold text-amber-ink">再読み込み</button>
       </div>
-      <p className="mt-1 text-[11px] text-[#625B6E]">集計時刻：{updated}（自動更新：3時間ごと）</p>
+      <p className="mt-1 text-[11px] text-ink-2">集計時刻：{updated}（自動更新：3時間ごと）</p>
 
       {s === null ? (
-        <p className="mt-6 text-sm text-black/50">読み込み中…</p>
+        <p className="mt-6 text-sm text-ink-2">読み込み中…</p>
       ) : (
         <>
           {/* サマリーカード */}
@@ -256,13 +256,13 @@ export default function AdminPage() {
           </div>
 
           {/* アカウントと利用のしかた（2026-11-30〜） */}
-          <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-            <h2 className="text-xs font-bold text-[#625B6E]">アカウントと利用のしかた</h2>
-            <p className="mt-1 text-[11px] text-[#625B6E]">
+          <section className="mt-6 rounded-2xl border border-line bg-panel p-4">
+            <h2 className="text-xs font-bold text-ink-2">アカウントと利用のしかた</h2>
+            <p className="mt-1 text-[11px] text-ink-2">
               作品を登録すると、ログインしていない人にも「ゲスト」のアカウントが自動で作られます。「最後に使った日」は、ログインした状態でサイトを開いた日です（同じ端末・同じブラウザのときだけ。運営者自身のアカウントも含みます）。
             </p>
             {!ac ? (
-              <p className="mt-2 text-xs text-black/40">まだ集計されていません（Functions の配置後、3時間以内に出ます）。</p>
+              <p className="mt-2 text-xs text-ink-2">まだ集計されていません（Functions の配置後、3時間以内に出ます）。</p>
             ) : (
               <>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -273,91 +273,91 @@ export default function AdminPage() {
                   <Card label="作った日の後にも来た" value={total(ac.returned)} sub={kindsText(ac.returned)} />
                   <Card label="作った日だけで来なくなった" value={total(ac.oneDay)} sub={kindsText(ac.oneDay)} />
                 </div>
-                <h2 className="mt-4 text-xs font-bold text-[#625B6E]">登録している作品の数（アカウントごと）</h2>
+                <h2 className="mt-4 text-xs font-bold text-ink-2">登録している作品の数（アカウントごと）</h2>
                 <div className="mt-2"><Bars data={worksDistBars} /></div>
-                <h2 className="mt-4 text-xs font-bold text-[#625B6E]">新しく作られたアカウント（過去14日）</h2>
+                <h2 className="mt-4 text-xs font-bold text-ink-2">新しく作られたアカウント（過去14日）</h2>
                 <div className="mt-2"><Bars data={newAcctBars} /></div>
-                <h2 className="mt-4 text-xs font-bold text-[#625B6E]">その日にログインした状態で使ったアカウント（過去14日・2026年11月30日から記録）</h2>
+                <h2 className="mt-4 text-xs font-bold text-ink-2">その日にログインした状態で使ったアカウント（過去14日・2026年11月30日から記録）</h2>
                 <div className="mt-2"><Bars data={activeAcctBars} /></div>
               </>
             )}
-            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">読んだ訪問の内訳：アカウントの有無 × 初めてか（過去7日）</h2>
+            <h2 className="mt-4 text-xs font-bold text-ink-2">読んだ訪問の内訳：アカウントの有無 × 初めてか（過去7日）</h2>
             {humanAcctBars.length === 0 ? (
-              <p className="mt-2 text-xs text-black/40">まだデータがありません（Functions の配置後から記録）。</p>
+              <p className="mt-2 text-xs text-ink-2">まだデータがありません（Functions の配置後から記録）。</p>
             ) : (
               <div className="mt-2"><Bars data={humanAcctBars} /></div>
             )}
           </section>
 
           {/* アクセス数（PV/UV 過去14日） */}
-          <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-            <h2 className="text-xs font-bold text-[#625B6E]">アクセス数（PV・過去14日）</h2>
+          <section className="mt-6 rounded-2xl border border-line bg-panel p-4">
+            <h2 className="text-xs font-bold text-ink-2">アクセス数（PV・過去14日）</h2>
             <div className="mt-2">
               <Bars data={pvBars} />
             </div>
-            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">ユニーク訪問者（UV・過去14日）</h2>
+            <h2 className="mt-4 text-xs font-bold text-ink-2">ユニーク訪問者（UV・過去14日）</h2>
             <div className="mt-2">
               <Bars data={uvBars} />
             </div>
           </section>
 
           {/* ページの種類・どこから来たか（過去7日） */}
-          <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-            <h2 className="text-xs font-bold text-[#625B6E]">見られたページの種類（PV・過去7日）</h2>
+          <section className="mt-6 rounded-2xl border border-line bg-panel p-4">
+            <h2 className="text-xs font-bold text-ink-2">見られたページの種類（PV・過去7日）</h2>
             {pageBars.length === 0 ? (
-              <p className="mt-2 text-xs text-black/40">まだデータがありません（2026年10月9日から記録）。</p>
+              <p className="mt-2 text-xs text-ink-2">まだデータがありません（2026年10月9日から記録）。</p>
             ) : (
               <div className="mt-2">
                 <Bars data={pageBars} />
               </div>
             )}
-            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">どこから来たか（訪問の入口・過去7日）</h2>
+            <h2 className="mt-4 text-xs font-bold text-ink-2">どこから来たか（訪問の入口・過去7日）</h2>
             {refBars.length === 0 ? (
-              <p className="mt-2 text-xs text-black/40">まだデータがありません（2026年10月9日から記録）。</p>
+              <p className="mt-2 text-xs text-ink-2">まだデータがありません（2026年10月9日から記録）。</p>
             ) : (
               <div className="mt-2">
                 <Bars data={refBars} />
               </div>
             )}
-            <p className="mt-3 text-[11px] text-[#625B6E]">本番サイトでの表示だけを数えています（確認用サイト・自動操作のブラウザ・管理画面は除外）。</p>
+            <p className="mt-3 text-[11px] text-ink-2">本番サイトでの表示だけを数えています（確認用サイト・自動操作のブラウザ・管理画面は除外）。</p>
           </section>
 
           {/* 読んだ訪問・再訪・行動（2026-11-12〜） */}
-          <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-            <h2 className="text-xs font-bold text-[#625B6E]">読んだ訪問（過去14日）</h2>
-            <p className="mt-1 text-[11px] text-[#625B6E]">画面を動かす・押す、または15秒とどまった訪問だけを数えます。巡回プログラムが混ざりにくい、いちばん信用できる数です。</p>
+          <section className="mt-6 rounded-2xl border border-line bg-panel p-4">
+            <h2 className="text-xs font-bold text-ink-2">読んだ訪問（過去14日）</h2>
+            <p className="mt-1 text-[11px] text-ink-2">画面を動かす・押す、または15秒とどまった訪問だけを数えます。巡回プログラムが混ざりにくい、いちばん信用できる数です。</p>
             <div className="mt-2">
               <Bars data={humanBars} />
             </div>
-            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">初めて来た人と、前にも来た人（読んだ訪問・過去7日）</h2>
-            {humanKind.length === 0 ? <p className="mt-2 text-xs text-black/40">まだデータがありません（2026年11月12日から記録）。</p> : <div className="mt-2"><Bars data={humanKind} /></div>}
-            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">どこから来たか（読んだ訪問・過去7日）</h2>
-            {humanRefBars.length === 0 ? <p className="mt-2 text-xs text-black/40">まだデータがありません。</p> : <div className="mt-2"><Bars data={humanRefBars} /></div>}
-            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">訪問者がしたこと（過去7日）</h2>
-            {eventBars.length === 0 ? <p className="mt-2 text-xs text-black/40">まだデータがありません。</p> : <div className="mt-2"><Bars data={eventBars} /></div>}
+            <h2 className="mt-4 text-xs font-bold text-ink-2">初めて来た人と、前にも来た人（読んだ訪問・過去7日）</h2>
+            {humanKind.length === 0 ? <p className="mt-2 text-xs text-ink-2">まだデータがありません（2026年11月12日から記録）。</p> : <div className="mt-2"><Bars data={humanKind} /></div>}
+            <h2 className="mt-4 text-xs font-bold text-ink-2">どこから来たか（読んだ訪問・過去7日）</h2>
+            {humanRefBars.length === 0 ? <p className="mt-2 text-xs text-ink-2">まだデータがありません。</p> : <div className="mt-2"><Bars data={humanRefBars} /></div>}
+            <h2 className="mt-4 text-xs font-bold text-ink-2">訪問者がしたこと（過去7日）</h2>
+            {eventBars.length === 0 ? <p className="mt-2 text-xs text-ink-2">まだデータがありません。</p> : <div className="mt-2"><Bars data={eventBars} /></div>}
             {outBars.length > 0 && (
               <>
-                <h2 className="mt-4 text-xs font-bold text-[#625B6E]">移動先の配信サービス（過去7日）</h2>
+                <h2 className="mt-4 text-xs font-bold text-ink-2">移動先の配信サービス（過去7日）</h2>
                 <div className="mt-2"><Bars data={outBars} /></div>
               </>
             )}
           </section>
 
           {/* ページごとの数（2026-11-12〜） */}
-          <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-            <h2 className="text-xs font-bold text-[#625B6E]">検索から来た人が最初に開いたページ（過去7日・上位15）</h2>
+          <section className="mt-6 rounded-2xl border border-line bg-panel p-4">
+            <h2 className="text-xs font-bold text-ink-2">検索から来た人が最初に開いたページ（過去7日・上位15）</h2>
             <PathList rows={landRows} empty="まだデータがありません（2026年11月12日から記録）。" />
-            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">よく見られたページ（過去7日・上位15）</h2>
+            <h2 className="mt-4 text-xs font-bold text-ink-2">よく見られたページ（過去7日・上位15）</h2>
             <PathList rows={pathRows} empty="まだデータがありません。" />
-            <h2 className="mt-4 text-xs font-bold text-[#625B6E]">配信サービスへの移動が多かったページ（過去7日・上位10）</h2>
+            <h2 className="mt-4 text-xs font-bold text-ink-2">配信サービスへの移動が多かったページ（過去7日・上位10）</h2>
             <PathList rows={outRows} empty="まだデータがありません。" />
           </section>
 
           {/* 登録作品ランキング */}
-          <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-            <h2 className="text-xs font-bold text-[#625B6E]">登録作品ランキング（人気順・上位20）</h2>
+          <section className="mt-6 rounded-2xl border border-line bg-panel p-4">
+            <h2 className="text-xs font-bold text-ink-2">登録作品ランキング（人気順・上位20）</h2>
             {works.length === 0 ? (
-              <p className="mt-2 text-xs text-black/40">まだデータがありません。</p>
+              <p className="mt-2 text-xs text-ink-2">まだデータがありません。</p>
             ) : (
               <div className="mt-2">
                 <Bars data={works} />
@@ -366,10 +366,10 @@ export default function AdminPage() {
           </section>
 
           {/* 端末プラットフォーム比率 */}
-          <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-            <h2 className="text-xs font-bold text-[#625B6E]">端末プラットフォーム</h2>
+          <section className="mt-6 rounded-2xl border border-line bg-panel p-4">
+            <h2 className="text-xs font-bold text-ink-2">端末プラットフォーム</h2>
             {platforms.length === 0 ? (
-              <p className="mt-2 text-xs text-black/40">まだデータがありません。</p>
+              <p className="mt-2 text-xs text-ink-2">まだデータがありません。</p>
             ) : (
               <div className="mt-2">
                 <Bars data={platforms} />
@@ -379,8 +379,8 @@ export default function AdminPage() {
 
           {/* 視聴ステータス内訳 */}
           {st.statusCount && (
-            <section className="mt-6 rounded-2xl border border-[#ECE5DA] bg-white p-4">
-              <h2 className="text-xs font-bold text-[#625B6E]">視聴ステータス内訳（登録作品）</h2>
+            <section className="mt-6 rounded-2xl border border-line bg-panel p-4">
+              <h2 className="text-xs font-bold text-ink-2">視聴ステータス内訳（登録作品）</h2>
               <div className="mt-2">
                 <Bars
                   data={[

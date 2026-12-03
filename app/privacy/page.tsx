@@ -15,8 +15,8 @@ const REVISED = "2026年10月29日";
 function Article({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="text-[15px] font-bold text-[#1A1523]">{title}</h2>
-      <div className="mt-1.5 space-y-2 text-[13px] leading-relaxed text-[#3A3342]">{children}</div>
+      <h2 className="text-[15px] font-bold text-ink">{title}</h2>
+      <div className="mt-1.5 space-y-2 text-[13px] leading-relaxed text-ink">{children}</div>
     </section>
   );
 }
@@ -25,10 +25,10 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-8">
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">プライバシーポリシー</h1>
-      <p className="mt-1 text-xs text-[#625B6E]">最終改定日：{REVISED}</p>
+      <p className="mt-1 text-xs text-ink-2">最終改定日：{REVISED}</p>
 
       <div className="mt-6 space-y-6">
-        <p className="text-[13px] leading-relaxed text-[#3A3342]">
+        <p className="text-[13px] leading-relaxed text-ink">
           Animiru運営（以下「当運営者」）は、ウェブサービス「Animiru」（animiru.com。以下「本サービス」）における、ユーザーの情報の取り扱いについて、以下のとおりプライバシーポリシー（以下「本ポリシー」）を定めます。
         </p>
 
@@ -77,14 +77,14 @@ export default function PrivacyPage() {
           </p>
           <p>
             ユーザーは、Googleの
-            <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="font-bold text-[#C2772A] underline">広告設定</a>
+            <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="font-bold text-amber underline">広告設定</a>
             にアクセスすることで、パーソナライズ広告（興味・関心に基づく広告）を無効にできます。また、
-            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="font-bold text-[#C2772A] underline">www.aboutads.info</a>
+            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="font-bold text-amber underline">www.aboutads.info</a>
             にアクセスすれば、第三者配信事業者のCookieを無効にできます。
           </p>
           <p>
             Googleによる広告Cookieの利用については、
-            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="font-bold text-[#C2772A] underline">Googleの広告に関するポリシー</a>
+            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="font-bold text-amber underline">Googleの広告に関するポリシー</a>
             もあわせてご確認ください。
           </p>
         </Article>
@@ -133,7 +133,7 @@ export default function PrivacyPage() {
           <p>
             本ポリシーに関するお問い合わせは、次の連絡先までお願いします。<br />
             Animiru運営
-            <a href="mailto:animemangapushtuchi@gmail.com" className="font-bold text-[#C2772A] underline">
+            <a href="mailto:animemangapushtuchi@gmail.com" className="font-bold text-amber underline">
               animemangapushtuchi@gmail.com
             </a>
           </p>

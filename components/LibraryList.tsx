@@ -7,7 +7,7 @@ export default function LibraryList({ works, highlight }: { works: LibraryWork[]
   return (
     <ol className="mt-5 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
       {works.map((w, i) => (
-        <li key={w.id} className="relative flex items-center gap-3 rounded-2xl border border-line bg-white p-2 transition hover:border-amber">
+        <li key={w.id} className="relative flex items-center gap-3 rounded-2xl border border-line bg-panel p-2 transition hover:border-amber">
           <span className="num w-7 flex-none text-right text-[11px] font-bold text-ink-2">{i + 1}</span>
           <div className="h-[60px] w-[42px] flex-none overflow-hidden rounded-lg bg-paper-2 ring-1 ring-black/5">
             {w.cover && (

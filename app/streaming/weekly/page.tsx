@@ -66,7 +66,7 @@ export default async function WeeklyPage() {
                 key={d.date}
                 href={`#day-${i}`}
                 className={`flex-none rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                  d.isToday ? "bg-ink text-white" : "border border-line bg-white text-ink-2 hover:border-amber hover:text-ink"
+                  d.isToday ? "bg-ink text-paper" : "border border-line bg-panel text-ink-2 hover:border-amber hover:text-ink"
                 }`}
               >
                 {d.isToday ? `今日 ${d.label}` : d.label}
@@ -78,7 +78,7 @@ export default async function WeeklyPage() {
       </PageHeader>
 
       {total === 0 ? (
-        <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-line bg-white p-10 text-center text-sm text-ink-2">
+        <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-line bg-panel p-10 text-center text-sm text-ink-2">
           <Mascot pose="sit" h={120} />
           <p>今週の放送・配信の予定を準備しています。しばらくしてからもう一度ご覧ください。</p>
         </div>
@@ -89,16 +89,16 @@ export default async function WeeklyPage() {
           {days.map((d, i) => (
             <section key={d.date} id={`day-${i}`} className="scroll-mt-20" aria-labelledby={`day-${i}-h`}>
               <h2 id={`day-${i}-h`} className="flex items-baseline gap-2 text-lg font-black text-ink">
-                {d.isToday && <span className="rounded-full bg-[#C0392B] px-2 py-0.5 text-[11px] font-bold text-white">今日</span>}
+                {d.isToday && <span className="rounded-full bg-bell px-2 py-0.5 text-[11px] font-bold text-night">今日</span>}
                 {d.label}
                 <span data-count className="num text-xs font-bold text-ink-2">{d.items.length}作品</span>
               </h2>
               {d.items.length === 0 ? (
-                <p className="mt-2 rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink-2">
+                <p className="mt-2 rounded-2xl border border-line bg-panel px-4 py-3 text-sm text-ink-2">
                   この日に放送・配信される今期の作品は見つかりませんでした。
                 </p>
               ) : (
-                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-panel">
                   {d.items.map((it) => {
                     const services = sortServices(it.services);
                     return (
@@ -135,7 +135,7 @@ export default async function WeeklyPage() {
                               </span>
                             )}
                             {it.startsToday.length > 0 && (
-                              <span className="rounded-full bg-[#EAF3DE] px-2 font-bold text-[#3B6D11]">
+                              <span className="rounded-full bg-[#1D3328] px-2 font-bold text-[#8FD6A8]">
                                 この日から配信：{it.startsToday.join("・")}
                               </span>
                             )}
@@ -179,11 +179,11 @@ export default async function WeeklyPage() {
 
       <div className="mt-8 flex flex-wrap gap-2 text-xs font-bold">
         {season && (
-          <Link href={`/streaming/${season.key}`} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
+          <Link href={`/streaming/${season.key}`} className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
             {season.label}の配信サービス別一覧 ›
           </Link>
         )}
-        <Link href="/calendar" className="rounded-full border border-line bg-white px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
+        <Link href="/calendar" className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
           登録した作品だけの放送カレンダー ›
         </Link>
       </div>

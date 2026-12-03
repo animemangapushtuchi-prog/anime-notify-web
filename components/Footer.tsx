@@ -14,7 +14,7 @@ export default function Footer() {
       <div aria-hidden="true" className="starfield absolute inset-0 -z-10 opacity-80" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,#2f2656_0%,transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,#273244_0%,transparent_70%)]"
       />
       <div className="mx-auto max-w-2xl px-4 pb-28 pt-12 lg:max-w-[1400px] lg:px-8 lg:pb-8 lg:pt-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">

@@ -41,7 +41,7 @@ export default function MyServicesFilter({ services, target }: { services: { key
     : "";
 
   return (
-    <section aria-label="契約しているサービスで絞る" className="mt-5 rounded-2xl border border-line bg-white p-3">
+    <section aria-label="契約しているサービスで絞る" className="mt-5 rounded-2xl border border-line bg-panel p-3">
       {css && <style>{css}</style>}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-bold text-ink">
@@ -64,7 +64,7 @@ export default function MyServicesFilter({ services, target }: { services: { key
                 aria-pressed={on}
                 onClick={() => toggle(s.key)}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${
-                  on ? "border-amber-deep bg-amber-wash text-ink" : "border-line bg-white text-ink-2 hover:border-amber"
+                  on ? "border-amber-deep bg-amber-wash text-ink" : "border-line bg-panel text-ink-2 hover:border-amber"
                 }`}
               >
                 <ServiceIcon name={s.name} size={16} />

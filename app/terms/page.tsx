@@ -13,8 +13,8 @@ const REVISED = "2026年7月15日";
 function Article({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="text-[15px] font-bold text-[#1A1523]">{title}</h2>
-      <div className="mt-1.5 space-y-2 text-[13px] leading-relaxed text-[#3A3342]">{children}</div>
+      <h2 className="text-[15px] font-bold text-ink">{title}</h2>
+      <div className="mt-1.5 space-y-2 text-[13px] leading-relaxed text-ink">{children}</div>
     </section>
   );
 }
@@ -23,10 +23,10 @@ export default function TermsPage() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-8">
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">利用規約</h1>
-      <p className="mt-1 text-xs text-[#625B6E]">最終改定日：{REVISED}</p>
+      <p className="mt-1 text-xs text-ink-2">最終改定日：{REVISED}</p>
 
       <div className="mt-6 space-y-6">
-        <p className="text-[13px] leading-relaxed text-[#3A3342]">
+        <p className="text-[13px] leading-relaxed text-ink">
           この利用規約（以下「本規約」）は、Animiru運営（以下「当運営者」）が提供するウェブサービス「Animiru」（
           <span className="whitespace-nowrap">animiru.com</span>
           。以下「本サービス」）の利用条件を定めるものです。利用者（以下「ユーザー」）は、本サービスを利用することで本規約に同意したものとみなされます。
@@ -86,7 +86,7 @@ export default function TermsPage() {
         <Article title="第7条（広告の掲載）">
           <p>
             本サービスには、Google AdSense をはじめとする第三者配信事業者による広告が表示されることがあります。広告の取り扱い、Cookieの利用、パーソナライズ広告の停止方法については、別途定める
-            <a href="/privacy" className="font-bold text-[#C2772A] underline">プライバシーポリシー</a>
+            <a href="/privacy" className="font-bold text-amber underline">プライバシーポリシー</a>
             をご確認ください。
           </p>
         </Article>
@@ -117,7 +117,7 @@ export default function TermsPage() {
           <p>
             本規約または本サービスに関するお問い合わせは、次の連絡先までお願いします。<br />
             Animiru運営
-            <a href="mailto:animemangapushtuchi@gmail.com" className="font-bold text-[#C2772A] underline">
+            <a href="mailto:animemangapushtuchi@gmail.com" className="font-bold text-amber underline">
               animemangapushtuchi@gmail.com
             </a>
           </p>
