@@ -37,3 +37,8 @@ export function scheduledWork(id: number, nowSec = Math.floor(Date.now() / 1000)
   }
   return null;
 }
+
+// その季節の放送予定を、始まった作品も含めて全部返す（視聴表メーカー用。放送が始まっても曜日・時刻を使うため）。無ければ null
+export function seasonSchedule(key: string): UpcomingSeason | null {
+  return ALL[key] ?? null;
+}

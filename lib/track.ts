@@ -16,7 +16,7 @@ const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pr
 // 受け口を古い版に戻すことがあれば false にする
 const SERVER_READY = true;
 
-export type TrackEvent = "reg" | "push" | "filter";
+export type TrackEvent = "reg" | "push" | "filter" | "mk" | "share"; // mk＝視聴表の画像を作った、share＝視聴表を共有・保存した（2026-12〜）
 
 const KINDS = [
   "work", "streaming", "osusume", "search", "calendar", "me", "notifications",

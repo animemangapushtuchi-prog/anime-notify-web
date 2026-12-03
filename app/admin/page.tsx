@@ -46,7 +46,7 @@ type Stats = {
 // ページごとの数（statsDaily/{日付}）
 type Daily = { paths?: Record<string, number>; land?: Record<string, number>; out?: Record<string, number> };
 
-const EVENT_JA: Record<string, string> = { reg: "作品を登録した", push: "通知をオンにした", out: "配信サービスへ移動した", filter: "絞り込みを使った" };
+const EVENT_JA: Record<string, string> = { reg: "作品を登録した", push: "通知をオンにした", out: "配信サービスへ移動した", filter: "絞り込みを使った", mk: "視聴表の画像を作った", share: "視聴表を共有・保存した" };
 const VISITOR_JA: Record<string, string> = { new: "初めて来た人", back: "前にも来た人" };
 const ACCT_JA: Record<string, string> = { guest: "ゲスト", member: "メール会員", pending: "メール未確認", legacy: "旧ID" };
 const HUMAN_ACCT_JA: Record<string, string> = {

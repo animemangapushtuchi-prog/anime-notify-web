@@ -14,7 +14,9 @@ import { Cover } from "@/components/AnimeList";
 import { fetchSeasonPopular } from "@/lib/anilist";
 import { listOsusume } from "@/lib/osusume";
 import { latestSeasonKeyWithData, getPublishedEntries } from "@/lib/seasonStreamingServer";
-import { seasonInfo } from "@/lib/season";
+import { adjacentSeasonKey, currentSeasonKey, seasonInfo } from "@/lib/season";
+import { seasonSchedule } from "@/lib/upcoming";
+import ShichohyoBanner from "@/components/ShichohyoBanner";
 import { serviceNameOf, STREAM_SERVICES } from "@/lib/streaming";
 import { getTonight, lateNightTime, type Tonight } from "@/lib/tonight";
 import { getSeasonWorks } from "@/lib/animeListServer";
@@ -210,6 +212,12 @@ export default async function HomePage() {
             </section>
           )}
         </div>
+
+        {/* 視聴表メーカーの入口（来期の放送予定があれば来期、無ければ今期） */}
+        <ShichohyoBanner
+          label={seasonSchedule(adjacentSeasonKey(currentSeasonKey(), 1)) ? seasonInfo(adjacentSeasonKey(currentSeasonKey(), 1)).label : season?.label ?? "今期アニメ"}
+          className="mt-10"
+        />
 
         {/* 下段：記事 */}
         {articles.length > 0 && (

@@ -7,9 +7,10 @@ import {
   parseSeasonKey,
   servableSeason,
   adjacentSeasonKey,
+  currentSeasonKey,
 } from "@/lib/season";
 import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
-import { upcomingSeason } from "@/lib/upcoming";
+import { seasonSchedule, upcomingSeason } from "@/lib/upcoming";
 import AnimeList from "@/components/AnimeList";
 import { getSeasonWorks, getUpcomingWorks } from "@/lib/animeListServer";
 import Mascot from "@/components/Mascot";
@@ -18,6 +19,7 @@ import { GuestCallout } from "@/components/Preview";
 import { getPreviewSchedule } from "@/lib/previewSchedule";
 import UpcomingStarts from "@/components/UpcomingStarts";
 import AdSlot from "@/components/AdSlot";
+import ShichohyoBanner from "@/components/ShichohyoBanner";
 
 export const revalidate = 3600;
 
@@ -144,6 +146,9 @@ export default async function SeasonStreamingPage({ params }: Props) {
           )}
         </nav>
       </PageHeader>
+
+      {/* 視聴表メーカーの入口：来期（放送予定がある季節）と今期だけ */}
+      {(seasonSchedule(info.key) || info.key === currentSeasonKey()) && <ShichohyoBanner label={info.label} className="mt-6" />}
 
       <GuestCallout entry={preview[0]} />
 
