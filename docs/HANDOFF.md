@@ -80,6 +80,9 @@ Firebase は従量課金（Blaze）で、予算アラートは月1,000円。無�
   **`BUDGET_HARD_STOP = false` の間は試運転**（記録だけ）。true にするかはシンさんの判断（課金が外れると全サービスが止まり、Google は「元に戻せない削除がありうる」と注意している）。
   必要な設定：予算に Pub/Sub トピック billing-budget をつなぐ／既定の Compute Engine サービスアカウント（60964475196-compute@developer.gserviceaccount.com）にプロジェクトの「プロジェクト支払い管理者」。
   ログ（`firebase functions:log --only budgetGuard`）に「止める権限の確認OK」が出ていれば準備できている
+  - **2026-12-03：本番に切り替え（`BUDGET_HARD_STOP = true`、シンさんの判断）**。予算と Pub/Sub は同日につないだ（トピックに billing-budget-alert@system.gserviceaccount.com の発行権限が付く）。
+    同日のログ：「費用 0 / 予算 1000 JPY」「止める権限の確認OK」。今月の費用が1,000円に届くと課金が外れ、Functions・通知・計測が止まる。
+    止まったら原因を調べてから、コンソールの「お支払い」でプロジェクトに請求先アカウントをつなぎ直す（放置するとデータが消えることがある）
 
 ## 3. 絶対に守るルール
 
