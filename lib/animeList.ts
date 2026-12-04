@@ -69,7 +69,10 @@ export function sortWorks<T extends Pick<ListWork, "start" | "title">>(list: T[]
     if (!a.start && !b.start) return collator ? collator.compare(a.title, b.title) : 0;
     if (!a.start) return 1;
     if (!b.start) return -1;
-    return a.start < b.start ? -dir : a.start > b.start ? dir : 0;
+    // 「2027-01」（月まで）は、その月の日付つきの作品の後ろに並べる（放送順で「1月」だけの作品が先頭に来ないように）
+    const ka = a.start.length === 7 ? `${a.start}-99` : a.start;
+    const kb = b.start.length === 7 ? `${b.start}-99` : b.start;
+    return ka < kb ? -dir : ka > kb ? dir : 0;
   });
 }
 

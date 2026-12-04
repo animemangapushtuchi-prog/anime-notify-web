@@ -14,6 +14,7 @@ import { getUserPrefs, isSubscribedService } from "@/lib/subscriptions";
 import { publicSearchUrl, searchTitle, STREAM_SERVICES } from "@/lib/streaming";
 import { trackEvent } from "@/lib/track";
 import { serviceAccent } from "@/components/ServiceIcon";
+import Dots from "@/components/ServiceDots";
 import {
   FAMOUS_SERVICES,
   SEASON_COLOR,
@@ -44,6 +45,7 @@ export type AnimeListProps = {
   defaultSort?: SortKey;
   emptyText?: string;
   showWeekly?: boolean; // 「毎週○曜 ○○:○○ 配信」を出す（今期）
+  view?: "rows" | "posters"; // posters：表紙の大きいカード（季節のページ。2026-12-04〜）
 };
 
 const DEFAULTS = (sort: SortKey): Filters => ({ year: "", season: "", svc: "", day: "", sort, mine: false });
@@ -57,6 +59,7 @@ export default function AnimeList({
   defaultSort = "new",
   emptyText = "該当する作品はありません。",
   showWeekly = false,
+  view = "rows",
 }: AnimeListProps) {
   const { user } = useAuth();
   const [f, setF] = useState<Filters>(DEFAULTS(defaultSort));
@@ -253,7 +256,14 @@ export default function AnimeList({
         </button>
       )}
 
-      {shown.length > 0 && (
+      {shown.length > 0 && view === "posters" && (
+        <ul className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-7 xl:grid-cols-6">
+          {shown.slice(0, limit).map((w) => (
+            <AnimePoster key={w.id} w={w} preferred={preferred} showWeekly={showWeekly} />
+          ))}
+        </ul>
+      )}
+      {shown.length > 0 && view === "rows" && (
         <ul className="mt-1 grid grid-cols-1 min-[961px]:grid-cols-2 min-[961px]:gap-x-[42px] min-[1180px]:grid-cols-3 min-[1180px]:gap-x-[26px]">
           {shown.slice(0, limit).map((w) => (
             <AnimeRow
@@ -289,6 +299,44 @@ export default function AnimeList({
       )}
     </div>
   );
+}
+
+// 表紙の大きいカード（季節のページ）。表紙・作品名・開始日（今期は毎週の配信）・配信サービスの色の点。
+// 配信先の名前は点の title と読み上げ用の文字に入れ、細かい情報（リンク・独占・見放題）は作品ページで見せる
+function AnimePoster({ w, preferred, showWeekly }: { w: ListWork; preferred: Set<string>; showWeekly: boolean }) {
+  const excl = w.services.find((s) => s.exclusive);
+  const when = showWeekly && w.weekly ? w.weekly.replace(/曜/, "") : posterStart(w);
+  return (
+    <li>
+      <Link href={`/work/${w.id}`} className="group block">
+        <span className="relative block">
+          <Cover src={w.cover} className="rounded-xl! transition duration-300 group-hover:brightness-110" />
+          {excl && (
+            <span className="absolute left-2 top-2 rounded-md bg-[rgba(16,21,31,.85)] px-2 py-0.5 text-[11px] font-extrabold text-[#FF9C9C] backdrop-blur">
+              {serviceNameOf(excl.key)}独占
+            </span>
+          )}
+        </span>
+        <span className="mt-2 line-clamp-2 text-[14.5px] font-bold leading-snug text-ink [overflow-wrap:anywhere] group-hover:text-bell">{w.title}</span>
+      </Link>
+      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#8f98ab]">
+        {when && <span className="num">{when}</span>}
+        {w.services.length ? (
+          <Dots w={w} preferred={preferred} />
+        ) : (
+          <span>{w.start && w.start > TODAY_JST ? "配信は未発表" : "配信は未確認"}</span>
+        )}
+      </p>
+    </li>
+  );
+}
+
+// 「10/2〜」「1/10（日）〜」「1月〜」「劇場 2/19〜」
+function posterStart(w: ListWork): string {
+  if (!w.start) return "";
+  const [y, m, d] = w.start.split("-").map(Number);
+  const s = d ? (w.start > TODAY_JST ? `${m}/${d}（${WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}）〜` : `${m}/${d}〜`) : `${m}月〜`;
+  return w.movie ? `劇場 ${s}` : s;
 }
 
 // 表紙：横5：縦7。原画像は縦横同じ割合で拡大・縮小し、はみ出す部分だけ切る（顔が上寄りの絵が多いので中央より少し上を残す）

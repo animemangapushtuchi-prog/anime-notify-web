@@ -3,7 +3,7 @@ import { fetchPopularity } from "@/lib/anilist";
 import { seasonGuide, whenAnswer, type GuideWork } from "@/lib/seasonGuide";
 import type { ScheduledWork } from "@/lib/upcoming";
 
-// 来期の季節ページの上部（2026-12-04〜）。「いつから？」の答え・放送順・注目度ランキング・よくある質問。
+// 来期の季節ページの「いつから？」（2026-12-04〜。同日、表紙の一覧を先に見せるため一覧の下へ移した）。「いつから？」の答え・放送順・注目度ランキング・よくある質問。
 // 検索候補の「冬アニメ いつから」「放送順」「一覧」「注目」「ランキング」に、確かめた事実だけで答える。
 // 注目度は AniList の登録者数（popularity。海外を含む AniList 利用者が作品をリストに入れた人数）で、アニミル！の評価ではない
 // 今日の日付（JST、「2026/12/04」）。ページは1時間ごとに作り直すので、そのときの日付になる
@@ -44,7 +44,7 @@ export default async function SeasonGuide({ label, works, checkedAt }: { label: 
   ];
 
   return (
-    <div className="mt-6 space-y-8">
+    <div className="mt-12 space-y-8 border-t border-line pt-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -181,7 +181,6 @@ export default async function SeasonGuide({ label, works, checkedAt }: { label: 
         </dl>
       </section>
 
-      <h2 className="text-[20px] font-black text-ink">{label} 一覧（配信サービス・放送局）</h2>
     </div>
   );
 }
