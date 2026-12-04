@@ -6,6 +6,11 @@ import type { ScheduledWork } from "@/lib/upcoming";
 // 来期の季節ページの上部（2026-12-04〜）。「いつから？」の答え・放送順・注目度ランキング・よくある質問。
 // 検索候補の「冬アニメ いつから」「放送順」「一覧」「注目」「ランキング」に、確かめた事実だけで答える。
 // 注目度は AniList の登録者数（popularity。海外を含む AniList 利用者が作品をリストに入れた人数）で、アニミル！の評価ではない
+// 今日の日付（JST、「2026/12/04」）。ページは1時間ごとに作り直すので、そのときの日付になる
+function jstToday(): string {
+  return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10).replaceAll("-", "/");
+}
+
 export default async function SeasonGuide({ label, works, checkedAt }: { label: string; works: ScheduledWork[]; checkedAt: string }) {
   const g = seasonGuide(works as GuideWork[]);
   if (!g.first && !g.monthOnly.length) return null;
@@ -15,7 +20,7 @@ export default async function SeasonGuide({ label, works, checkedAt }: { label: 
     .filter((w) => (pop[w.id] ?? 0) > 0)
     .sort((a, b) => (pop[b.id] ?? 0) - (pop[a.id] ?? 0))
     .slice(0, 10);
-  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10).replaceAll("-", "/");
+  const today = jstToday();
   const order = g.byDate.flatMap((d) => d.works.map((w) => `${d.label}「${w.title}」`)).slice(0, 5);
 
   const faq = [
