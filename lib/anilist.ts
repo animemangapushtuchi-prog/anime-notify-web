@@ -741,7 +741,7 @@ export async function fetchPopularity(ids: number[]): Promise<Record<number, num
   const query = `query ($ids: [Int]) { Page(perPage: 50) { media(id_in: $ids) { id popularity } } }`;
   const map: Record<number, number> = {};
   for (let i = 0; i < uniq.length; i += 50) {
-    const res = await anilistFetch(JSON.stringify({ query, variables: { ids: uniq.slice(i, i + 50) } }));
+    const res = await anilistFetch(JSON.stringify({ query, variables: { ids: uniq.slice(i, i + 50) } }), { next: { revalidate: 21600 } });
     if (!res.ok) continue;
     const media = ((await res.json())?.data?.Page?.media ?? []) as { id: number; popularity?: number }[];
     for (const m of media) map[m.id] = m.popularity ?? 0;

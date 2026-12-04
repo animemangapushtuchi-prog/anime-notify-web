@@ -20,6 +20,8 @@ import { getPreviewSchedule } from "@/lib/previewSchedule";
 import UpcomingStarts from "@/components/UpcomingStarts";
 import AdSlot from "@/components/AdSlot";
 import ShichohyoBanner from "@/components/ShichohyoBanner";
+import SeasonGuide from "@/components/SeasonGuide";
+import { seasonGuide, type GuideWork } from "@/lib/seasonGuide";
 
 export const revalidate = 3600;
 
@@ -34,11 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!info) return { title: "今期アニメ配信一覧｜アニミル！" };
   // 来期は配信先の発表前の作品が多いので、放送日の一覧として見せる
   const upcoming = upcomingSeason(info.key);
+  // 来期は検索候補の「冬アニメ いつから」「放送順」「一覧」に合わせる（2026-12-04）
+  const first = upcoming ? seasonGuide(upcoming.works as GuideWork[]).first : null;
   const title = upcoming
-    ? `${info.label}一覧｜放送日・放送局・配信サービス｜アニミル！`
+    ? `${info.label}一覧（放送順）｜いつから？放送日・放送局・配信まとめ｜アニミル！`
     : `${info.label}の配信一覧｜Prime Video・Netflix・ABEMA・dアニメ｜アニミル！`;
   const description = upcoming
-    ? `${info.label}${upcoming.works.length}作品の放送開始日と放送局を、各作品の公式サイトで確認してまとめました。配信サービスは発表され次第、追加します。`
+    ? `${info.label}はいつから？${first ? `${first.label.replace(/^\d+年/, "")}の「${first.works[0].title}」から順次スタート。` : ""}${upcoming.works.length}作品の放送開始日と放送局を各作品の公式サイトで確認し、放送順に並べました。注目度ランキング・配信サービスも。`
     : `${info.label}を配信サービス別に比較。Prime Video、Netflix、ABEMA、dアニメストアなどの確認済み配信作品、開始日、更新曜日を掲載。`;
   // まだデータを入れていないシーズンは、中身が空のまま200を返してしまう。
   // 薄いページとして扱われないよう検索結果には出さない（公開すれば自動で戻る）。
@@ -89,7 +93,7 @@ export default async function SeasonStreamingPage({ params }: Props) {
       <PageHeader
         crumbs={[{ href: "/", label: "ホーム" }, { href: "/streaming", label: "今期配信" }, { label: info.label }]}
         eyebrow={upcoming ? "Coming soon" : "Where to watch"}
-        title={upcoming ? <>{info.label}<br className="sm:hidden" /> 放送日一覧</> : <>{info.label}<br className="sm:hidden" /> 配信サービス別一覧</>}
+        title={upcoming ? <>{info.label}一覧<br className="sm:hidden" /> いつから？放送順まとめ</> : <>{info.label}<br className="sm:hidden" /> 配信サービス別一覧</>}
         desc={
           upcoming ? (
             <>
@@ -151,6 +155,8 @@ export default async function SeasonStreamingPage({ params }: Props) {
       {(seasonSchedule(info.key) || info.key === currentSeasonKey()) && <ShichohyoBanner label={info.label} className="mt-6" />}
 
       <GuestCallout entry={preview[0]} />
+
+      {upcoming && <SeasonGuide label={info.label} works={upcoming.works} checkedAt={upcoming.checkedAt} />}
 
       {upcoming ? (
         <p className="mt-6 rounded-md bg-amber-wash px-4 py-3 text-sm leading-relaxed text-ink">
