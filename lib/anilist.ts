@@ -693,6 +693,24 @@ export async function fetchWorkBriefs(ids: number[]): Promise<Record<number, Wor
   }
 }
 
+// 作品ごとの話数（カレンダーの回数に使う）。50件ずつまとめて問い合わせる
+export async function fetchEpisodes(ids: number[]): Promise<Record<number, number | null>> {
+  const uniq = [...new Set(ids)].filter((n) => Number.isInteger(n) && n > 0);
+  const map: Record<number, number | null> = {};
+  const query = `query ($ids: [Int]) { Page(perPage: 50) { media(id_in: $ids) { id episodes } } }`;
+  for (let i = 0; i < uniq.length; i += 50) {
+    try {
+      const res = await anilistFetch(JSON.stringify({ query, variables: { ids: uniq.slice(i, i + 50) } }), { next: { revalidate: 21600 } });
+      if (!res.ok) continue;
+      /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+      for (const m of ((await res.json())?.data?.Page?.media ?? []) as any[]) map[m.id] = typeof m.episodes === "number" ? m.episodes : null;
+    } catch {
+      /* 話数が分からなければ、カレンダーは次回の1回だけになる */
+    }
+  }
+  return map;
+}
+
 // 検索語ごとに AniList を検索した結果（題名の一致は呼び出し側で確かめる）。
 // 1回の問い合わせに複数の検索をまとめる（別名を付けて並べる）ので、何作品あっても1回で済む
 export type TitleCandidate = { id: number; cover: string; native: string; status: string };

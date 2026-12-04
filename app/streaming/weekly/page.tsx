@@ -1,25 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OG_IMAGE } from "@/lib/seo";
-import { fetchSeasonPopular } from "@/lib/anilist";
+import { fetchEpisodes, fetchSeasonPopular } from "@/lib/anilist";
 import { type PublicEntry } from "@/lib/seasonStreaming";
 import { latestSeasonKeyWithData, getPublishedEntries } from "@/lib/seasonStreamingServer";
 import { seasonInfo } from "@/lib/season";
-import { STREAM_SERVICES, publicSearchUrl } from "@/lib/streaming";
-import { getWeekly, type WeeklyDay } from "@/lib/weekly";
+import { STREAM_SERVICES } from "@/lib/streaming";
+import { getWeekly, type WeeklyDay, type WeeklyItem } from "@/lib/weekly";
+import { workEvents } from "@/lib/calendarServer";
+import { toPlain, type PlainEvent } from "@/lib/calendarIcs";
 import PageHeader from "@/components/PageHeader";
 import { GuestCallout } from "@/components/Preview";
 import { getPreviewSchedule } from "@/lib/previewSchedule";
-import ServiceIcon from "@/components/ServiceIcon";
+import { serviceAccent } from "@/components/ServiceIcon";
 import Mascot from "@/components/Mascot";
 import MyServicesFilter from "@/components/MyServicesFilter";
+import WeekTabs from "@/components/WeekTabs";
+import { CalButton, CalendarChooser } from "@/components/CalendarButton";
 
+// 今週の放送・配信スケジュール（2026-12-04 作り直し。シンさんの選んだ形）
+// - PC（1024px 以上）：7日分を横に並べた番組表。1作品は「時刻・題名・放送局」と右に小さな表紙。左の色の線は最初に並ぶ配信サービス
+// - スマホ：1日ずつ（WeekTabs で切り替え）、表紙を大きくした2列のカード。表紙の上に時刻
+// - どちらも、作品ごとのカレンダーマークからワンタップで「いつものカレンダー」に毎週の予定を追加できる（components/CalendarButton.tsx）
+// - 配信サービスはアイコンのリンクをやめて色の点だけにした（以前は930個のリンクで HTML が約1.8MB あった。リンクは作品ページにある）
 // 1時間ごとに作り直す（日付が変わると「今日から7日間」も自動で進む）
 export const revalidate = 3600;
 
 const TITLE = "今週のアニメ放送・配信スケジュール（曜日別）｜アニミル！";
 const DESC =
-  "今日から7日間の今期アニメを、曜日ごとに放送・配信の時刻順で一覧にしました。最初に放送するテレビ局、話数、見られる配信サービス（Prime Video・U-NEXT・dアニメストア・ABEMA など）がひと目で分かります。毎日自動で更新。";
+  "今日から7日間の今期アニメを、曜日ごとに放送・配信の時刻順で一覧にしました。最初に放送するテレビ局、話数、見られる配信サービス（Prime Video・U-NEXT・dアニメストア・ABEMA など）がひと目で分かります。カレンダーにもワンタップで追加できます。毎日自動で更新。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -31,6 +40,82 @@ export const metadata: Metadata = {
 const ORDER = new Map(STREAM_SERVICES.map((s, i) => [s.key, i]));
 const sortServices = (list: PublicEntry[]) =>
   [...list].sort((a, b) => (ORDER.get(a.serviceKey) ?? 99) - (ORDER.get(b.serviceKey) ?? 99));
+
+// 時間帯の区切り（sortKey＝朝5時からの分）
+const BANDS = [
+  { until: 13 * 60, label: "朝・昼", range: "5:00〜" },
+  { until: 19 * 60, label: "夜", range: "18:00〜" },
+  { until: Infinity, label: "深夜", range: "24:00〜" },
+];
+const bandOf = (k: number) => BANDS.findIndex((b) => k < b.until);
+
+// スマホで選んだ日だけを出す（WeekTabs が #weekly-list の data-day を書き換える）
+const DAY_CSS =
+  "@media (max-width:1023.98px){" +
+  Array.from({ length: 7 }, (_, i) => `#weekly-list[data-day="${i}"]>section:not([data-i="${i}"])`).join(",") +
+  "{display:none}}";
+
+function Item({ it, ev }: { it: WeeklyItem; ev: PlainEvent | null }) {
+  const services = sortServices(it.services);
+  const accent = services[0] ? serviceAccent(services[0].serviceKey) : "#5a6475";
+  const meta = it.tv
+    ? `${it.tv.ch}${it.tv.chCount > 1 ? ` ほか${it.tv.chCount - 1}局` : ""}`
+    : it.weeklyServices.length
+      ? `配信：${it.weeklyServices.slice(0, 2).join("・")}${it.weeklyServices.length > 2 ? " ほか" : ""}`
+      : "";
+  const ep = it.tv?.ep != null ? `第${it.tv.ep}話` : "";
+  const body = (
+    <>
+      <div className="relative aspect-[5/7] overflow-hidden rounded-xl bg-panel-2 lg:order-last lg:aspect-auto lg:h-[52px] lg:w-[37px] lg:flex-none lg:rounded-md">
+        {it.cover && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={it.cover} alt="" loading="lazy" className="h-full w-full object-cover" />
+        )}
+        <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(transparent_55%,rgba(13,18,32,.92))] lg:hidden" />
+        <span className="num absolute bottom-1.5 left-2.5 text-[23px] font-extrabold text-bell [text-shadow:0_2px_8px_#000] lg:hidden">
+          {it.timeLabel || "—"}
+        </span>
+        {ep && <span className="absolute bottom-2.5 right-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[10.5px] text-white lg:hidden">{ep}</span>}
+      </div>
+      <div className="min-w-0 lg:flex-1">
+        <p className="num hidden text-[13px] font-bold text-bell lg:block">{it.timeLabel || "—"}</p>
+        <p className="mt-2 line-clamp-2 text-[14px] font-bold leading-snug text-ink lg:mt-0.5 lg:text-[12px]">{it.title}</p>
+        {(meta || ep) && (
+          <p className="mt-0.5 truncate text-[11.5px] text-ink-2 lg:text-[10.5px]">
+            {meta}
+            {ep && <span className="hidden lg:inline">{meta ? "・" : ""}{ep}</span>}
+          </p>
+        )}
+        {services.length > 0 && (
+          <p className="mt-1.5 flex flex-wrap gap-1 lg:hidden" aria-label={`配信：${services.map((e) => e.serviceName).join("・")}`}>
+            {services.slice(0, 8).map((e) => (
+              <span key={e.serviceKey} aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: serviceAccent(e.serviceKey) }} />
+            ))}
+          </p>
+        )}
+        {it.startsToday.length > 0 && (
+          <p className="mt-1 inline-block rounded-full bg-[#1D3328] px-2 text-[10.5px] font-bold text-[#8FD6A8]">この日から：{it.startsToday.join("・")}</p>
+        )}
+      </div>
+    </>
+  );
+  return (
+    <li
+      data-svc={services.map((e) => e.serviceKey).join(" ")}
+      className="relative lg:min-h-[86px] lg:rounded-lg lg:border-l-[3px] lg:bg-panel-2 lg:py-2 lg:pl-2 lg:pr-1.5"
+      style={{ borderLeftColor: accent }}
+    >
+      {it.workId ? (
+        <Link href={`/work/${it.workId}`} className="group block transition hover:opacity-90 lg:flex lg:gap-1.5">
+          {body}
+        </Link>
+      ) : (
+        <div className="lg:flex lg:gap-1.5">{body}</div>
+      )}
+      {ev && <CalButton ev={ev} className="absolute right-2 top-2 lg:bottom-1.5 lg:right-1.5 lg:top-auto lg:h-7 lg:w-7" />}
+    </li>
+  );
+}
 
 export default async function WeeklyPage() {
   const seasonKey = await latestSeasonKeyWithData().catch(() => "");
@@ -46,37 +131,32 @@ export default async function WeeklyPage() {
   const present = new Set(days.flatMap((d) => d.items.flatMap((it) => it.services.map((e) => e.serviceKey))));
   const filterServices = STREAM_SERVICES.filter((x) => present.has(x.key));
 
+  // カレンダーに追加する中身（作品ごと。放送中は番組表の次回から最終話まで、放送前は公式の開始日から）
+  const works = new Map<number, string>();
+  for (const d of days) for (const it of d.items) if (it.workId) works.set(it.workId, it.title);
+  const episodes = await fetchEpisodes([...works.keys()]).catch(() => ({}) as Record<number, number | null>);
+  const evs = await workEvents([...works].map(([id, title]) => ({ id, title, episodes: episodes[id] ?? null }))).catch(() => new Map());
+  const plain = new Map<number, PlainEvent>([...evs].map(([id, ev]) => [id, toPlain(ev)]));
+
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-5xl lg:px-8">
+    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1320px] lg:px-8">
+      <style>{DAY_CSS}</style>
       <PageHeader
-        crumbs={[{ href: "/", label: "ホーム" }, { href: "/streaming", label: "今期配信" }, { label: "今週のスケジュール" }]}
+        crumbs={[{ href: "/", label: "ホーム" }, { href: "/streaming", label: "今期配信" }, { label: "放送スケジュール" }]}
         eyebrow="This week"
-        title={<>今週のアニメ<br className="sm:hidden" /> 放送・配信スケジュール</>}
+        title={<>今週の放送・配信<br className="sm:hidden" />スケジュール</>}
         desc={
           <>
-            <p>今日から7日間の今期アニメを、曜日ごとに放送・配信の時刻順で並べています。毎日自動で更新されます。</p>
+            <p>今日から7日間の今期アニメを、放送・配信の時刻順に並べています。カレンダーマークを押すと、いつものカレンダーに毎週の予定を追加できます。</p>
             <p className="mt-1 text-xs">
               深夜アニメの慣習に合わせ、0〜4時台は前日の「24〜28時」で表しています。放送時刻はしょぼいカレンダー、
-              配信サービスは各作品の公式サイトで確認した情報です。放送・配信の予定は変わることがあります。
+              配信サービスは各作品の公式サイトで確認した情報です。放送・配信の予定は変わることがあります。左の色の線・色の点は配信サービスです。
             </p>
           </>
         }
       >
         {days.length > 0 && (
-          <nav aria-label="日付" className="mt-5 flex gap-1.5 overflow-x-auto pb-1">
-            {days.map((d, i) => (
-              <a
-                key={d.date}
-                href={`#day-${i}`}
-                className={`flex-none rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                  d.isToday ? "bg-bell text-night" : "border border-line text-ink-2 hover:border-bell hover:text-ink"
-                }`}
-              >
-                {d.isToday ? `今日 ${d.label}` : d.label}
-                <span data-count-for="weekly-list" className="num ml-1 opacity-70">{d.items.length}</span>
-              </a>
-            ))}
-          </nav>
+          <WeekTabs target="weekly-list" days={days.map((d) => ({ label: d.date, wd: d.label.match(/（(.)）/)?.[1] ?? "", isToday: d.isToday, count: d.items.length }))} />
         )}
       </PageHeader>
 
@@ -89,96 +169,53 @@ export default async function WeeklyPage() {
         </div>
       ) : (
         <>
-        {filterServices.length > 0 && <MyServicesFilter services={filterServices} target="weekly-list" />}
-        <div id="weekly-list" className="mt-6 space-y-8">
-          {days.map((d, i) => (
-            <section key={d.date} id={`day-${i}`} className="scroll-mt-20" aria-labelledby={`day-${i}-h`}>
-              <h2 id={`day-${i}-h`} className="flex items-baseline gap-2 text-lg font-black text-ink">
-                {d.isToday && <span className="rounded-full bg-bell px-2 py-0.5 text-[11px] font-bold text-night">今日</span>}
-                {d.label}
-                <span data-count className="num text-xs font-bold text-ink-2">{d.items.length}作品</span>
-              </h2>
-              {d.items.length === 0 ? (
-                <p className="mt-2 rounded-2xl border border-line bg-panel px-4 py-3 text-sm text-ink-2">
-                  この日に放送・配信される今期の作品は見つかりませんでした。
-                </p>
-              ) : (
-                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-panel">
-                  {d.items.map((it) => {
-                    const services = sortServices(it.services);
-                    return (
-                      <li key={`${d.date}-${it.workId ?? it.title}`} data-svc={services.map((e) => e.serviceKey).join(" ")} className="flex gap-3 px-4 py-3 sm:gap-4">
-                        <p className="num w-12 flex-none pt-0.5 text-[15px] font-black text-ink">{it.timeLabel || "—"}</p>
-                        <div className="h-[60px] w-[42px] flex-none overflow-hidden rounded-lg bg-paper-2 ring-1 ring-black/5">
-                          {it.cover && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={it.cover} alt="" loading="lazy" className="h-full w-full object-cover" />
-                          )}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="line-clamp-2 text-sm font-bold leading-snug text-ink">
-                            {it.workId ? (
-                              <Link href={`/work/${it.workId}`} className="hover:text-amber-ink hover:underline">
-                                {it.title}
-                              </Link>
-                            ) : (
-                              it.title
-                            )}
-                          </p>
-                          <p className="mt-0.5 flex flex-wrap gap-x-2 text-[11px] text-ink-2">
-                            {it.tv && (
-                              <span>
-                                {it.tv.ch}
-                                {it.tv.chCount > 1 ? ` ほか${it.tv.chCount - 1}局` : ""}
-                                {it.tv.ep != null ? `・第${it.tv.ep}話` : ""}
-                              </span>
-                            )}
-                            {it.weeklyServices.length > 0 && (
-                              <span>
-                                毎週配信：{it.weeklyServices.slice(0, 3).join("・")}
-                                {it.weeklyServices.length > 3 ? ` ほか${it.weeklyServices.length - 3}社` : ""}
-                              </span>
-                            )}
-                            {it.startsToday.length > 0 && (
-                              <span className="rounded-full bg-[#1D3328] px-2 font-bold text-[#8FD6A8]">
-                                この日から配信：{it.startsToday.join("・")}
-                              </span>
-                            )}
-                          </p>
-                          {services.length > 0 && (
-                            <ul className="mt-1.5 flex flex-wrap gap-1">
-                              {services.map((e) => {
-                                const href = e.watchUrl ?? publicSearchUrl(e.serviceKey, it.title);
-                                const icon = <ServiceIcon name={e.serviceName} size={22} />;
-                                return (
-                                  <li key={e.serviceKey}>
-                                    {href ? (
-                                      <a
-                                        href={href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        title={e.watchUrl ? `${e.serviceName}で見る` : `${e.serviceName}で検索`}
-                                        className="block rounded-[22%] transition hover:-translate-y-0.5"
-                                      >
-                                        {icon}
-                                      </a>
-                                    ) : (
-                                      icon
-                                    )}
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          )}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
-          ))}
-        </div>
+          {filterServices.length > 0 && <MyServicesFilter services={filterServices} target="weekly-list" />}
+          <div id="weekly-list" data-day="0" className="mt-6 lg:grid lg:grid-cols-7 lg:items-start lg:gap-2">
+            {days.map((d, i) => {
+              let band = -1;
+              return (
+                <section key={d.date} data-i={i} aria-labelledby={`day-${i}-h`} className="lg:overflow-hidden lg:rounded-xl lg:border lg:border-line-soft lg:bg-[#1a212e]">
+                  <h2
+                    id={`day-${i}-h`}
+                    className={`flex items-baseline gap-3 lg:justify-between lg:gap-1 lg:px-2.5 lg:py-2 ${d.isToday ? "lg:bg-bell lg:text-night" : "lg:bg-panel-2"}`}
+                  >
+                    <span className="num text-[32px] font-black leading-none lg:text-[14px]">
+                      <span className="hidden lg:inline">{d.isToday ? "今日 " : ""}</span>
+                      {d.date}
+                      <span className="hidden lg:inline">（{d.label.match(/（(.)）/)?.[1]}）</span>
+                    </span>
+                    <span className="text-[14px] text-ink-2 lg:hidden">
+                      {d.isToday ? "今日・" : ""}
+                      {d.label.match(/（(.)）/)?.[1]}曜日
+                      <span data-count>・{d.items.length}作品</span>
+                    </span>
+                    <span data-count className={`num hidden text-[11px] font-bold lg:inline ${d.isToday ? "text-night/70" : "text-ink-2"}`}>
+                      {d.items.length}
+                    </span>
+                  </h2>
+                  {d.items.length === 0 ? (
+                    <p className="mt-3 text-sm text-ink-2 lg:m-0 lg:p-3 lg:text-[11.5px]">この日に放送・配信される今期の作品は見つかりませんでした。</p>
+                  ) : (
+                    <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:mt-0 lg:block lg:space-y-1.5 lg:p-1.5">
+                      {d.items.map((it) => {
+                        const b = bandOf(it.sortKey);
+                        const head =
+                          b !== band ? (
+                            <li key={`band-${b}`} className="col-span-full -mb-2 mt-2 flex items-center gap-2.5 text-[12px] font-extrabold tracking-[0.14em] text-period after:h-px after:flex-1 after:bg-line-soft lg:mb-0 lg:mt-1 lg:px-1 lg:text-[10px] lg:after:hidden">
+                              <span className="num lg:hidden">{BANDS[b].range}</span>
+                              {BANDS[b].label}
+                            </li>
+                          ) : null;
+                        band = b;
+                        return [head, <Item key={`${d.date}-${it.workId ?? it.title}`} it={it} ev={it.workId ? plain.get(it.workId) ?? null : null} />];
+                      })}
+                    </ul>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+          <CalendarChooser />
         </>
       )}
 
@@ -189,7 +226,10 @@ export default async function WeeklyPage() {
           </Link>
         )}
         <Link href="/calendar" className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
-          登録した作品だけの放送カレンダー ›
+          登録した作品だけのマイカレンダー ›
+        </Link>
+        <Link href="/streaming/planner" className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-amber-ink transition hover:border-amber">
+          見たい作品からサブスク診断 ›
         </Link>
       </div>
       <p className="mt-6 text-[11px] text-ink-2">出典：しょぼいカレンダー・各作品の公式サイト・各配信サービス公式・AniList</p>

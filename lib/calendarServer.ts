@@ -60,6 +60,19 @@ export function officialWork(works: MakerWork[], id: number): MakerWork | null {
   return works.find((w) => w.id === id && w.day != null && !!w.time && /^\d{4}-\d{2}-\d{2}$/.test(w.start ?? "")) ?? null;
 }
 
+// 何作品分もまとめて（今週のスケジュール用）。番組表と配信データは1回だけ読む
+export async function workEvents(list: { id: number; title: string; episodes: number | null }[]): Promise<Map<number, WorkEvent>> {
+  const [progs, works] = await Promise.all([getTvProgramsServer(), calendarWorks().catch(() => [] as MakerWork[])]);
+  const nowMs = Date.now();
+  const out = new Map<number, WorkEvent>();
+  for (const w of list) {
+    const next = programsOf(w.title, progs, nowMs / 1000)[0] ?? null;
+    const ev = planWorkEvent({ id: w.id, title: w.title, episodes: w.episodes, next, official: officialWork(works, w.id), nowMs });
+    if (ev) out.set(w.id, ev);
+  }
+  return out;
+}
+
 // 作品ページの「カレンダーに追加」の中身
 export async function workEvent(id: number, title: string, episodes: number | null): Promise<WorkEvent | null> {
   const [progs, works] = await Promise.all([getTvProgramsServer(), calendarWorks().catch(() => [] as MakerWork[])]);

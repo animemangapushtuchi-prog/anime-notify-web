@@ -2,7 +2,7 @@
 
 // 「カレンダーに入れる」ボタン（2026-12〜）。
 // - CalendarSubscribe：マイリスト・視聴表の作品をまとめて「購読」する（/cal/anime.ics）。カレンダーが1つ増え、日時が変われば読み直したときに直る
-// - CalendarAdd：作品ページ用。いつものカレンダーに毎週の予定を1つ足すだけ（作品ごとにカレンダーが増えないように。2026-12-04）
+// - 作品ごとの「カレンダーに追加」（ワンタップ）は components/CalendarButton.tsx
 // ボタンは3つとも同じ見た目で、指した（触った）ボタンだけ琥珀色になる
 import { useState, type ReactNode } from "react";
 import { calendarPath, type CalendarKind } from "@/lib/calendarIcs";
@@ -25,33 +25,6 @@ function Box({ title, note, foot, className, children }: { title: string; note: 
       {children}
       <p className="mt-2 text-[11.5px] leading-relaxed text-ink-2">{foot}</p>
     </div>
-  );
-}
-
-export function CalendarAdd({
-  google,
-  icsPath,
-  note,
-  foot,
-  className = "",
-}: {
-  google: string;
-  icsPath: string;
-  note: ReactNode;
-  foot: ReactNode;
-  className?: string;
-}) {
-  return (
-    <Box title="カレンダーに追加" note={note} foot={foot} className={className}>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <a href={icsPath} onClick={() => trackEvent("cal")} className={BTN}>
-          iPhone・Mac のカレンダー
-        </a>
-        <a href={google} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("cal")} className={BTN}>
-          Google カレンダー
-        </a>
-      </div>
-    </Box>
   );
 }
 

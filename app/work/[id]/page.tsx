@@ -24,9 +24,9 @@ import AffiliateLinks from "@/components/AffiliateLinks";
 import { GuestOnly, NotifyMock, SampleFrame } from "@/components/Preview";
 import { soonNotice, streamNotice } from "@/lib/animeList";
 import { serviceNameOf } from "@/lib/streaming";
-import { CalendarAdd } from "@/components/CalendarSubscribe";
+import { CalButton, CalendarChooser } from "@/components/CalendarButton";
 import { workEvent } from "@/lib/calendarServer";
-import { googleAddUrl } from "@/lib/calendarIcs";
+import { toPlain } from "@/lib/calendarIcs";
 
 // ISR：1時間ごとに再生成
 export const revalidate = 3600;
@@ -163,7 +163,7 @@ function calNote(ev: NonNullable<Awaited<ReturnType<typeof workEvent>>>): string
   const where = e.where ? `・${e.via === "stream" ? "配信：" : ""}${e.where}` : "";
   const from = ev.fromEp != null ? `第${ev.fromEp}話 ` : "";
   const span = ev.count > 1 ? `から毎週${ev.count}回分` : "の1回分";
-  return `${from}${md} ${time}${where} ${span}を、いつものカレンダーに予定として追加します。新しいカレンダーは増えません。`;
+  return `${from}${md} ${time}${where} ${span}を、いつものカレンダーに追加できます（新しいカレンダーは増えません）。`;
 }
 
 export default async function WorkPage({
@@ -332,19 +332,20 @@ export default async function WorkPage({
               />
             </div>
             {calEv && (
-              <CalendarAdd
-                google={googleAddUrl(calEv)}
-                icsPath={`/cal/add/${d.id}`}
-                note={calNote(calEv)}
-                foot={
-                  calEv.source === "syobocal"
-                    ? "日時はしょぼいカレンダーの番組表（全局のうち最初の放送）から毎週の予定として入れます。休止・特番・放送局による違いは反映されません。"
+              <div className="mt-4 max-w-2xl rounded-2xl border border-line bg-panel p-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+                  <p className="min-w-0 flex-1 basis-64 text-[13px] leading-relaxed text-ink-2">{calNote(calEv)}</p>
+                  <CalButton ev={toPlain(calEv)} variant="labeled" />
+                </div>
+                <p className="mt-2 text-[11.5px] leading-relaxed text-ink-2">
+                  {calEv.source === "syobocal"
+                    ? "日時はしょぼいカレンダーの番組表（全局のうち最初の放送）から。休止・特番・放送局による違いは反映されません。"
                     : calEv.guessedCount
                       ? `日時は公式サイトで確かめた枠です。話数がまだ発表されていないので、${calEv.count}回分（1クール）入れます。`
-                      : "日時は公式サイトで確かめた枠です。休止・特番・放送局による違いは反映されません。"
-                }
-                className="mt-4 max-w-2xl"
-              />
+                      : "日時は公式サイトで確かめた枠です。休止・特番・放送局による違いは反映されません。"}
+                </p>
+                <CalendarChooser />
+              </div>
             )}
             {mock && (
             <GuestOnly>

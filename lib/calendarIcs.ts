@@ -217,6 +217,38 @@ export function buildWorkIcs(ev: WorkEvent, nowMs: number): string {
   return lines.map(fold).join("\r\n") + "\r\n";
 }
 
+// 画面（ブラウザ）へ渡すための、日付を含まない形。at＝最初の回の UNIX 秒
+export type PlainEvent = {
+  id: number;
+  title: string;
+  at: number;
+  count: number;
+  where: string;
+  via: MakerWork["via"];
+  source: WorkEvent["source"];
+  fromEp: number | null;
+  guessedCount: boolean;
+};
+
+export function toPlain(ev: WorkEvent): PlainEvent {
+  const e = ev.first;
+  return {
+    id: e.id,
+    title: e.title,
+    at: Math.round((e.date.getTime() + e.minutes * 60000 - JST) / 1000),
+    count: ev.count,
+    where: e.where,
+    via: e.via,
+    source: ev.source,
+    fromEp: ev.fromEp,
+    guessedCount: ev.guessedCount,
+  };
+}
+
+export function fromPlain(p: PlainEvent): WorkEvent {
+  return { first: eventAt(p.id, p.title, p.at, p.where, p.via), count: p.count, source: p.source, fromEp: p.fromEp, guessedCount: p.guessedCount };
+}
+
 // Google カレンダー用：予定の作成画面を開くアドレス（いつものカレンダーに入る）
 export function googleAddUrl(ev: WorkEvent): string {
   const e = ev.first;
