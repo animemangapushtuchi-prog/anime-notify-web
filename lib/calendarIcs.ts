@@ -202,8 +202,10 @@ export function planWorkEvent(args: {
   return null;
 }
 
-// iPhone・Mac 用：毎週の予定1つ（RRULE）だけのファイル。開くと「カレンダーに追加」が出る（購読ではない）
-export function buildWorkIcs(ev: WorkEvent, nowMs: number): string {
+// iPhone・Mac 用：作品ごとに毎週の予定1つ（RRULE）のファイル（まとめて選んだときは複数）。開くと「カレンダーに追加」が出る（購読ではない）
+export function buildWorkIcs(evs: WorkEvent | WorkEvent[], nowMs: number): string {
+  const list = Array.isArray(evs) ? evs : [evs];
+  const now = utcStamp(nowMs);
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -211,7 +213,7 @@ export function buildWorkIcs(ev: WorkEvent, nowMs: number): string {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     ...TIMEZONE,
-    ...eventLines(ev.first, utcStamp(nowMs), ev.source, ev.count > 1 ? `RRULE:FREQ=WEEKLY;COUNT=${ev.count}` : undefined),
+    ...list.flatMap((ev) => eventLines(ev.first, now, ev.source, ev.count > 1 ? `RRULE:FREQ=WEEKLY;COUNT=${ev.count}` : undefined)),
     "END:VCALENDAR",
   ];
   return lines.map(fold).join("\r\n") + "\r\n";

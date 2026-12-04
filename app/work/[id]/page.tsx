@@ -335,7 +335,18 @@ export default async function WorkPage({
               <div className="mt-4 max-w-2xl rounded-2xl border border-line bg-panel p-4">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                   <p className="min-w-0 flex-1 basis-64 text-[13px] leading-relaxed text-ink-2">{calNote(calEv)}</p>
-                  <CalButton ev={toPlain(calEv)} variant="labeled" />
+                  <CalButton
+                    variant="labeled"
+                    item={{
+                      id: d.id,
+                      title: d.title,
+                      cover: d.coverUrl,
+                      meta: [d.type, d.seasonLabel].filter(Boolean).join("・"),
+                      status: d.status === "放送中" ? "RELEASING" : "FINISHED",
+                      episodes: d.episodes ?? null,
+                      ev: toPlain(calEv),
+                    }}
+                  />
                 </div>
                 <p className="mt-2 text-[11.5px] leading-relaxed text-ink-2">
                   {calEv.source === "syobocal"

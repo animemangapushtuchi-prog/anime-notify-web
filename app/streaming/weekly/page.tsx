@@ -8,7 +8,7 @@ import { seasonInfo } from "@/lib/season";
 import { STREAM_SERVICES } from "@/lib/streaming";
 import { getWeekly, type WeeklyDay, type WeeklyItem } from "@/lib/weekly";
 import { workEvents } from "@/lib/calendarServer";
-import { toPlain, type PlainEvent } from "@/lib/calendarIcs";
+import { toPlain } from "@/lib/calendarIcs";
 import PageHeader from "@/components/PageHeader";
 import { GuestCallout } from "@/components/Preview";
 import { getPreviewSchedule } from "@/lib/previewSchedule";
@@ -16,7 +16,7 @@ import { serviceAccent } from "@/components/ServiceIcon";
 import Mascot from "@/components/Mascot";
 import MyServicesFilter from "@/components/MyServicesFilter";
 import WeekTabs from "@/components/WeekTabs";
-import { CalButton, CalendarChooser } from "@/components/CalendarButton";
+import { CalButton, CalendarChooser, CalSelectBar, type CalItem } from "@/components/CalendarButton";
 
 // 今週の放送・配信スケジュール（2026-12-04 作り直し。シンさんの選んだ形）
 // - PC（1024px 以上）：7日分を横に並べた番組表。1作品は「時刻・題名・放送局」と右に小さな表紙。左の色の線は最初に並ぶ配信サービス
@@ -55,7 +55,7 @@ const DAY_CSS =
   Array.from({ length: 7 }, (_, i) => `#weekly-list[data-day="${i}"]>section:not([data-i="${i}"])`).join(",") +
   "{display:none}}";
 
-function Item({ it, ev }: { it: WeeklyItem; ev: PlainEvent | null }) {
+function Item({ it, cal }: { it: WeeklyItem; cal: CalItem | null }) {
   const services = sortServices(it.services);
   const accent = services[0] ? serviceAccent(services[0].serviceKey) : "#5a6475";
   const meta = it.tv
@@ -112,7 +112,7 @@ function Item({ it, ev }: { it: WeeklyItem; ev: PlainEvent | null }) {
       ) : (
         <div className="lg:flex lg:gap-1.5">{body}</div>
       )}
-      {ev && <CalButton ev={ev} className="absolute right-2 top-2 lg:bottom-1.5 lg:right-1.5 lg:top-auto lg:h-7 lg:w-7" />}
+      {cal && <CalButton item={cal} className="absolute right-2 top-2 lg:bottom-1.5 lg:right-1.5 lg:top-auto lg:h-7 lg:w-7" />}
     </li>
   );
 }
@@ -136,7 +136,18 @@ export default async function WeeklyPage() {
   for (const d of days) for (const it of d.items) if (it.workId) works.set(it.workId, it.title);
   const episodes = await fetchEpisodes([...works.keys()]).catch(() => ({}) as Record<number, number | null>);
   const evs = await workEvents([...works].map(([id, title]) => ({ id, title, episodes: episodes[id] ?? null }))).catch(() => new Map());
-  const plain = new Map<number, PlainEvent>([...evs].map(([id, ev]) => [id, toPlain(ev)]));
+  // カレンダーマークに渡す中身（日時が分からない作品もマイカレンダーには入れられる）
+  const cover = new Map<number, string>();
+  for (const d of days) for (const it of d.items) if (it.workId && it.cover && !cover.has(it.workId)) cover.set(it.workId, it.cover);
+  const cal = new Map<number, CalItem>(
+    [...works].map(([id, title]) => {
+      const ev = evs.get(id);
+      return [
+        id,
+        { id, title, cover: cover.get(id) ?? "", meta: season?.label ?? "", status: "RELEASING", episodes: episodes[id] ?? null, ev: ev ? toPlain(ev) : null },
+      ];
+    })
+  );
 
   return (
     <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1320px] lg:px-8">
@@ -170,6 +181,7 @@ export default async function WeeklyPage() {
       ) : (
         <>
           {filterServices.length > 0 && <MyServicesFilter services={filterServices} target="weekly-list" />}
+          <CalSelectBar />
           <div id="weekly-list" data-day="0" className="mt-6 lg:grid lg:grid-cols-7 lg:items-start lg:gap-2">
             {days.map((d, i) => {
               let band = -1;
@@ -207,7 +219,7 @@ export default async function WeeklyPage() {
                             </li>
                           ) : null;
                         band = b;
-                        return [head, <Item key={`${d.date}-${it.workId ?? it.title}`} it={it} ev={it.workId ? plain.get(it.workId) ?? null : null} />];
+                        return [head, <Item key={`${d.date}-${it.workId ?? it.title}`} it={it} cal={it.workId ? cal.get(it.workId) ?? null : null} />];
                       })}
                     </ul>
                   )}
