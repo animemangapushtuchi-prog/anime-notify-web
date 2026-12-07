@@ -17,6 +17,7 @@ import { latestSeasonKeyWithData, getPublishedEntries } from "@/lib/seasonStream
 import { adjacentSeasonKey, currentSeasonKey, seasonInfo } from "@/lib/season";
 import { seasonSchedule } from "@/lib/upcoming";
 import ToolCards from "@/components/ToolCards";
+import { TopGamePromo } from "@/components/GamePromo";
 import { serviceNameOf, STREAM_SERVICES } from "@/lib/streaming";
 import { getTonight, lateNightTime, type Tonight } from "@/lib/tonight";
 import { getSeasonWorks } from "@/lib/animeListServer";
@@ -91,8 +92,9 @@ export default async function HomePage() {
         {/* 便利な道具（放送スケジュール・視聴表メーカー・サブスク診断）。見つけにくいという指摘で最上段に（2026-12-04） */}
         <ToolCards
           seasonLabel={seasonSchedule(adjacentSeasonKey(currentSeasonKey(), 1)) ? seasonInfo(adjacentSeasonKey(currentSeasonKey(), 1)).label : season?.label ?? "今期アニメ"}
-          className="mb-9"
+          className="mb-5"
         />
+        <TopGamePromo className="mb-9" />
         <div className="grid gap-10 lg:grid-cols-[352px_minmax(0,1fr)] lg:gap-[52px]">
           {/* 左：今夜の放送＋サービス別に探す */}
           <aside aria-labelledby="tonight-h">

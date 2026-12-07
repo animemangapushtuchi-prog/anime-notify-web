@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Mascot from "./Mascot";
+import { FooterGamePromo } from "./GamePromo";
 import { hasAnyAd, isAmazonAssociate } from "@/lib/ads";
 
 // 全ページ共通のフッター。
@@ -51,6 +52,7 @@ export default function Footer() {
             <div>
               <h2 className="num text-[11px] font-bold uppercase tracking-[0.2em] text-bell">About</h2>
               <ul className="mt-3 space-y-2 text-[13px]">
+                <li><Link href="/about" className={LINK}>アニミル！について</Link></li>
                 <li><Link href="/terms" className={LINK}>利用規約</Link></li>
                 <li><Link href="/privacy" className={LINK}>プライバシーポリシー</Link></li>
                 <li>
@@ -63,7 +65,12 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex items-end justify-between gap-6 border-t border-white/10 pt-6">
+        {/* 運営者が作ったゲーム（2026-12-07〜） */}
+        <div className="mt-10">
+          <FooterGamePromo />
+        </div>
+
+        <div className="mt-10 flex items-end justify-between gap-6 border-t border-white/10 pt-6">
           <div>
             <p className="text-[11px] leading-relaxed text-white/60">
               放送・配信情報は各配信サービス公式・作品公式サイト・AniList・しょぼいカレンダーをもとに掲載しています。

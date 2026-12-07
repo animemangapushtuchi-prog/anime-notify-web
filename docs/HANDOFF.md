@@ -481,6 +481,13 @@ cd $env:USERPROFILE\dev\anime-notify-web
 - 調べたこと（2026-10-29、多くは個人ブログの情報で公式の数字は未確認）：nend は 2024-03-29 にサービス終了。忍者AdMax は登録無料・審査なしとされる（単価は低い）。
   i-mobile は審査が比較的やさしいとされる。DMM TV は DMM アフィリエイト（自社運営）。U-NEXT の報酬条件は A8.net などで本人が確認する
 
+## 8-C. 運営者のゲームの紹介（2026-12-07〜）
+
+シンさんが Steam で公開しているゲーム「Only Arms: Grab, Sometimes Fall」（先行アクセス）を紹介している。広告ではなく運営者自身の作品なので「運営者が作ったゲーム」と明記し、画面を覆う出し方はしない。
+- 置き場所：全ページのフッター（動画。`FooterGamePromo`）・トップの便利な道具の下（画像。`TopGamePromo`）・運営者情報のページ `/about`（新設。目的・出典と確かめ方・お問い合わせ・ゲーム。個人名は出さない）。部品は `components/GamePromo.tsx`、名前・紹介文・リンクは `lib/game.ts`
+- 素材はシンさんが作った動画と画像（public/promo/。動画は 670KB を 640px・音なしで約200KB に縮め、フッターが画面に入ったときだけ読み込む。動きを減らす設定の人には止めた絵）
+- 効果は Steamworks の UTM の集計で見る（utm_source=animiru、utm_medium=footer/top/about）。価格は変わるので書いていない
+
 ## 9. SEO
 
 **アクセス計測（2026-10-09 改修）**
