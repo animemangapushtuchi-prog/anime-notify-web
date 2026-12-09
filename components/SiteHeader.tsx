@@ -3,7 +3,7 @@
 // 全ページ共通の上部（2026-12 改修。以前の左サイドバーの代わり）。
 // 並びは「ロゴとマスコット → 作品名で検索 → メニュー → マイリスト・アカウント」。
 // - PC（1280px 以上）は1行。それより狭い画面では、メニューを次の行へ、スマホでは検索欄も次の行へ送る
-// - メニューを増やすときは、ここの NAV と、スマホの下タブ（BottomTabs.tsx。マイリストなど個人の画面）の両方を見直す
+// - メニューを増やすときは、ここの buildNav と、スマホの下タブ（BottomTabs.tsx。マイリストなど個人の画面）の両方を見直す
 // - 検索は /search?q=… へ移動する。作品の検索結果は今期・過去の両方から探す（app/search/page.tsx）
 import { useEffect, useRef } from "react";
 import Link from "next/link";
@@ -11,22 +11,30 @@ import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
 import ProfileMenu from "./ProfileMenu";
 
-export const NAV = [
-  { href: "/streaming/weekly", label: "放送スケジュール", match: (p: string) => p.startsWith("/streaming/weekly") },
-  {
-    href: "/streaming",
-    label: "今期のアニメ",
-    match: (p: string) => p === "/streaming" || /^\/streaming\/\d{4}-(winter|spring|summer|fall)(\/|$)/.test(p),
-  },
-  { href: "/streaming/archive", label: "過去のアニメ", match: (p: string) => p.startsWith("/streaming/archive") },
-  {
-    href: "/streaming/services",
-    label: "配信サービス",
-    match: (p: string) => /^\/streaming\/(services|library)(\/|$)/.test(p),
-  },
-  { href: "/streaming/planner", label: "サブスク診断", match: (p: string) => p.startsWith("/streaming/planner") },
-  { href: "/osusume", label: "記事", match: (p: string) => p.startsWith("/osusume") },
-];
+export type NavSeason = { key: string; name: string }; // { key: "2026-fall", name: "秋アニメ" }
+
+// 今期・来期は季節名を添える（2026-12-09。来期の冬アニメへの入口がメニューに無かったため）。来期は放送予定があるときだけ（app/layout.tsx が渡す）
+export function buildNav(now: NavSeason, next: NavSeason | null) {
+  const seasonPage = (key: string) => (p: string) => p === `/streaming/${key}` || p.startsWith(`/streaming/${key}/`);
+  return [
+    { href: "/streaming/weekly", label: "放送スケジュール", match: (p: string) => p.startsWith("/streaming/weekly") },
+    {
+      href: `/streaming/${now.key}`,
+      label: `今期・${now.name}`,
+      match: (p: string) =>
+        p === "/streaming" || (/^\/streaming\/\d{4}-(winter|spring|summer|fall)(\/|$)/.test(p) && !(next && seasonPage(next.key)(p))),
+    },
+    ...(next ? [{ href: `/streaming/${next.key}`, label: `来期・${next.name}`, match: seasonPage(next.key) }] : []),
+    { href: "/streaming/archive", label: "過去のアニメ", match: (p: string) => p.startsWith("/streaming/archive") },
+    {
+      href: "/streaming/services",
+      label: "配信サービス",
+      match: (p: string) => /^\/streaming\/(services|library)(\/|$)/.test(p),
+    },
+    { href: "/streaming/planner", label: "サブスク診断", match: (p: string) => p.startsWith("/streaming/planner") },
+    { href: "/osusume", label: "記事", match: (p: string) => p.startsWith("/osusume") },
+  ];
+}
 
 function SearchBox({ className = "" }: { className?: string }) {
   const router = useRouter();
@@ -69,8 +77,9 @@ function SearchBox({ className = "" }: { className?: string }) {
   );
 }
 
-export default function SiteHeader() {
+export default function SiteHeader({ now, next }: { now: NavSeason; next: NavSeason | null }) {
   const path = usePathname();
+  const NAV = buildNav(now, next);
 
   const nav = (
     <nav aria-label="メインメニュー" className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto whitespace-nowrap xl:mx-0 xl:ml-auto xl:overflow-visible">

@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 import SiteHeader from "@/components/SiteHeader";
+import { adjacentSeasonKey, currentSeasonKey, parseSeasonKey } from "@/lib/season";
+import { seasonSchedule } from "@/lib/upcoming";
 import BottomTabs from "@/components/BottomTabs";
 import Footer from "@/components/Footer";
 import PushManager from "@/components/PushManager";
@@ -73,11 +75,24 @@ export const viewport: Viewport = {
 // 設定されているときだけ読み込む。未設定なら何も出力しない（＝現状は無効・安全）。
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "ca-pub-6458901222804186";
 
+// 上部メニューの「今期・◯アニメ」「来期・◯アニメ」（来期は放送予定の作品があるときだけ）
+function navSeasons() {
+  const nowKey = currentSeasonKey();
+  const nextKey = adjacentSeasonKey(nowKey, 1);
+  const name = (k: string) => parseSeasonKey(k)!.label.replace(/^\d+年/, "");
+  const sched = seasonSchedule(nextKey);
+  return {
+    navNow: { key: nowKey, name: name(nowKey) },
+    navNext: sched && sched.works.length > 0 ? { key: nextKey, name: name(nextKey) } : null,
+  };
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { navNow, navNext } = navSeasons();
   return (
     <html
       lang="ja"
@@ -85,7 +100,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-paper text-ink">
         <AuthProvider>
-          <SiteHeader />
+          <SiteHeader now={navNow} next={navNext} />
           <IosBanner />
           <div className="min-h-[60vh]">
             <VerifyGate>{children}</VerifyGate>
