@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-04",
+ "checkedAt": "2026-12-09",
  "works": [
   {
    "id": 169579,
@@ -33,16 +33,6 @@
    "sourceUrl": "https://oretoyunii.com/"
   },
   {
-   "id": 196333,
-   "title": "ひらやすみ",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196333-HRmwgn8j8tvi.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "NHK総合",
-   "sourceUrl": "https://hirayasumi-anime.jp/"
-  },
-  {
    "id": 199590,
    "title": "茉莉花官吏伝",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199590-gMBbisGLCZxa.png",
@@ -63,16 +53,6 @@
    "sourceUrl": "https://isshikisan-anime.com/"
   },
   {
-   "id": 206798,
-   "title": "同居している剣聖の女師匠が可愛すぎて毎日幸せです",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206798-WBoAkt6k7sx9.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://onnashisho.deregula.com/"
-  },
-  {
    "id": 209980,
    "title": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209980-CTTwiweBKBS2.png",
@@ -83,26 +63,6 @@
    "sourceUrl": "https://www.iseleve.com/onair/2nd/"
   },
   {
-   "id": 211258,
-   "title": "アラフォー賢者の異世界生活日記",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx211258-nY111T5KZCr2.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://arafo-kenja.com/news/index00050000.html"
-  },
-  {
-   "id": 213497,
-   "title": "すだちの魔王城",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213497-bi5uWSWWtGmH.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "TOKYO MX・MBS・BS11ほか",
-   "sourceUrl": "https://www.sudachi-anime.com/"
-  },
-  {
    "id": 213498,
    "title": "鍋に弾丸を受けながら",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b213498-dwHdDfksyw8D.jpg",
@@ -111,36 +71,6 @@
    "slot": "",
    "tv": "日本テレビ・読売テレビ・BS日テレ・AT-X",
    "sourceUrl": "https://nabetama.asmik-ace.co.jp/news/news01/"
-  },
-  {
-   "id": 213877,
-   "title": "ムルシエラゴ",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213877-NK48aPaVO29y.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://murcielago-anime.com/"
-  },
-  {
-   "id": 214461,
-   "title": "真の聖女である私は追放されました。だからこの国はもう終わりです",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214461-BoVsaagZiyLJ.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://www.shinnoseijo-anime.com/"
-  },
-  {
-   "id": 214969,
-   "title": "赤ずきん、旅の途中で死体と出会う。",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214969-1bRdzmZnYFbq.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "TOKYO MX・BS日テレ・読売テレビ",
-   "sourceUrl": "https://akazukin-anime.com/"
   },
   {
    "id": 215695,
@@ -163,16 +93,6 @@
    "sourceUrl": "https://animationid.com/post-3993/"
   },
   {
-   "id": 216624,
-   "title": "死して生きるSSS級ハンター",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216624-ZgSowlLTtu3G.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "フジテレビ「+Ultra」",
-   "sourceUrl": "https://sss-revival.com/"
-  },
-  {
    "id": 217011,
    "title": "猫と竜 第2期",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217011-6mO4XKPf42rM.jpg",
@@ -191,16 +111,6 @@
    "slot": "",
    "tv": "",
    "sourceUrl": "https://futsutsuka.net/"
-  },
-  {
-   "id": 219621,
-   "title": "はぐれアイドル 地獄変",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219621-MFhMPOsjyxBe.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://hagureidol.deregula.com/"
   },
   {
    "id": 174427,
@@ -233,6 +143,36 @@
    "sourceUrl": "https://himehimo.jp/news/index00190000.html"
   },
   {
+   "id": 206798,
+   "title": "同居している剣聖の女師匠が可愛すぎて毎日幸せです",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206798-l3AEHqEbKlUi.png",
+   "kind": "tv",
+   "start": "2027-01-03",
+   "slot": "",
+   "tv": "TOKYO MX・BS11",
+   "sourceUrl": "https://onnashisho.deregula.com/news/116/"
+  },
+  {
+   "id": 219618,
+   "title": "カラダにイイ男",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219618-UXxjFAtf3MNt.jpg",
+   "kind": "tv",
+   "start": "2027-01-03",
+   "slot": "",
+   "tv": "TOKYO MX・BS11",
+   "sourceUrl": "https://karadaniiiotoko.af-original.com/onair/"
+  },
+  {
+   "id": 219621,
+   "title": "はぐれアイドル 地獄変",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219621-1Knelst55abX.jpg",
+   "kind": "tv",
+   "start": "2027-01-03",
+   "slot": "毎週日曜 25:05〜（BS11）",
+   "tv": "BS11・TOKYO MX",
+   "sourceUrl": "https://hagureidol.deregula.com/onair/"
+  },
+  {
    "id": 207251,
    "title": "魔入りました！入間くん if Episode of 魔フィア",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207251-1opGPW7xVHQ8.jpg",
@@ -248,9 +188,29 @@
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209661-RHN7Jp3VPdFV.jpg",
    "kind": "tv",
    "start": "2027-01-04",
-   "slot": "",
+   "slot": "毎週月曜 22:00〜",
    "tv": "TOKYO MX・MBS・BS11ほか全国約20局",
-   "sourceUrl": "https://zatsuyofuyo-pr.com/"
+   "sourceUrl": "https://zatsuyofuyo-pr.com/102/"
+  },
+  {
+   "id": 211258,
+   "title": "アラフォー賢者の異世界生活日記",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx211258-fVTbozNEWTJ1.jpg",
+   "kind": "tv",
+   "start": "2027-01-04",
+   "slot": "毎週月曜 21:30〜（AT-X）",
+   "tv": "AT-X・TOKYO MX・WOWOW・メ～テレ",
+   "sourceUrl": "https://arafo-kenja.com/"
+  },
+  {
+   "id": 213497,
+   "title": "すだちの魔王城",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213497-bi5uWSWWtGmH.jpg",
+   "kind": "tv",
+   "start": "2027-01-04",
+   "slot": "",
+   "tv": "TOKYO MX・MBS・BS11ほか",
+   "sourceUrl": "https://www.sudachi-anime.com/"
   },
   {
    "id": 216858,
@@ -333,6 +293,16 @@
    "sourceUrl": "https://www.soudouki.com/"
   },
   {
+   "id": 216624,
+   "title": "死して生きるSSS級ハンター",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216624-ZgSowlLTtu3G.png",
+   "kind": "tv",
+   "start": "2027-01-06",
+   "slot": "毎週水曜 24:45〜",
+   "tv": "フジテレビ「+Ultra」ほか",
+   "sourceUrl": "https://sss-revival.com/"
+  },
+  {
    "id": 183960,
    "title": "異世界マンチキン ―HP1のままで最強最速ダンジョン攻略―",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx183960-Hgd9AMxsOyPa.jpg",
@@ -341,6 +311,16 @@
    "slot": "毎週木曜 24:30〜",
    "tv": "TOKYO MX・BS11ほか",
    "sourceUrl": "https://www.isekai-munchkin.com/"
+  },
+  {
+   "id": 194030,
+   "title": "ガチャを回して仲間を増やす 最強の美少女軍団を作り上げろ",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx194030-pntX23odcXON.jpg",
+   "kind": "tv",
+   "start": "2027-01-07",
+   "slot": "毎週木曜 21:25〜",
+   "tv": "TOKYO MXほか",
+   "sourceUrl": "https://gachanime.jp/"
   },
   {
    "id": 203116,
@@ -453,6 +433,16 @@
    "sourceUrl": "https://bless-anime.com/"
   },
   {
+   "id": 217129,
+   "title": "あはれ！名作くん (2027)",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217129-x2C0uapG6aia.png",
+   "kind": "tv",
+   "start": "2027-01-08",
+   "slot": "",
+   "tv": "",
+   "sourceUrl": "https://meisakukun.com/"
+  },
+  {
    "id": 177704,
    "title": "マッシュル-MASHLE- 三魔対争神覚者最終試験編",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177704-f2TBC7j9d7ug.png",
@@ -461,6 +451,16 @@
    "slot": "毎週土曜 24:00〜",
    "tv": "TOKYO MX・BS11ほか",
    "sourceUrl": "https://mashle.pw/news/?id=71682"
+  },
+  {
+   "id": 196333,
+   "title": "ひらやすみ",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196333-HRmwgn8j8tvi.jpg",
+   "kind": "tv",
+   "start": "2027-01-09",
+   "slot": "毎週土曜 23:45〜",
+   "tv": "NHK総合",
+   "sourceUrl": "https://hirayasumi-anime.jp/news/zj7oah7e1/"
   },
   {
    "id": 199337,
@@ -543,6 +543,16 @@
    "sourceUrl": "https://akane-banashi.com/"
   },
   {
+   "id": 213877,
+   "title": "ムルシエラゴ",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213877-Qw4fKRit5DP3.jpg",
+   "kind": "tv",
+   "start": "2027-01-09",
+   "slot": "毎週土曜 22:30〜",
+   "tv": "TOKYO MX・BS11・関西テレビ",
+   "sourceUrl": "https://murcielago-anime.com/news/index00160000.html"
+  },
+  {
    "id": 214049,
    "title": "傷口と包帯",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214049-8lsk5vf0XIdu.jpg",
@@ -551,6 +561,16 @@
    "slot": "毎週土曜 26:00〜",
    "tv": "AT-Xで毎週土曜23:00〜先行放送",
    "sourceUrl": "https://houtaidoumei.com/news/22/"
+  },
+  {
+   "id": 214537,
+   "title": "カードファイト!! ヴァンガード ベールリフト",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214537-iwCVAJaviFw2.png",
+   "kind": "tv",
+   "start": "2027-01-09",
+   "slot": "",
+   "tv": "BS日テレ",
+   "sourceUrl": "https://anime.cf-vanguard.com/veillift/onair/"
   },
   {
    "id": 189323,
@@ -593,6 +613,16 @@
    "sourceUrl": "https://www.lovelive-anime.jp/hasunosora/onair/"
   },
   {
+   "id": 214461,
+   "title": "真の聖女である私は追放されました。だからこの国はもう終わりです",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214461-CDL87KmAgfe8.png",
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 23:00〜",
+   "tv": "TOKYO MX・関西テレビ・BS日テレ",
+   "sourceUrl": "https://www.shinnoseijo-anime.com/onair/"
+  },
+  {
    "id": 219505,
    "title": "ペロペロ★スパ～クルズ",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219505-HjkAJVkffxS9.jpg",
@@ -601,6 +631,16 @@
    "slot": "毎週日曜 7:00〜",
    "tv": "テレ東系列6局ネット（アニもり！内）",
    "sourceUrl": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/onair/"
+  },
+  {
+   "id": 214969,
+   "title": "赤ずきん、旅の途中で死体と出会う。",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214969-ODQE9OC4V2G6.jpg",
+   "kind": "tv",
+   "start": "2027-01-11",
+   "slot": "毎週月曜 23:00〜",
+   "tv": "TOKYO MX・BS日テレ・読売テレビ",
+   "sourceUrl": "https://akazukin-anime.com/onair/"
   },
   {
    "id": 181951,
