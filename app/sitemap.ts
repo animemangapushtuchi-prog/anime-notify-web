@@ -1,3 +1,4 @@
+import { seasonSongs } from "@/lib/songs";
 import type { MetadataRoute } from "next";
 import { listOsusume, articleWorkIds } from "@/lib/osusume";
 import { fetchPopularAroundNow } from "@/lib/anilist";
@@ -114,6 +115,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       streaming.push({ url: `${BASE}/streaming/${nextKey}`, changeFrequency: "weekly" as const, priority: 0.8 });
     }
     for (const w of next.works) workIds.add(w.id);
+  }
+
+  // 主題歌一覧（2026-12-10。8作品以上で検索に出す。ページ側の noindex と同じ基準）
+  for (const key of [nextKey, currentSeasonKey()]) {
+    const songs = seasonSongs(key);
+    if (songs && songs.works.length >= 8) streaming.push({ url: `${BASE}/streaming/${key}/songs`, changeFrequency: "weekly" as const, priority: 0.7 });
   }
 
   // SEOの主役＝作品詳細。今期・来期・前期の人気作を足す。

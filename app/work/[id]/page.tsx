@@ -25,6 +25,7 @@ import { GuestOnly, NotifyMock, SampleFrame } from "@/components/Preview";
 import { soonNotice, streamNotice } from "@/lib/animeList";
 import { serviceNameOf } from "@/lib/streaming";
 import { CalButton, CalendarChooser } from "@/components/CalendarButton";
+import { songsOfWork, ROLE_LONG } from "@/lib/songs";
 import { workEvent } from "@/lib/calendarServer";
 import { toPlain } from "@/lib/calendarIcs";
 
@@ -314,6 +315,30 @@ export default async function WorkPage({
               )}
             </div>
           </section>
+
+          {/* 主題歌（公式サイトで曲名と歌手を確かめたものだけ。2026-12-10） */}
+          {(() => {
+            const sw = songsOfWork(d.id);
+            if (!sw) return null;
+            return (
+              <section aria-labelledby="songs-h" className="mt-6 border-t border-line pt-5">
+                <h2 id="songs-h" className="text-[21px] font-black text-ink">主題歌</h2>
+                <ul className="mt-3 space-y-2">
+                  {sw.songs.map((s) => (
+                    <li key={`${s.role}-${s.title}`} className="text-[15px] leading-snug text-ink">
+                      <span className="mr-2 text-[12.5px] font-bold text-[#FF8FB8]">{ROLE_LONG[s.role]}</span>
+                      <span className="font-bold">「{s.title}」</span>
+                      <span className="ml-1.5 text-[13.5px] text-ink-2">{s.artist}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[12px] text-ink-2">
+                  <a href={sw.songs[0].sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">出典：公式サイト ↗</a>
+                  <Link href={`/streaming/${sw.season}/songs`} className="ml-3 font-bold text-bell hover:underline">ほかの作品の主題歌 ›</Link>
+                </p>
+              </section>
+            );
+          })()}
 
           {/* 通知を受け取る */}
           <section aria-labelledby="notify-h" className="mt-6 border-t border-line pt-5">

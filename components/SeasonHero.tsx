@@ -9,7 +9,7 @@ import type { ListWork } from "@/lib/animeList";
 // スマホ：AniList の登録数1位を大きく、2〜5位を横に並べ、その下に道具3つ。順位は作品の評価ではないと明記する。
 // 表紙は AniList の画像を表示するだけ（転載しない）。画像はすべて loading="lazy"（隠れている側は読み込まれない）
 
-export type HeroTool = { href: string; title: string; sub: string; color: string; icon: "table" | "yen" | "clock" };
+export type HeroTool = { href: string; title: string; sub: string; color: string; icon: "table" | "yen" | "clock" | "music" };
 
 export default function SeasonHero({
   crumbs,
@@ -146,7 +146,7 @@ export default function SeasonHero({
 
         {/* 道具（視聴表メーカー・サブスク診断・放送スケジュール） */}
         {tools.length > 0 && (
-          <ul className="mt-5 grid gap-2.5 lg:mt-8 lg:max-w-[930px] lg:grid-cols-3 lg:gap-3">
+          <ul className={`mt-5 grid gap-2.5 lg:mt-8 lg:gap-3 ${tools.length >= 4 ? "lg:max-w-[1240px] lg:grid-cols-4" : "lg:max-w-[930px] lg:grid-cols-3"}`}>
             {tools.map((t) => (
               <li key={t.href}>
                 <Link
@@ -193,6 +193,14 @@ function ToolIcon({ name }: { name: HeroTool["icon"] }) {
       <svg {...p} aria-hidden="true">
         <rect x="3" y="4" width="18" height="16" rx="2.5" />
         <path d="M3 9h18M9 9v11M15 9v11" />
+      </svg>
+    );
+  if (name === "music")
+    return (
+      <svg {...p} aria-hidden="true">
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="17" cy="16" r="3" />
       </svg>
     );
   if (name === "yen")

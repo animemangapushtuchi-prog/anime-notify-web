@@ -2,7 +2,16 @@ import Link from "next/link";
 
 // トップの「便利な道具」：放送スケジュール・視聴表メーカー・サブスク診断の入口（2026-12-04。見つけにくいという指摘で追加）
 // 上部メニュー（SiteHeader の NAV）にも「放送スケジュール」「サブスク診断」がある
-export default function ToolCards({ seasonLabel, className = "" }: { seasonLabel: string; className?: string }) {
+// songs：主題歌一覧がある季節（2026-12-10）。あれば4つ目のカードを出す
+export default function ToolCards({
+  seasonLabel,
+  songs,
+  className = "",
+}: {
+  seasonLabel: string;
+  songs?: { href: string; label: string; count: number } | null;
+  className?: string;
+}) {
   const tools = [
     {
       href: "/streaming/weekly",
@@ -28,11 +37,23 @@ export default function ToolCards({ seasonLabel, className = "" }: { seasonLabel
       desc: "見たい作品を全部見るのに、いちばん安いサブスクの組み合わせを計算。",
       icon: "M12 3v18M7 7h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8",
     },
+    ...(songs
+      ? [
+          {
+            href: songs.href,
+            color: "#C9A2FF",
+            eyebrow: "OP・ED",
+            title: "主題歌一覧",
+            desc: `${songs.label}の主題歌${songs.count}曲。曲名と歌手を公式サイトで確認。`,
+            icon: "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+          },
+        ]
+      : []),
   ];
   return (
     <section aria-labelledby="tools-h" className={className}>
       <h2 id="tools-h" className="sr-only">便利な道具</h2>
-      <ul className="grid gap-2.5 md:grid-cols-3 md:gap-3">
+      <ul className={`grid gap-2.5 md:gap-3 ${tools.length >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
         {tools.map((t) => (
           <li key={t.href}>
             <Link

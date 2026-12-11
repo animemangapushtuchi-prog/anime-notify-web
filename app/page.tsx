@@ -16,6 +16,7 @@ import { listOsusume } from "@/lib/osusume";
 import { latestSeasonKeyWithData, getPublishedEntries } from "@/lib/seasonStreamingServer";
 import { adjacentSeasonKey, currentSeasonKey, seasonInfo } from "@/lib/season";
 import { seasonSchedule } from "@/lib/upcoming";
+import { seasonSongs } from "@/lib/songs";
 import ToolCards from "@/components/ToolCards";
 import { TopGamePromo } from "@/components/GamePromo";
 import { serviceNameOf, STREAM_SERVICES } from "@/lib/streaming";
@@ -51,6 +52,15 @@ const SERVICE_CHIPS = 8;
 
 // 「12/3（水）」→「12月3日（水）」
 const jaDate = (s: string) => s.replace(/^(\d+)\/(\d+)/, "$1月$2日");
+
+// 主題歌一覧の入口：来期に主題歌のデータがあれば来期、無ければ今期
+function homeSongs() {
+  for (const key of [adjacentSeasonKey(currentSeasonKey(), 1), currentSeasonKey()]) {
+    const s = seasonSongs(key);
+    if (s) return { href: `/streaming/${key}/songs`, label: seasonInfo(key).label, count: s.songs.length };
+  }
+  return null;
+}
 
 export default async function HomePage() {
   const [popular, seasonKey] = await Promise.all([
@@ -92,6 +102,7 @@ export default async function HomePage() {
         {/* 便利な道具（放送スケジュール・視聴表メーカー・サブスク診断）。見つけにくいという指摘で最上段に（2026-12-04） */}
         <ToolCards
           seasonLabel={seasonSchedule(adjacentSeasonKey(currentSeasonKey(), 1)) ? seasonInfo(adjacentSeasonKey(currentSeasonKey(), 1)).label : season?.label ?? "今期アニメ"}
+          songs={homeSongs()}
           className="mb-5"
         />
         <TopGamePromo className="mb-9" />

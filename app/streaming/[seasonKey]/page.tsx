@@ -10,6 +10,7 @@ import {
 } from "@/lib/season";
 import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
 import { seasonSchedule, upcomingSeason } from "@/lib/upcoming";
+import { seasonSongs } from "@/lib/songs";
 import AnimeList from "@/components/AnimeList";
 import { getSeasonWorks, getUpcomingWorks } from "@/lib/animeListServer";
 import Mascot from "@/components/Mascot";
@@ -102,6 +103,9 @@ export default async function SeasonStreamingPage({ params }: Props) {
     ...(hasMaker ? [{ href: "/streaming/shichohyo", title: "視聴表をつくる", sub: "曜日ごとの表を画像に。Xに投稿できる", color: "#FFCA74", icon: "table" as const }] : []),
     { href: "/streaming/planner", title: "いちばん安いサブスク", sub: "見たい作品が全部見られる最安の組み合わせ", color: "#5CF0B0", icon: "yen" },
     { href: "/streaming/weekly", title: "今週の放送スケジュール", sub: "今日・明日の放送と配信", color: "#8C9CFF", icon: "clock" },
+    ...(seasonSongs(info.key)
+      ? [{ href: `/streaming/${info.key}/songs`, title: "主題歌一覧（OP・ED）", sub: "曲名と歌手を公式サイトで確認", color: "#C9A2FF", icon: "music" as const }]
+      : []),
   ];
 
   return (

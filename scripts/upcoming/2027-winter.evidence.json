@@ -2935,5 +2935,740 @@
    "id": 206874,
    "reason": "AniList に公式サイトの登録なし"
   }
+ ],
+ "songs": [
+  {
+   "id": 181951,
+   "role": "op",
+   "title": "ふたりがふたりでいるために",
+   "artist": "Saucy Dog",
+   "evidence": [
+    "第2期：オープニングテーマ：Saucy Dog",
+    "「ふたりがふたりでいるために」"
+   ]
+  },
+  {
+   "id": 181951,
+   "role": "ed",
+   "title": "車輪",
+   "artist": "Laura day romance",
+   "evidence": [
+    "第2期：エンディングテーマ：Laura day romance",
+    "「車輪」"
+   ]
+  },
+  {
+   "id": 183960,
+   "role": "op",
+   "title": "賽",
+   "artist": "LIL LEAGUE",
+   "evidence": [
+    "OP主題歌 LIL LEAGUE「賽」"
+   ]
+  },
+  {
+   "id": 183960,
+   "role": "ed",
+   "title": "残火",
+   "artist": "ZAQ",
+   "evidence": [
+    "ED主題歌 ZAQ「残火」"
+   ]
+  },
+  {
+   "id": 185699,
+   "role": "op",
+   "title": "帰っておいで",
+   "artist": "離婚伝説",
+   "evidence": [
+    "オープニングテーマ",
+    "離婚伝説 「帰っておいで」"
+   ]
+  },
+  {
+   "id": 185699,
+   "role": "ed",
+   "title": "Akari.",
+   "artist": "Hana Hope",
+   "evidence": [
+    "エンディングテーマ",
+    "Hana Hope 「Akari.」"
+   ]
+  },
+  {
+   "id": 186741,
+   "role": "op",
+   "title": "TRUE-TABOO",
+   "artist": "MYTH & ROID",
+   "evidence": [
+    "「TRUE-TABOO」",
+    "MYTH & ROID"
+   ]
+  },
+  {
+   "id": 186741,
+   "role": "ed",
+   "title": "偽花",
+   "artist": "sajou no hana",
+   "evidence": [
+    "「 偽 花 ぎか 」",
+    "sajou no hana"
+   ]
+  },
+  {
+   "id": 186822,
+   "role": "op",
+   "title": "Breed",
+   "artist": "Nirvana",
+   "evidence": [
+    "〈オープニング主題歌〉",
+    "Nirvana “Breed”"
+   ]
+  },
+  {
+   "id": 186822,
+   "role": "ed",
+   "title": "NO DOUBT",
+   "artist": "音羽-otoha-",
+   "evidence": [
+    "〈エンディング主題歌〉",
+    "音羽-otoha- “NO DOUBT”"
+   ]
+  },
+  {
+   "id": 188546,
+   "role": "ed",
+   "title": "ぴゅあ Heart Beat",
+   "artist": "沢代 椿（CV：徳留慎乃佑）と清水 悠（CV：梅田修一朗）",
+   "evidence": [
+    "TVアニメ『俺と悠兄！』のエンディングテーマは、沢代 椿（CV：徳留慎乃佑）と清水 悠（CV：梅田修一朗）が歌う「ぴゅあ Heart Beat」に決定！"
+   ]
+  },
+  {
+   "id": 188892,
+   "role": "op",
+   "title": "メチャチュウ!!",
+   "artist": "HIMEHINA",
+   "evidence": [
+    "■OPテーマ：HIMEHINA「メチャチュウ!!」"
+   ]
+  },
+  {
+   "id": 188892,
+   "role": "ed",
+   "title": "初恋のディストーション",
+   "artist": "Straight Angeli",
+   "evidence": [
+    "■EDテーマ： Straight Angeli 「初恋のディストーション」"
+   ]
+  },
+  {
+   "id": 189323,
+   "role": "op",
+   "title": "THE WAY OF THE WOLF",
+   "artist": "ポルノグラフィティ",
+   "evidence": [
+    "オープニングテーマ：ポルノグラフィティ「THE WAY OF THE WOLF」"
+   ]
+  },
+  {
+   "id": 189323,
+   "role": "ed",
+   "title": "Laggy",
+   "artist": "HALVES",
+   "evidence": [
+    "エンディングテーマ：HALVES「Laggy」"
+   ]
+  },
+  {
+   "id": 194030,
+   "role": "op",
+   "title": "プルミー！ feat. 花譜",
+   "artist": "伊根",
+   "evidence": [
+    "オープニングテーマは伊根さんの「プルミー！ feat. 花譜」に決定しました！"
+   ]
+  },
+  {
+   "id": 194213,
+   "role": "theme",
+   "title": "life",
+   "artist": "羊文学",
+   "evidence": [
+    "主題歌「life」羊文学 （F.C.L.S. / Sony Music Labels）"
+   ]
+  },
+  {
+   "id": 196333,
+   "role": "ed",
+   "title": "風味絶佳",
+   "artist": "TOMOO",
+   "evidence": [
+    "TOMOO エンディングテーマ",
+    "「風味絶佳」"
+   ]
+  },
+  {
+   "id": 197095,
+   "role": "op",
+   "title": "Vollmond",
+   "artist": "East Of Eden",
+   "evidence": [
+    "「Vollmond」",
+    "East Of Eden"
+   ]
+  },
+  {
+   "id": 197095,
+   "role": "ed",
+   "title": "月の裏側",
+   "artist": "やなぎなぎ",
+   "evidence": [
+    "「月の裏側」",
+    "やなぎなぎ"
+   ]
+  },
+  {
+   "id": 197619,
+   "role": "op",
+   "title": "一輪華",
+   "artist": "なにわ男子",
+   "evidence": [
+    "なにわ男子 「一輪華」"
+   ]
+  },
+  {
+   "id": 198728,
+   "role": "op",
+   "title": "風を継ぐもの",
+   "artist": "くるり+羊文学",
+   "evidence": [
+    "くるり+羊文学",
+    "「風を継ぐもの」"
+   ]
+  },
+  {
+   "id": 198728,
+   "role": "ed",
+   "title": "涙の河",
+   "artist": "羊文学+くるり",
+   "evidence": [
+    "羊文学+くるり",
+    "「涙の河」"
+   ]
+  },
+  {
+   "id": 199590,
+   "role": "op",
+   "title": "花噺",
+   "artist": "KANA-BOON",
+   "evidence": [
+    "KANA-BOON 「花噺」"
+   ]
+  },
+  {
+   "id": 200578,
+   "role": "op",
+   "title": "剛よく恋を制す！？",
+   "artist": "えなこ",
+   "evidence": [
+    "『剛よく恋を制す！？』",
+    "えなこ"
+   ]
+  },
+  {
+   "id": 202503,
+   "role": "op",
+   "title": "ブレス",
+   "artist": "ao",
+   "evidence": [
+    "ao ao",
+    "「ブレス」"
+   ]
+  },
+  {
+   "id": 202503,
+   "role": "ed",
+   "title": "じゃあまた、来世でも",
+   "artist": "moon drop",
+   "evidence": [
+    "moon drop moon drop",
+    "「じゃあまた、来世でも」"
+   ]
+  },
+  {
+   "id": 204579,
+   "role": "op",
+   "title": "曖昧マイン",
+   "artist": "地原 舞(CV.鈴代紗弓)",
+   "evidence": [
+    "曖昧マイン",
+    "地原 舞(CV.鈴代紗弓)"
+   ]
+  },
+  {
+   "id": 205130,
+   "role": "op",
+   "title": "真っ白",
+   "artist": "ヨルシカ",
+   "evidence": [
+    "「真っ白」",
+    "ヨルシカ"
+   ]
+  },
+  {
+   "id": 205130,
+   "role": "ed",
+   "title": "アンフィリア",
+   "artist": "レトロリロン",
+   "evidence": [
+    "「アンフィリア」",
+    "レトロリロン"
+   ]
+  },
+  {
+   "id": 205430,
+   "role": "op",
+   "title": "溺愛",
+   "artist": "柴田聡子",
+   "evidence": [
+    "柴田聡子",
+    "「溺愛」"
+   ]
+  },
+  {
+   "id": 206798,
+   "role": "ed",
+   "title": "ふたりごと",
+   "artist": "鷲見友美ジェナ",
+   "evidence": [
+    "TVアニメ『同居している剣聖の女師匠が可愛すぎて毎日幸せです』のエンディング主題歌は",
+    "鷲見友美ジェナ「ふたりごと」に決定⚔️コメントも到着いたしました。"
+   ]
+  },
+  {
+   "id": 207251,
+   "role": "op",
+   "title": "アングラ",
+   "artist": "Gero",
+   "evidence": [
+    "オープニングテーマは Gero の新曲！",
+    "『アングラ』"
+   ]
+  },
+  {
+   "id": 207251,
+   "role": "ed",
+   "title": "Target & Iris",
+   "artist": "Billyrrom",
+   "evidence": [
+    "エンディングテーマが Billyrromの新曲『Target & Iris』に決定！"
+   ]
+  },
+  {
+   "id": 207328,
+   "role": "op",
+   "title": "321 Smiling",
+   "artist": "岬なこ×sajou no hana",
+   "evidence": [
+    "「 321 Smiling 」",
+    "岬なこ×sajou no hana"
+   ]
+  },
+  {
+   "id": 207328,
+   "role": "ed",
+   "title": "ミライノビジョン",
+   "artist": "ARCANA PROJECT",
+   "evidence": [
+    "「 ミライノビジョン 」",
+    "ARCANA PROJECT"
+   ]
+  },
+  {
+   "id": 209221,
+   "role": "op",
+   "title": "異世界",
+   "artist": "Maverick Mom",
+   "evidence": [
+    "2026/11/13 OPテーマがMaverick Mom「異世界」、EDテーマがときのそら「Brand new day」に決定！アーティストコメントも到着！"
+   ]
+  },
+  {
+   "id": 209221,
+   "role": "ed",
+   "title": "Brand new day",
+   "artist": "ときのそら",
+   "evidence": [
+    "2026/11/13 OPテーマがMaverick Mom「異世界」、EDテーマがときのそら「Brand new day」に決定！アーティストコメントも到着！"
+   ]
+  },
+  {
+   "id": 209224,
+   "role": "op",
+   "title": "Play the Play",
+   "artist": "MindaRyn",
+   "evidence": [
+    "MindaRyn 「Play the Play」"
+   ]
+  },
+  {
+   "id": 209224,
+   "role": "ed",
+   "title": "My Life Story",
+   "artist": "LINKL PLANET",
+   "evidence": [
+    "LINKL PLANET 「My Life Story」"
+   ]
+  },
+  {
+   "id": 209661,
+   "role": "op",
+   "title": "Ecstatic Buffer",
+   "artist": "LiSA",
+   "evidence": [
+    "「Ecstatic Buffer」",
+    "LiSA"
+   ]
+  },
+  {
+   "id": 209661,
+   "role": "ed",
+   "title": "revive",
+   "artist": "Mori Calliope",
+   "evidence": [
+    "Mori Calliope「revive」"
+   ]
+  },
+  {
+   "id": 211070,
+   "role": "op",
+   "title": "未解決で、ロマンスで。",
+   "artist": "水瀬いのり",
+   "evidence": [
+    "水瀬いのり",
+    "未解決で、ロマンスで。"
+   ]
+  },
+  {
+   "id": 211070,
+   "role": "ed",
+   "title": "メッセージ",
+   "artist": "saeco",
+   "evidence": [
+    "saeco",
+    "メッセージ"
+   ]
+  },
+  {
+   "id": 211258,
+   "role": "op",
+   "title": "世界は俺を休ませない",
+   "artist": "クレイジーケンバンド",
+   "evidence": [
+    "「世界は俺を休ませない」",
+    "クレイジーケンバンド"
+   ]
+  },
+  {
+   "id": 213052,
+   "role": "op",
+   "title": "ブルーデイジー",
+   "artist": "Tani Yuuki",
+   "evidence": [
+    "✧オープニングテーマ：Tani Yuuki「ブルーデイジー」"
+   ]
+  },
+  {
+   "id": 213052,
+   "role": "ed",
+   "title": "合言葉",
+   "artist": "Leina",
+   "evidence": [
+    "✧エンディングテーマ：Leina「合言葉」"
+   ]
+  },
+  {
+   "id": 213497,
+   "role": "op",
+   "title": "青春曜日",
+   "artist": "Mega Shinnosuke",
+   "evidence": [
+    "オープニング・テーマはMega Shinnosuke「青春曜日」 に決定！"
+   ]
+  },
+  {
+   "id": 213497,
+   "role": "ed",
+   "title": "超快晴コンティニュー！！",
+   "artist": "大空スバル",
+   "evidence": [
+    "エンディング・テーマは大空スバル「超快晴コンティニュー！！」に決定！"
+   ]
+  },
+  {
+   "id": 213752,
+   "role": "op",
+   "title": "ラブプロモーション(feat. Eve)",
+   "artist": "muque",
+   "evidence": [
+    "第2期オープニング主題歌",
+    "muque「ラブプロモーション(feat. Eve)」"
+   ]
+  },
+  {
+   "id": 213752,
+   "role": "ed",
+   "title": "GEL",
+   "artist": "NAQT VANE",
+   "evidence": [
+    "第2期エンディング主題歌",
+    "NAQT VANE - ナクトベイン「GEL」"
+   ]
+  },
+  {
+   "id": 213814,
+   "role": "ed",
+   "title": "あなたへ",
+   "artist": "せな、りえ、みき、みほ、ななせ、かな、るか、りさ",
+   "evidence": [
+    "エンディングテーマ 「あなたへ」",
+    "せな、りえ、みき、みほ、ななせ、かな、るか、りさ"
+   ]
+  },
+  {
+   "id": 213877,
+   "role": "op",
+   "title": "LILY (HENDRIX ORGASM)",
+   "artist": "ALI",
+   "evidence": [
+    "オープニングテーマ：ALI「LILY (HENDRIX ORGASM)」（Sony Music Labels Inc.）"
+   ]
+  },
+  {
+   "id": 213877,
+   "role": "ed",
+   "title": "CRUSH’EM ALL",
+   "artist": "EMNW",
+   "evidence": [
+    "エンディングテーマ：EMNW「CRUSH’EM ALL」（Sony Music Labels Inc.）"
+   ]
+  },
+  {
+   "id": 214049,
+   "role": "op",
+   "title": "Show Me All Your Pain",
+   "artist": "MIYAVI",
+   "evidence": [
+    "【オープニング主題歌】",
+    "MIYAVI「Show Me All Your Pain」"
+   ]
+  },
+  {
+   "id": 214055,
+   "role": "op",
+   "title": "SHIMA",
+   "artist": "Mili",
+   "evidence": [
+    "■オープニングテーマ",
+    "Mili「SHIMA」"
+   ]
+  },
+  {
+   "id": 214461,
+   "role": "op",
+   "title": "祈りうた",
+   "artist": "H△G",
+   "evidence": [
+    "「祈りうた」",
+    "歌 H△G"
+   ]
+  },
+  {
+   "id": 214461,
+   "role": "ed",
+   "title": "日のあたる場所",
+   "artist": "エリアーヌ (cv.田澤茉純) 、 ナイジェル (cv.八代拓)",
+   "evidence": [
+    "「日のあたる場所」",
+    "歌 エリアーヌ (cv.田澤茉純) 、 ナイジェル (cv.八代拓)"
+   ]
+  },
+  {
+   "id": 214537,
+   "role": "op",
+   "title": "シルベール",
+   "artist": "FAKE TYPE.",
+   "evidence": [
+    "シルベール Silveil",
+    "アーティスト名：FAKE TYPE."
+   ]
+  },
+  {
+   "id": 214537,
+   "role": "ed",
+   "title": "Believe in my existence",
+   "artist": "RAISE A SUILEN",
+   "evidence": [
+    "Believe in my existence",
+    "アーティスト名：RAISE A SUILEN"
+   ]
+  },
+  {
+   "id": 214969,
+   "role": "op",
+   "title": "赤いフードにご用心",
+   "artist": "朔雀",
+   "evidence": [
+    "「赤いフードにご用心」",
+    "朔雀"
+   ]
+  },
+  {
+   "id": 214969,
+   "role": "ed",
+   "title": "Trick and Treat",
+   "artist": "harmoe",
+   "evidence": [
+    "「Trick and Treat」",
+    "harmoe"
+   ]
+  },
+  {
+   "id": 216624,
+   "role": "op",
+   "title": "FEEL ALIVE",
+   "artist": "THE JET BOY BANGERZ",
+   "evidence": [
+    "「FEEL ALIVE」",
+    "THE JET BOY BANGERZ"
+   ]
+  },
+  {
+   "id": 216624,
+   "role": "ed",
+   "title": "Fading",
+   "artist": "THE SPELLBOUND × BOOM BOOM SATELLITES",
+   "evidence": [
+    "エンディング・テーマ「Fading」について、THE SPELLBOUND × BOOM BOOM SATELLITESのお二人より最新コメントも到着！"
+   ]
+  },
+  {
+   "id": 216858,
+   "role": "ed",
+   "title": "貯金箱みたいな♡ソング",
+   "artist": "ののちゃん(村方乃々佳)",
+   "evidence": [
+    "『貯金箱みたいな♡ソング』",
+    "うた ののちゃん(村方乃々佳) コメント"
+   ]
+  },
+  {
+   "id": 217433,
+   "role": "op",
+   "title": "Zer0 Grav1ty",
+   "artist": "Midnight Grand Orchestra",
+   "evidence": [
+    "『 Zer0 Grav1ty 』",
+    "Midnight Grand Orchestra feat.「••••••-」"
+   ]
+  },
+  {
+   "id": 219618,
+   "role": "theme",
+   "title": "カラダ伝わる、秘めたヒカリ",
+   "artist": "MAO",
+   "evidence": [
+    "主題歌『カラダ伝わる、秘めたヒカリ』",
+    "歌：MAO"
+   ]
+  },
+  {
+   "id": 219621,
+   "role": "theme",
+   "title": "NEVER BACK DOWN",
+   "artist": "佐野仁美",
+   "evidence": [
+    "▶主題歌：「NEVER BACK DOWN」",
+    "歌：佐野仁美"
+   ]
+  },
+  {
+   "id": 219866,
+   "role": "op",
+   "title": "G・U・M",
+   "artist": "BREIMEN",
+   "evidence": [
+    "オープニングテーマはBREIMEN「G・U・M」に決定！"
+   ]
+  },
+  {
+   "id": 219866,
+   "role": "ed",
+   "title": "寄り道スケッチ",
+   "artist": "丸山純奈",
+   "evidence": [
+    "エンディングテーマは丸山純奈「寄り道スケッチ」に決定！"
+   ]
+  },
+  {
+   "id": 220422,
+   "role": "theme",
+   "title": "魔訶不思議でございます。～mob 2nd",
+   "artist": "柏木ひなた",
+   "evidence": [
+    "「魔訶不思議でございます。～mob 2nd」柏木ひなた"
+   ]
+  }
+ ],
+ "songsSkip": [
+  {
+   "id": 183692,
+   "reason": "英語版の音楽ページのみ。THEME SONGは歌手（Takanori Nishikawa with t.komuro）だけで曲名なし、ENDINGはSee-Saw｢Yugure wo Matsu Nostalgia｣とローマ字表記だけ"
+  },
+  {
+   "id": 189121,
+   "reason": "OPはAve Mujicaの4th Singleとだけ記載（タイトル未定）"
+  },
+  {
+   "id": 196333,
+   "reason": "OPは星野源の書き下ろし新曲とだけ記載（曲名未発表）。EDは登録済み"
+  },
+  {
+   "id": 199337,
+   "reason": "第2期・第1期第2クール・第1期第1クールのタブが並び、CHiCO with HoneyWorks「CHASE!」がどの期の曲か本文で判別できない"
+  },
+  {
+   "id": 206798,
+   "reason": "OP『脳内妄想フルコンボ！』は曲名だけで歌手の記載なし。EDは登録済み"
+  },
+  {
+   "id": 209980,
+   "reason": "読めたのは第1期の音楽ページ（/music/1st/）だけで、2nd Seasonの曲の記載なし"
+  },
+  {
+   "id": 211258,
+   "reason": "ED「あれこれダイブ」の歌手名が2行に分かれ（セレスティーナ・／ヴァン・ソリステア（CV:会沢紗弥））、曲名と歌手を2行の根拠に収められない。OPは登録済み"
+  },
+  {
+   "id": 217011,
+   "reason": "第1期・第2期の見出しが並ぶが、どの曲・歌手が第2期のものか本文で判別できない"
+  },
+  {
+   "id": 217070,
+   "reason": "milet「Sunny」・ロクデナシ「ホウキボシ」の記載はあるが、第二幕の曲とは書かれていない（第一幕と同じか不明）"
+  },
+  {
+   "id": 217129,
+   "reason": "フレデリック「ナンセンスナンセンス」は2026年7月開始のシリーズの新主題歌。2027年の新シリーズの曲の記載なし"
+  },
+  {
+   "id": 217433,
+   "reason": "EDはComing soon（OPは登録済み）"
+  },
+  {
+   "id": 212653,
+   "reason": "トップに EZY シリーズの OP・ED が載っているが、File 3 の曲とは書かれていない"
+  }
  ]
 }

@@ -23,6 +23,17 @@ node scripts/upcoming/build.mjs     # 3. 根拠を機械で確かめて書き出
   - `content/upcoming/2027-winter.json` … サイトの放送予定一覧に使われる（push すると反映）
   - `scripts/upcoming/out/2027-winter.rows.json` … 配信の行。Firestore にはまだ入れない（git にも入らない）
 
+## 主題歌（2026-12-10〜）
+
+```
+node scripts/upcoming/songs-scan.mjs   # 公式サイトの「音楽・主題歌」ページを読む（scan.mjs の後に）
+                                       # 台帳の songs / songsSkip を直す
+node scripts/upcoming/songs-build.mjs  # 曲名と歌手が根拠の文にあるかを確かめて content/upcoming/2027-winter.songs.json を書く
+```
+
+- songs の行：`{ "id", "role": "op|ed|theme", "title", "artist", "evidence": ["公式の文（1〜2行）"] }`。曲名と歌手が両方 evidence に入っていること
+- 続編はこの期の曲と分かるものだけ。歌手だけ・曲名だけの発表は入れない（songsSkip に理由）。歌詞は扱わない
+
 ## 台帳（2027-winter.evidence.json）の書き方
 
 - `schedule`：放送・上映の予定。`start` は "2027-01-10"（日付まで発表）か "2027-01"（月だけ）。`kind` は "tv" か "movie"。`slot`・`tv` は未発表なら ""
