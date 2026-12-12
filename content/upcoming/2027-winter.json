@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-09",
+ "checkedAt": "2026-12-12",
  "works": [
   {
    "id": 169579,
@@ -11,26 +11,6 @@
    "slot": "",
    "tv": "",
    "sourceUrl": "https://ansatsu-kizoku.jp/"
-  },
-  {
-   "id": 185697,
-   "title": "アルカナディア",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185697-hAEKGqiaUF2N.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "テレビ朝日系全国24局ネット（NUMAnimation）・BS朝日",
-   "sourceUrl": "https://www.arcanadea-anime.com/"
-  },
-  {
-   "id": 188546,
-   "title": "俺と悠兄！",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188546-unC9pna5yjl7.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://oretoyunii.com/"
   },
   {
    "id": 199590,
@@ -53,26 +33,6 @@
    "sourceUrl": "https://isshikisan-anime.com/"
   },
   {
-   "id": 209980,
-   "title": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209980-CTTwiweBKBS2.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "TOKYO MX・BS11ほか",
-   "sourceUrl": "https://www.iseleve.com/onair/2nd/"
-  },
-  {
-   "id": 213498,
-   "title": "鍋に弾丸を受けながら",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b213498-dwHdDfksyw8D.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "日本テレビ・読売テレビ・BS日テレ・AT-X",
-   "sourceUrl": "https://nabetama.asmik-ace.co.jp/news/news01/"
-  },
-  {
    "id": 215695,
    "title": "こまどり モフモフパレード",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx215695-yMA5eRI5lz9f.png",
@@ -91,26 +51,6 @@
    "slot": "",
    "tv": "テレビ東京",
    "sourceUrl": "https://animationid.com/post-3993/"
-  },
-  {
-   "id": 217011,
-   "title": "猫と竜 第2期",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217011-6mO4XKPf42rM.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "TOKYO MX・BS日テレ・読売テレビ・AT-X",
-   "sourceUrl": "https://nekoryuu-pr.com/"
-  },
-  {
-   "id": 217070,
-   "title": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第二幕",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217070-Muh7Kjw4RQsi.jpg",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://futsutsuka.net/"
   },
   {
    "id": 174427,
@@ -231,6 +171,16 @@
    "slot": "火曜 24:00〜",
    "tv": "テレ東系列",
    "sourceUrl": "https://monaxmedaka.com/onair/"
+  },
+  {
+   "id": 213498,
+   "title": "鍋に弾丸を受けながら",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213498-VzyfUSSa1eTx.png",
+   "kind": "tv",
+   "start": "2027-01-05",
+   "slot": "毎週火曜 25:29〜",
+   "tv": "日本テレビ・読売テレビ・BS日テレ・AT-X",
+   "sourceUrl": "https://nabetama.asmik-ace.co.jp/"
   },
   {
    "id": 213752,
@@ -410,7 +360,7 @@
    "start": "2027-01-08",
    "slot": "毎週金曜 24:30〜",
    "tv": "TOKYO MX・BS11・AT-X",
-   "sourceUrl": "https://kakunaru-anime.com/"
+   "sourceUrl": "https://kakunaru-anime.com/onair/"
   },
   {
    "id": 205130,
@@ -453,6 +403,16 @@
    "sourceUrl": "https://mashle.pw/news/?id=71682"
   },
   {
+   "id": 185697,
+   "title": "アルカナディア",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185697-hAEKGqiaUF2N.jpg",
+   "kind": "tv",
+   "start": "2027-01-09",
+   "slot": "毎週土曜 25:30〜",
+   "tv": "テレビ朝日系全国24局ネット（NUMAnimation）・BS朝日",
+   "sourceUrl": "https://www.arcanadea-anime.com/"
+  },
+  {
    "id": 196333,
    "title": "ひらやすみ",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196333-HRmwgn8j8tvi.jpg",
@@ -489,8 +449,8 @@
    "kind": "tv",
    "start": "2027-01-09",
    "slot": "毎週土曜 22:00〜",
-   "tv": "",
-   "sourceUrl": "https://asley-anime.com/onair/"
+   "tv": "TOKYO MX・BS朝日・AT-Xほか",
+   "sourceUrl": "https://asley-anime.com/post-37/"
   },
   {
    "id": 209224,
@@ -573,6 +533,26 @@
    "sourceUrl": "https://anime.cf-vanguard.com/veillift/onair/"
   },
   {
+   "id": 217011,
+   "title": "猫と竜 第2期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217011-6mO4XKPf42rM.jpg",
+   "kind": "tv",
+   "start": "2027-01-09",
+   "slot": "毎週土曜 21:00〜",
+   "tv": "TOKYO MX・BS日テレ・読売テレビ・AT-X",
+   "sourceUrl": "https://nekoryuu-pr.com/"
+  },
+  {
+   "id": 188546,
+   "title": "俺と悠兄！",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188546-D7i6uOvfGD9p.jpg",
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 22:00〜",
+   "tv": "TOKYO MX・BS日テレ・AT-X",
+   "sourceUrl": "https://oretoyunii.com/news/post-78"
+  },
+  {
    "id": 189323,
    "title": "シャングリラ・フロンティア 3rd season",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189323-gHXhqIOBUY8F.jpg",
@@ -623,6 +603,16 @@
    "sourceUrl": "https://www.shinnoseijo-anime.com/onair/"
   },
   {
+   "id": 217070,
+   "title": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第二幕",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217070-Muh7Kjw4RQsi.jpg",
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "日曜 23:45〜",
+   "tv": "テレ東系列",
+   "sourceUrl": "https://futsutsuka.net/onair/"
+  },
+  {
    "id": 219505,
    "title": "ペロペロ★スパ～クルズ",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219505-HjkAJVkffxS9.jpg",
@@ -641,6 +631,16 @@
    "slot": "毎週月曜 23:00〜",
    "tv": "TOKYO MX・BS日テレ・読売テレビ",
    "sourceUrl": "https://akazukin-anime.com/onair/"
+  },
+  {
+   "id": 209980,
+   "title": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209980-CTTwiweBKBS2.png",
+   "kind": "tv",
+   "start": "2027-01-12",
+   "slot": "毎週火曜 24:30〜",
+   "tv": "TOKYO MX・BS11ほか",
+   "sourceUrl": "https://www.iseleve.com/onair/2nd/"
   },
   {
    "id": 181951,
@@ -675,12 +675,12 @@
   {
    "id": 219237,
    "title": "ポールプリンセス!! -Croix du Nord-",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219237-2iP7ZQ569DDK.png",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219237-D8kW2FjgwLYD.png",
    "kind": "movie",
    "start": "2027-01-29",
    "slot": "",
    "tv": "2週間限定上映",
-   "sourceUrl": "https://poleprincess.jp/"
+   "sourceUrl": "https://poleprincess.jp/news/detail.php?id=1136364"
   },
   {
    "id": 194213,

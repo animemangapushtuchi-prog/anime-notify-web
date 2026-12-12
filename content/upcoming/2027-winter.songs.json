@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-10",
+ "checkedAt": "2026-12-12",
  "works": [
   {
    "id": 181951,
@@ -12,6 +12,12 @@
    "id": 183960,
    "title": "異世界マンチキン ―HP1のままで最強最速ダンジョン攻略―",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx183960-Hgd9AMxsOyPa.jpg",
+   "format": "TV"
+  },
+  {
+   "id": 185697,
+   "title": "アルカナディア",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185697-hAEKGqiaUF2N.jpg",
    "format": "TV"
   },
   {
@@ -35,7 +41,7 @@
   {
    "id": 188546,
    "title": "俺と悠兄！",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188546-unC9pna5yjl7.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188546-D7i6uOvfGD9p.jpg",
    "format": "TV"
   },
   {
@@ -103,6 +109,12 @@
    "title": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202503-JaapiDgTKFy8.png",
    "format": "ONA"
+  },
+  {
+   "id": 202564,
+   "title": "描くなるうえは",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202564-gueNtbyEJWfm.jpg",
+   "format": "TV"
   },
   {
    "id": 204579,
@@ -183,6 +195,12 @@
    "format": "TV"
   },
   {
+   "id": 213498,
+   "title": "鍋に弾丸を受けながら",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213498-VzyfUSSa1eTx.png",
+   "format": "TV"
+  },
+  {
    "id": 213752,
    "title": "マリッジトキシン 第2期",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213752-UNsERPORVGfJ.jpg",
@@ -249,12 +267,6 @@
    "format": "TV"
   },
   {
-   "id": 219618,
-   "title": "カラダにイイ男",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219618-UXxjFAtf3MNt.jpg",
-   "format": ""
-  },
-  {
    "id": 219621,
    "title": "はぐれアイドル 地獄変",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx219621-1Knelst55abX.jpg",
@@ -303,6 +315,20 @@
    "sourceUrl": "https://www.isekai-munchkin.com/news/topics.php?id=27075"
   },
   {
+   "id": 185697,
+   "role": "op",
+   "title": "ディアユー",
+   "artist": "Sou",
+   "sourceUrl": "https://www.arcanadea-anime.com/news/detail/?id=14"
+  },
+  {
+   "id": 185697,
+   "role": "ed",
+   "title": "アイムチ",
+   "artist": "SILENT SIREN",
+   "sourceUrl": "https://www.arcanadea-anime.com/news/detail/?id=14"
+  },
+  {
    "id": 185699,
    "role": "op",
    "title": "帰っておいで",
@@ -346,6 +372,13 @@
   },
   {
    "id": 188546,
+   "role": "op",
+   "title": "ミスマッチマーチ feat.莉犬",
+   "artist": "オーイシマサヨシ",
+   "sourceUrl": "https://oretoyunii.com/"
+  },
+  {
+   "id": 188546,
    "role": "ed",
    "title": "ぴゅあ Heart Beat",
    "artist": "沢代 椿（CV：徳留慎乃佑）と清水 悠（CV：梅田修一朗）",
@@ -384,7 +417,14 @@
    "role": "op",
    "title": "プルミー！ feat. 花譜",
    "artist": "伊根",
-   "sourceUrl": "https://gachanime.jp/news/post-17/"
+   "sourceUrl": "https://gachanime.jp/"
+  },
+  {
+   "id": 194030,
+   "role": "ed",
+   "title": "KAKINKA ☆ KINKA！",
+   "artist": "ノール・ファニャ（CV. 富田美憂）、エステル（CV. 野口衣織(＝LOVE)）、シスハ・アルヴィ（CV. 茅野愛衣）",
+   "sourceUrl": "https://gachanime.jp/news/post-20/"
   },
   {
    "id": 194213,
@@ -464,6 +504,20 @@
    "sourceUrl": "https://tenseielf.asmik-ace.co.jp/music/"
   },
   {
+   "id": 202564,
+   "role": "op",
+   "title": "キミイロヒラリ",
+   "artist": "shallm",
+   "sourceUrl": "https://kakunaru-anime.com/music/opening/"
+  },
+  {
+   "id": 202564,
+   "role": "ed",
+   "title": "セリフはいらない",
+   "artist": "インナージャーニー",
+   "sourceUrl": "https://kakunaru-anime.com/"
+  },
+  {
    "id": 204579,
    "role": "op",
    "title": "曖昧マイン",
@@ -524,7 +578,7 @@
    "role": "ed",
    "title": "ミライノビジョン",
    "artist": "ARCANA PROJECT",
-   "sourceUrl": "https://asley-anime.com/music/"
+   "sourceUrl": "https://asley-anime.com/"
   },
   {
    "id": 209221,
@@ -616,6 +670,20 @@
    "title": "超快晴コンティニュー！！",
    "artist": "大空スバル",
    "sourceUrl": "https://www.sudachi-anime.com/"
+  },
+  {
+   "id": 213498,
+   "role": "op",
+   "title": "君となら歩けるよ。",
+   "artist": "りりあ。",
+   "sourceUrl": "https://nabetama.asmik-ace.co.jp/news/news04/"
+  },
+  {
+   "id": 213498,
+   "role": "ed",
+   "title": "Wanderlust",
+   "artist": "tayori",
+   "sourceUrl": "https://nabetama.asmik-ace.co.jp/news/news04/"
   },
   {
    "id": 213752,
@@ -735,13 +803,6 @@
    "title": "Zer0 Grav1ty",
    "artist": "Midnight Grand Orchestra",
    "sourceUrl": "https://anime.monster-strike.com/meradeath/music/"
-  },
-  {
-   "id": 219618,
-   "role": "theme",
-   "title": "カラダ伝わる、秘めたヒカリ",
-   "artist": "MAO",
-   "sourceUrl": "https://karadaniiiotoko.af-original.com/news/956/"
   },
   {
    "id": 219621,
