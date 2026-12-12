@@ -5,6 +5,7 @@ import { AuthProvider } from "@/lib/auth";
 import SiteHeader from "@/components/SiteHeader";
 import { adjacentSeasonKey, currentSeasonKey, parseSeasonKey } from "@/lib/season";
 import { seasonSchedule } from "@/lib/upcoming";
+import { seasonSongs } from "@/lib/songs";
 import BottomTabs from "@/components/BottomTabs";
 import Footer from "@/components/Footer";
 import PushManager from "@/components/PushManager";
@@ -84,6 +85,8 @@ function navSeasons() {
   return {
     navNow: { key: nowKey, name: name(nowKey) },
     navNext: sched && sched.works.length > 0 ? { key: nextKey, name: name(nextKey) } : null,
+    // 主題歌一覧：来期にあれば来期、無ければ今期
+    navSongs: seasonSongs(nextKey) ? nextKey : seasonSongs(nowKey) ? nowKey : null,
   };
 }
 
@@ -92,7 +95,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { navNow, navNext } = navSeasons();
+  const { navNow, navNext, navSongs } = navSeasons();
   return (
     <html
       lang="ja"
@@ -100,7 +103,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-paper text-ink">
         <AuthProvider>
-          <SiteHeader now={navNow} next={navNext} />
+          <SiteHeader now={navNow} next={navNext} songsKey={navSongs} />
           <IosBanner />
           <div className="min-h-[60vh]">
             <VerifyGate>{children}</VerifyGate>
