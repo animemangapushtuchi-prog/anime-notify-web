@@ -664,6 +664,7 @@ AniList FALL 2026 と完全一致したのは13件で、CSVを `~/dev/2026-fall_
   `npm run build; git add -A; git commit -m "..."; git push`（Web リポジトリのみ `-A` 可）
 - PowerShell ではコマンドを `;` で区切る。`cd ...\anime-notify-web.\scripts\...` のように**スペース抜け**に注意
 - 新しいナビ項目は SiteHeader の NAV と BottomTabs の両方を検討する（Sidebar は 2026-12 に廃止）
+- **サイト内リンクは `next/link` ではなく `@/components/Link` を使う**（2026-12-14〜。先読み（prefetch）が既定で止まっている）。Next.js の Link は画面に入ったリンクを全部先読みするため、作品一覧の1回の表示で40〜80回のリクエストになり、Vercel 無料枠（CDN リクエスト月100万回）の75%に達した。差し替えで1回の表示が121回→34回。**Vercel は無料プラン（Hobby）で、超えるとサイトが止まる。Pro（従量課金）にはしない**
 - 「準備中」表示・押しても動かないボタンは AdSense の減点要因。置かない
 - ユーザーに URL を案内するときは `[id]` などのプレースホルダではなく**実在するURL**を示す
 - 本番の状態確認は `https://www.animiru.com/...` を実際に取得して確かめる
