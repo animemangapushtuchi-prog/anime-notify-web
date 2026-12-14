@@ -1,7 +1,13 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-12",
+ "checkedAt": "2026-12-15",
  "works": [
+  {
+   "id": 169579,
+   "title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169579-KxMH0iq7jlPr.png",
+   "format": "TV"
+  },
   {
    "id": 181951,
    "title": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2期",
@@ -95,7 +101,7 @@
   {
    "id": 199590,
    "title": "茉莉花官吏伝",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199590-gMBbisGLCZxa.png",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199590-bqlV0VQajBkN.jpg",
    "format": "TV"
   },
   {
@@ -255,12 +261,6 @@
    "format": "TV"
   },
   {
-   "id": 216858,
-   "title": "ハルとゲン ～70歳、はじめての子育て～",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216858-NzPvwHTaYzID.png",
-   "format": "TV_SHORT"
-  },
-  {
    "id": 217433,
    "title": "メラ×デス 死神と僕の異常な恋",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-FMRlzJZ64Yzw.jpg",
@@ -286,6 +286,20 @@
   }
  ],
  "songs": [
+  {
+   "id": 169579,
+   "role": "op",
+   "title": "TWIN FLAMES",
+   "artist": "majiko × Daoko",
+   "sourceUrl": "https://ansatsu-kizoku.jp/news/post-57"
+  },
+  {
+   "id": 169579,
+   "role": "ed",
+   "title": "鏡",
+   "artist": "Nowlu",
+   "sourceUrl": "https://ansatsu-kizoku.jp/news/post-57"
+  },
   {
    "id": 181951,
    "role": "op",
@@ -480,6 +494,13 @@
    "role": "op",
    "title": "花噺",
    "artist": "KANA-BOON",
+   "sourceUrl": "https://matsurika-anime.com/"
+  },
+  {
+   "id": 199590,
+   "role": "ed",
+   "title": "諦めの悪い星",
+   "artist": "さらさ",
    "sourceUrl": "https://matsurika-anime.com/"
   },
   {
@@ -789,13 +810,6 @@
    "title": "Fading",
    "artist": "THE SPELLBOUND × BOOM BOOM SATELLITES",
    "sourceUrl": "https://sss-revival.com/news/index00040000.html"
-  },
-  {
-   "id": 216858,
-   "role": "ed",
-   "title": "貯金箱みたいな♡ソング",
-   "artist": "ののちゃん(村方乃々佳)",
-   "sourceUrl": "https://animationid.com/haruandgen/"
   },
   {
    "id": 217433,

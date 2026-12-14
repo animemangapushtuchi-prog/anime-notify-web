@@ -212,10 +212,10 @@
   {
    "id": 200578,
    "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "evidence": "2027年1月放送開始"
+   "start": "2027-01-07",
+   "slot": "毎週木曜 21:30〜",
+   "tv": "AT-X・カンテレ・TOKYO MX・BS11",
+   "evidence": "AT-X・カンテレ・TOKYO MX・BS11にて2027 年 1 月7日（木）より放送開始！"
   },
   {
    "id": 213877,
@@ -276,10 +276,10 @@
   {
    "id": 199590,
    "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "TOKYO MX・MBS・テレビ愛知・BS11",
-   "evidence": "2027年1月よりTOKYO MX、MBS、テレビ愛知、BS11にて放送開始"
+   "start": "2027-01-05",
+   "slot": "毎週火曜 23:00〜",
+   "tv": "TOKYO MX・MBS・テレビ愛知・BS11ほか",
+   "evidence": "2027年1月5日(火)よりTOKYO MX、MBS、テレビ愛知、BS11ほかにて放送開始。"
   },
   {
    "id": 209221,
@@ -583,6 +583,19 @@
    "slot": "",
    "tv": "TOKYO MX・BS11",
    "evidence": "2027年1月3日(日) 放送開始予定！"
+  },
+  {
+   "id": 185699,
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 17:30〜",
+   "tv": "テレ東系列・BS11・AT-X ほか",
+   "evidence": "2027年1月10日(日)から テレ東系列、BS11ほかにて放送開始",
+   "manual": {
+    "url": "https://ramenakaneko.com/?t=onair",
+    "checkedAt": "2026-12-15",
+    "note": "放送情報は画像で本文に無い。テレ東系列 1月10日(日)17:30〜、BS11 1月11日(月)23:00〜、AT-X 1月12日(火)20:30〜（ブラウザで確認）"
+   }
   }
  ],
  "streaming": [
@@ -632,6 +645,18 @@
    "isFastest": false,
    "isExclusive": false,
    "evidence": "ABEMA・dアニメストアほか各配信プラットフォームにて順次配信開始",
+   "watchUrl": ""
+  },
+  {
+   "id": 177704,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA・dアニメストア・Huluほか各配信プラットフォームにて順次配信開始",
    "watchUrl": ""
   },
   {
@@ -4077,6 +4102,198 @@
    "isExclusive": false,
    "evidence": "バンダイチャンネル",
    "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": "2027-01-07",
+   "weeklyDay": 4,
+   "weeklyTime": "22:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "ABEMA・dアニメストアにて地上波先行・最速配信決定！",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": "2027-01-07",
+   "weeklyDay": 4,
+   "weeklyTime": "22:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "ABEMA・dアニメストアにて地上波先行・最速配信決定！",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": "2027-01-05",
+   "weeklyDay": 2,
+   "weeklyTime": "22:30",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストア・U-NEXT・アニメ放題にて地上波先行・最速配信 決定！",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "u-next",
+   "availability": "unknown",
+   "firstDate": "2027-01-05",
+   "weeklyDay": 2,
+   "weeklyTime": "22:30",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストア・U-NEXT・アニメ放題にて地上波先行・最速配信 決定！",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "prime-video",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "Amazonプライム・ビデオ",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "u-next",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "disney-plus",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Disney+",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "telasa",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "fod",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 185699,
+   "serviceKey": "niconico",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ニコニコ動画",
+   "watchUrl": ""
   }
  ],
  "skip": [
@@ -4103,10 +4320,6 @@
   {
    "id": 183692,
    "reason": "AniList の公式サイトが英語版で、本文が取れない"
-  },
-  {
-   "id": 185699,
-   "reason": "自動では本文が取れない。2026-11-12 にブラウザで確認：第2期のお知らせに放送時期の記載なし"
   },
   {
    "id": 203141,
@@ -4393,6 +4606,16 @@
    "artist": "KANA-BOON",
    "evidence": [
     "KANA-BOON 「花噺」"
+   ]
+  },
+  {
+   "id": 199590,
+   "role": "ed",
+   "title": "諦めの悪い星",
+   "artist": "さらさ",
+   "evidence": [
+    "エンディングテーマ",
+    "さらさ 「諦めの悪い星」"
    ]
   },
   {
@@ -4783,16 +5006,6 @@
    ]
   },
   {
-   "id": 216858,
-   "role": "ed",
-   "title": "貯金箱みたいな♡ソング",
-   "artist": "ののちゃん(村方乃々佳)",
-   "evidence": [
-    "『貯金箱みたいな♡ソング』",
-    "うた ののちゃん(村方乃々佳) コメント"
-   ]
-  },
-  {
    "id": 217433,
    "role": "op",
    "title": "Zer0 Grav1ty",
@@ -4872,7 +5085,7 @@
    "title": "ミスマッチマーチ feat.莉犬",
    "artist": "オーイシマサヨシ",
    "evidence": [
-    "オープニングテーマはオーイシマサヨシ「ミスマッチマーチ feat.莉犬」に決定！"
+    "オープニングテーマ オーイシマサヨシ「ミスマッチマーチ feat.莉犬」"
    ]
   },
   {
@@ -4909,6 +5122,24 @@
    "artist": "tayori",
    "evidence": [
     "併せて主題歌情報も解禁！オープニング主題歌はりりあ。の「君となら歩けるよ。」、エンディング主題歌はtayoriの「Wanderlust」に決定。"
+   ]
+  },
+  {
+   "id": 169579,
+   "role": "op",
+   "title": "TWIN FLAMES",
+   "artist": "majiko × Daoko",
+   "evidence": [
+    "オープニングテーマがmajiko × Daoko「TWIN FLAMES」に決定！"
+   ]
+  },
+  {
+   "id": 169579,
+   "role": "ed",
+   "title": "鏡",
+   "artist": "Nowlu",
+   "evidence": [
+    "エンディングテーマがNowlu「鏡」に決定！"
    ]
   }
  ],
@@ -4964,6 +5195,10 @@
   {
    "id": 219618,
    "reason": "2026-12-12：音楽ページは曲名「カラダ伝わる、秘めたヒカリ」と歌：MAO だけになり「主題歌」の文字が消えた（OP・ED・主題歌のどれか本文で確かめられない）"
+  },
+  {
+   "id": 216858,
+   "reason": "2026-12-15 公式サイト（animationid.com）に届かず確認できない。12/12 は ED「貯金箱みたいな♡ソング」ののちゃん(村方乃々佳)。サイトが戻ったら songs-scan して戻す"
   }
  ]
 }

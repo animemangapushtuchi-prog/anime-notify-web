@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-12",
+ "checkedAt": "2026-12-15",
  "works": [
   {
    "id": 169579,
@@ -11,26 +11,6 @@
    "slot": "",
    "tv": "",
    "sourceUrl": "https://ansatsu-kizoku.jp/"
-  },
-  {
-   "id": 199590,
-   "title": "茉莉花官吏伝",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199590-gMBbisGLCZxa.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "TOKYO MX・MBS・テレビ愛知・BS11",
-   "sourceUrl": "https://matsurika-anime.com/"
-  },
-  {
-   "id": 200578,
-   "title": "一式さんは恋を知りたい。",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx200578-F1U6GNXA0p3l.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://isshikisan-anime.com/"
   },
   {
    "id": 215695,
@@ -173,6 +153,16 @@
    "sourceUrl": "https://monaxmedaka.com/onair/"
   },
   {
+   "id": 199590,
+   "title": "茉莉花官吏伝",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199590-bqlV0VQajBkN.jpg",
+   "kind": "tv",
+   "start": "2027-01-05",
+   "slot": "毎週火曜 23:00〜",
+   "tv": "TOKYO MX・MBS・テレビ愛知・BS11ほか",
+   "sourceUrl": "https://matsurika-anime.com/"
+  },
+  {
    "id": 213498,
    "title": "鍋に弾丸を受けながら",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213498-VzyfUSSa1eTx.png",
@@ -271,6 +261,16 @@
    "slot": "毎週木曜 21:25〜",
    "tv": "TOKYO MXほか",
    "sourceUrl": "https://gachanime.jp/"
+  },
+  {
+   "id": 200578,
+   "title": "一式さんは恋を知りたい。",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx200578-F1U6GNXA0p3l.png",
+   "kind": "tv",
+   "start": "2027-01-07",
+   "slot": "毎週木曜 21:30〜",
+   "tv": "AT-X・カンテレ・TOKYO MX・BS11",
+   "sourceUrl": "https://isshikisan-anime.com/"
   },
   {
    "id": 203116,
@@ -541,6 +541,16 @@
    "slot": "毎週土曜 21:00〜",
    "tv": "TOKYO MX・BS日テレ・読売テレビ・AT-X",
    "sourceUrl": "https://nekoryuu-pr.com/"
+  },
+  {
+   "id": 185699,
+   "title": "ラーメン赤猫 其の二",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185699-LBNuYhvjYoHB.jpg",
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 17:30〜",
+   "tv": "テレ東系列・BS11・AT-X ほか",
+   "sourceUrl": "https://ramenakaneko.com/?t=onair"
   },
   {
    "id": 188546,
