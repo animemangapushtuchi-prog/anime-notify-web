@@ -2,7 +2,7 @@
 
 // 登録作品のうち、今日放送される作品をカレンダー上部にまとめて表示する。
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { AiringEntry } from "@/components/ScheduleCalendar";
 
 const WD = ["日", "月", "火", "水", "木", "金", "土"];

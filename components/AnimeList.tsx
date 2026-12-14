@@ -8,7 +8,7 @@
 // 配信先が3件以上あるときは代表2件と「ほか○件」。押すと全件を出す。
 // 絞り込み・並べ替えはアドレスの ?year=&season=&svc=&day=&sort= に残す（作品を開いて戻ったときに条件が残るように）。
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useAuth } from "@/lib/auth";
 import { getUserPrefs, isSubscribedService } from "@/lib/subscriptions";
 import { publicSearchUrl, searchTitle, STREAM_SERVICES } from "@/lib/streaming";

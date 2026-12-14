@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Mascot from "./Mascot";
 import { FooterGamePromo } from "./GamePromo";
 import { hasAnyAd, isAmazonAssociate } from "@/lib/ads";

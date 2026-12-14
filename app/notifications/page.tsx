@@ -2,7 +2,7 @@
 
 // 通知センター。通知から作品詳細・配信先・カレンダー・視聴状態の変更へ進める。
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Mascot from "@/components/Mascot";
 import StatusPicker from "@/components/StatusPicker";
 import {

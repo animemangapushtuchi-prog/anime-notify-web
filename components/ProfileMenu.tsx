@@ -2,7 +2,7 @@
 
 // 右上プロフィールメニュー（Flutter版のドロップダウン相当）。
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useAuth, logout } from "@/lib/auth";
 import { auth } from "@/lib/firebase";
 

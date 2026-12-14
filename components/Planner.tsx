@@ -3,7 +3,7 @@
 // 見たい作品を選ぶと、いちばん安い配信サービスの組み合わせを計算する。
 // 選んだ作品はアドレスの ?w= に入れるので、そのまま人に送れる（ログイン不要・どこにも保存しない）
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { cheapestPlan, type PlanWork, type Prices } from "@/lib/planner";
 import { serviceNameOf } from "@/lib/streaming";
 import ServiceIcon from "@/components/ServiceIcon";

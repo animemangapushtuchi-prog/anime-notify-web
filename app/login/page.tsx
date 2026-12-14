@@ -4,7 +4,7 @@
 // 利用状態（visitor/guest/pending/member）で表示を切り替える。
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import {
   signIn,
   signUp,

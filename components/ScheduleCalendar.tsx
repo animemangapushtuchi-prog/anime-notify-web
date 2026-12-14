@@ -3,7 +3,7 @@
 // 放送カレンダー（週／月）。登録作品の次回放送(nextAiringEpisode)を曜日に投影して表示。
 // 将来、配信の開始・終了タイミングが取れたら、月カレンダーに配信期間(帯)を重ねられる設計。
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 export type AiringEntry = {
   id: number;

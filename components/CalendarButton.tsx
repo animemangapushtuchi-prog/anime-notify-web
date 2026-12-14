@@ -9,7 +9,7 @@
 // - 選ぶ画面とお知らせはページに1つだけ（CalendarChooser）。ボタンは小さな共有の入れ物（store）を見るだけなので、100個あっても軽い
 // 中身：iPhone・Mac は /cal/add/{作品番号,…}（予定の .ics。開くと「追加」が出る）、Google は予定の作成画面（保存を押すと入る）
 import { useEffect, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { fromPlain, googleAddUrl, type PlainEvent } from "@/lib/calendarIcs";
 import { ensureGuestSession, authErrorJa } from "@/lib/auth";
 import { addWorks, GUEST_SLOTS } from "@/lib/works";

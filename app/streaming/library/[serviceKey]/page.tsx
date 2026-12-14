@@ -1,6 +1,6 @@
 import { cache } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { OG_IMAGE } from "@/lib/seo";
 import { getLibrary } from "@/lib/library";

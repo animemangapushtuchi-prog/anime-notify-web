@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/seo";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { servableSeason } from "@/lib/season";
 import { STREAM_SERVICES, serviceNameOf } from "@/lib/streaming";

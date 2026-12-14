@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { fetchPopularity } from "@/lib/anilist";
 import { seasonGuide, whenAnswer, type GuideWork } from "@/lib/seasonGuide";
 import type { ScheduledWork } from "@/lib/upcoming";

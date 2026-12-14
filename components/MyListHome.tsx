@@ -4,7 +4,7 @@
 // ページの枠と <h1> は app/page.tsx（サーバー側）が持つため、ここは <section>/<h2> を使う。
 // 放送予定は独立したカレンダーページで表示する。
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useAuth } from "@/lib/auth";
 import {
   getWorks,

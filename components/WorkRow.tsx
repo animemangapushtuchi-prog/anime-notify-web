@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 // 検索・一覧のリスト行（カバー＋タイトル＋種別バッジ＋状態）。Flutter版の検索行に相当。
 export default function WorkRow({

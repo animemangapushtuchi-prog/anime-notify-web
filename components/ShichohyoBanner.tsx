@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 // 視聴表メーカー（/streaming/shichohyo）への入口。季節のページとトップに置く。
 // 右側の小さな表は飾り（実際の作品名は入れない）

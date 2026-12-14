@@ -6,7 +6,7 @@
 // - メニューを増やすときは、ここの buildNav と、スマホの下タブ（BottomTabs.tsx。マイリストなど個人の画面）の両方を見直す
 // - 検索は /search?q=… へ移動する。作品の検索結果は今期・過去の両方から探す（app/search/page.tsx）
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
 import ProfileMenu from "./ProfileMenu";

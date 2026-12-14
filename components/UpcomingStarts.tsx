@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { PublicEntry } from "@/lib/seasonStreaming";
 import { jstDateLabel, upcomingWorks } from "@/lib/workMeta";
 

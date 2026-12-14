@@ -5,7 +5,7 @@
 // - 画像はブラウザの中で描く（lib/watchTableImage.ts）。サーバーの費用・通信は増えない
 // - いちばん安いサブスクの組み合わせは、サブスク診断と同じ計算（確認済みの見放題の配信先と、公式で確かめた月額だけ）
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { cheapestPlan, type PlanWork, type Prices } from "@/lib/planner";
 import { serviceNameOf } from "@/lib/streaming";
 import { serviceAccent } from "@/components/ServiceIcon";

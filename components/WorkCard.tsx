@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 // 一覧の作品カード（カバー画像＋種別＋タイトル）。タップで詳細へ。
 // rank を渡すと、表紙の左下に順位を大きく重ねる（トップの「今期の注目」用）。

@@ -1,6 +1,6 @@
 import { cache } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { OG_IMAGE } from "@/lib/seo";
 import { getLibrary, libraryServices } from "@/lib/library";
 import { jstDateLabel } from "@/lib/workMeta";

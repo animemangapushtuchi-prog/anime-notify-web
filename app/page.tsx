@@ -6,7 +6,7 @@
 // - 下段「記事」：左右の幅を通して、記事名と短い説明
 // - その下はマイリスト（ログイン状態に依存するのでクライアント側の <MyListHome />）
 // 外部データはどれも「取れなければその節を出さない」。トップが落ちないようにする。
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 import MyListHome from "@/components/MyListHome";
 import DotClock from "@/components/DotClock";

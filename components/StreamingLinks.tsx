@@ -20,7 +20,7 @@ import {
   searchTitle,
 } from "@/lib/streaming";
 import ServiceIcon, { serviceAccent } from "@/components/ServiceIcon";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { currentSeasonKey, seasonInfo } from "@/lib/season";
 import { AVAILABILITY_JA, weeklyLabel, type PublicEntry } from "@/lib/seasonStreaming";
 

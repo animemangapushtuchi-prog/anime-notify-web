@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { LibraryWork } from "@/lib/library";
 import ServiceIcon from "@/components/ServiceIcon";
 

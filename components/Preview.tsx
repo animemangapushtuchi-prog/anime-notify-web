@@ -4,7 +4,7 @@
 // - GuestOnly：ログインしていない人にだけ中身を出す（ゲスト登録した人・会員には出さない）
 // - NotifyMock：スマホの通知の形をした見本。中身は呼び出し側が実際のデータ（放送予定・配信先）から作る
 // - SampleFrame：点線の枠と「見本」の札。見本だと分かるように必ずこれで囲む
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { slotLabel, soonNotice } from "@/lib/animeList";

@@ -2,7 +2,7 @@
 
 // 作品詳細ページの通知登録導線。ログイン復帰後の自動登録と通知状態の案内を含む。
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { doc, getDoc } from "firebase/firestore/lite";
 import { useAuth, ensureGuestSession, authErrorJa } from "@/lib/auth";
 import { db } from "@/lib/firebase";

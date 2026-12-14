@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { OG_IMAGE } from "@/lib/seo";
 import { getArchiveWorks } from "@/lib/animeListServer";
 import AnimeList from "@/components/AnimeList";

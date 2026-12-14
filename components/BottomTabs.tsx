@@ -2,7 +2,7 @@
 
 // モバイル用の下タブ（2026-12 改修）。作品を探すメニュー（今夜の放送・今期・過去・配信サービス・記事）は
 // 上部のヘッダー（SiteHeader.tsx の NAV）にあるので、ここは自分の画面（マイリスト・カレンダー・通知・設定）とホームだけ。
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 
 function Icon({ name, active }: { name: string; active: boolean }) {

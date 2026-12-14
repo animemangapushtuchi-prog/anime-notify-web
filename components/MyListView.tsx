@@ -4,7 +4,7 @@
 // ログインしていない人・まだ作品を登録していない人には「登録するとこう並ぶ」見本を出す（2026-12）
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useAuth } from "@/lib/auth";
 import { getWorks, removeWork, type Work } from "@/lib/works";
 import CalendarSubscribe from "@/components/CalendarSubscribe";

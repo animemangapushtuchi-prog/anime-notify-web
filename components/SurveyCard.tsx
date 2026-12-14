@@ -2,7 +2,7 @@
 
 // ホーム上部のベータ版アンケート導線カード。回答済み(localStorage)または「あとで」で非表示。
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 export default function SurveyCard() {
   const [show, setShow] = useState(false);

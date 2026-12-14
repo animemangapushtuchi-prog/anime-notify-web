@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import prices from "@/content/service-prices.json";
 import { OG_IMAGE } from "@/lib/seo";
 import { fetchSeasonPopular } from "@/lib/anilist";

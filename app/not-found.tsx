@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Mascot from "@/components/Mascot";
 
 export default function NotFound() {

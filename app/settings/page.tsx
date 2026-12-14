@@ -2,7 +2,7 @@
 
 // 設定。プロフィール＋ブラウザ通知＋通知トグル＋視聴できるテレビ放送＋放送リマインド＋契約配信サービス。
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore/lite";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/lib/auth";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 // トップの「便利な道具」：放送スケジュール・視聴表メーカー・サブスク診断の入口（2026-12-04。見つけにくいという指摘で追加）
 // 上部メニュー（SiteHeader の NAV）にも「放送スケジュール」「サブスク診断」がある

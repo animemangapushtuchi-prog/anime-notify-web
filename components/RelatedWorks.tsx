@@ -4,7 +4,7 @@
 // 登録済み・視聴状況の確認と「シリーズをまとめて登録」までこの欄で完結させる。
 // 開いた時（親のCollapsibleが開く）に初めて実行される＝AniList負荷の軽減。
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useAuth, ensureGuestSession, authErrorJa } from "@/lib/auth";
 import {
   fetchSeriesInfo,

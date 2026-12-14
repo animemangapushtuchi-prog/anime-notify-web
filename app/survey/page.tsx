@@ -3,7 +3,7 @@
 // 匿名アンケート。回答にID/uid/トークンは一切含めない（ルールで書き込みのみ許可）。
 // 回答済みフラグは端末のlocalStorageのみ。
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore/lite";
 import { db } from "@/lib/firebase";
 

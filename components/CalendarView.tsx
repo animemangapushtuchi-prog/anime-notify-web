@@ -3,7 +3,7 @@
 // マイカレンダー（登録作品のテレビ放送予定）。app/calendar/page.tsx（サーバー）から見本の予定を受け取る。
 // ログインしていない人・まだ作品を登録していない人には、今期の人気作品の実際の放送予定で作った「見本」を出す（2026-12）
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useAuth } from "@/lib/auth";
 import { getWorks, type Work } from "@/lib/works";
 import {
