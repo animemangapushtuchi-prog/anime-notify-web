@@ -17,6 +17,9 @@ export type ListService = {
   fastest?: boolean;
   included?: boolean; // 見放題
   rental?: boolean;
+  weekly?: string;
+  release?: string;
+  fee?: PublicEntry["availability"];
 };
 
 export type ListWork = {

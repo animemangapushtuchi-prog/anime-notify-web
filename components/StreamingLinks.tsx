@@ -21,7 +21,8 @@ import {
 } from "@/lib/streaming";
 import ServiceIcon, { serviceAccent } from "@/components/ServiceIcon";
 import Link from "@/components/Link";
-import { currentSeasonKey, seasonInfo } from "@/lib/season";
+import { adjacentSeasonKey, currentSeasonKey, seasonInfo } from "@/lib/season";
+import { feeLabel, releaseLabel } from "@/lib/serviceDetails";
 import { AVAILABILITY_JA, weeklyLabel, type PublicEntry } from "@/lib/seasonStreaming";
 
 type Item = { name: string; url: string };
@@ -64,7 +65,9 @@ export default function StreamingLinks({
   const { user } = useAuth();
   const [subKeys, setSubKeys] = useState<string[]>([]);
 
-  const season = seasonInfo(seasonKey ?? currentSeasonKey());
+  const current = currentSeasonKey();
+  const season = seasonInfo(seasonKey ?? current);
+  const recent = seasonKey === current || seasonKey === adjacentSeasonKey(current, 1);
 
 
   useEffect(() => {
@@ -118,6 +121,9 @@ export default function StreamingLinks({
           <ul className="mt-2 grid gap-1 sm:grid-cols-2">
             {sorted.map((s) => {
               const isSub = subKeys.includes(s.key);
+              const entry = confirmedOf(s.key);
+              const fee = entry && (recent ? feeLabel(s.key, entry.availability) : AVAILABILITY_JA[entry.availability]);
+              const schedule = entry && [recent && releaseLabel(entry), weeklyLabel(entry.weeklyDay, entry.weeklyTime)].filter(Boolean).join("・");
               // 作品ページのリンクが無ければ、そのサービス内の検索結果へ（ログイン無しで検索できると確かめたサービスだけ）
               const search = s.url ? null : publicSearchUrl(s.key, title);
               const href = s.url ?? search;
@@ -130,12 +136,11 @@ export default function StreamingLinks({
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-1">
                       <span className="truncate text-sm font-bold text-ink">{s.name}</span>
-                      {confirmedOf(s.key)?.availability &&
-                        AVAILABILITY_JA[confirmedOf(s.key)!.availability] && (
-                          <span className="rounded bg-amber-soft px-1.5 py-0.5 text-[10px] font-bold text-amber-ink">
-                            {AVAILABILITY_JA[confirmedOf(s.key)!.availability]}
-                          </span>
-                        )}
+                      {fee && (
+                        <span className={`rounded px-1.5 py-0.5 text-[12px] font-bold ${entry?.availability === "unknown" ? "text-ink-2" : "bg-amber-soft text-amber-ink"}`}>
+                          {fee}
+                        </span>
+                      )}
                       {confirmedOf(s.key)?.isExclusive && (
                         <span className="rounded bg-[#3A1F26] px-1.5 py-0.5 text-[10px] font-bold text-[#FF8A8A]">独占</span>
                       )}
@@ -149,12 +154,9 @@ export default function StreamingLinks({
                         {s.nextEp != null ? `　第${s.nextEp}話` : ""}
                       </span>
                     )}
-                    {s.nextAt == null &&
-                      weeklyLabel(confirmedOf(s.key)?.weeklyDay ?? null, confirmedOf(s.key)?.weeklyTime ?? null) && (
-                        <span className="block text-[10px] text-ink-2">
-                          {weeklyLabel(confirmedOf(s.key)!.weeklyDay, confirmedOf(s.key)!.weeklyTime)}
-                        </span>
-                      )}
+                    {s.nextAt == null && schedule && (
+                      <span className="block text-[12px] text-ink-2">{schedule}</span>
+                    )}
                   </span>
                   {isSub && (
                     <span className="flex-none rounded-full border border-amber bg-amber-soft px-2 py-0.5 text-[10px] font-bold text-amber-ink">

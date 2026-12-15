@@ -10,6 +10,7 @@ import { adjacentSeasonKey, currentSeasonKey, parseSeasonKey } from "@/lib/seaso
 import { scheduledWork, type UpcomingSeason } from "@/lib/upcoming";
 import { servicesOf, type ListSeason, type ListService, type ListWork } from "@/lib/animeList";
 import savedDates from "@/content/work-dates.json";
+import { releaseLabel } from "@/lib/serviceDetails";
 
 type WorkDate = { year: number | null; season: ListSeason | null; start: string | null; movie: boolean; cover?: string };
 
@@ -108,7 +109,20 @@ export function toListWorks(groups: { seasonKey: string; entries: PublicEntry[] 
 export async function getSeasonWorks(seasonKey: string, entries?: PublicEntry[]): Promise<ListWork[]> {
   const list = entries ?? (await getPublishedEntries(seasonKey).catch(() => []));
   const dates = await workDates(list.map((e) => e.anilistId));
-  return toListWorks([{ seasonKey, entries: list }], dates);
+  const works = toListWorks([{ seasonKey, entries: list }], dates);
+  const current = currentSeasonKey();
+  const showFee = seasonKey === current || seasonKey === adjacentSeasonKey(current, 1);
+  const byKey = new Map(list.map((e) => [`${e.anilistId}:${e.serviceKey}`, e]));
+  for (const w of works) {
+    for (const s of w.services) {
+      const e = byKey.get(`${w.id}:${s.key}`);
+      if (!e) continue;
+      s.weekly = weeklyLabel(e.weeklyDay, e.weeklyTime) ?? undefined;
+      s.release = releaseLabel(e) ?? undefined;
+      if (showFee) s.fee = e.availability;
+    }
+  }
+  return works;
 }
 
 // 来期の一覧：公式サイトで確かめた放送予定（content/upcoming）＋配信先が発表された作品

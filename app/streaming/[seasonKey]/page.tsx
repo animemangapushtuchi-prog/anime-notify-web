@@ -28,6 +28,14 @@ export const revalidate = 3600;
 const SEASON_EN = { winter: "WINTER", spring: "SPRING", summer: "SUMMER", fall: "AUTUMN" } as const;
 const SEASON_MONTHS = { winter: "1月〜3月", spring: "4月〜6月", summer: "7月〜9月", fall: "10月〜12月" } as const;
 
+function lineup(works: GuideWork[]) {
+  const tv = works.filter((w) => w.kind === "tv");
+  const movies = works.length - tv.length;
+  const months = new Set(tv.map((w) => Number(w.start.slice(5, 7))));
+  const prefix = months.size === 1 ? `${[...months][0]}月放送開始の` : "";
+  return [tv.length && `${prefix}テレビアニメ${tv.length}作品`, movies && `映画${movies}作品`].filter(Boolean).join("と");
+}
+
 type Props = { params: Promise<{ seasonKey: string }> };
 
 // generateMetadata と本体で二重に読まないようにまとめる
@@ -38,14 +46,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const info = servableSeason(seasonKey);
   if (!info) return { title: "今期アニメ配信一覧｜アニミル！" };
   // 来期は配信先の発表前の作品が多いので、放送日の一覧として見せる
-  const upcoming = upcomingSeason(info.key);
+  const upcoming = upcomingSeason(info.key) && seasonSchedule(info.key);
   // 来期は検索候補の「冬アニメ いつから」「放送順」「一覧」に合わせる（2026-12-04）
   const first = upcoming ? seasonGuide(upcoming.works as GuideWork[]).first : null;
   const title = upcoming
-    ? `${info.label}一覧（放送順）｜いつから？放送日・放送局・配信まとめ｜アニミル！`
+    ? `${info.label}一覧｜${lineup(upcoming.works)}｜アニミル！`
     : `${info.label}の配信一覧｜Prime Video・Netflix・ABEMA・dアニメ｜アニミル！`;
   const description = upcoming
-    ? `${info.label}はいつから？${first ? `${first.label.replace(/^\d+年/, "")}の「${first.works[0].title}」から順次スタート。` : ""}${upcoming.works.length}作品の放送開始日と放送局を各作品の公式サイトで確認し、放送順に並べました。注目度ランキング・配信サービスも。`
+    ? `${info.label}一覧。${lineup(upcoming.works)}の放送日・放送局・公開日と配信先をまとめました。${first ? `テレビ放送は${first.label.replace(/^\d+年/, "")}の「${first.works[0].title}」から。` : ""}`
     : `${info.label}を配信サービス別に比較。Prime Video、Netflix、ABEMA、dアニメストアなどの確認済み配信作品、開始日、更新曜日を掲載。`;
   // まだデータを入れていないシーズンは、中身が空のまま200を返してしまう。
   // 薄いページとして扱われないよう検索結果には出さない（公開すれば自動で戻る）。
@@ -85,7 +93,7 @@ export default async function SeasonStreamingPage({ params }: Props) {
   const hasPrev = (prevMeta?.confirmedCount ?? 0) > 0;
   const hasNext = (nextMeta?.confirmedCount ?? 0) > 0;
 
-  const upcoming = upcomingSeason(info.key);
+  const upcoming = upcomingSeason(info.key) && seasonSchedule(info.key);
   // 一覧の行（作品ごとに、放送開始日・配信先をまとめたもの）
   const listWorks = upcoming ? await getUpcomingWorks(upcoming, entries) : await getSeasonWorks(info.key, entries);
   const works = new Set(entries.map((e) => e.anilistId)).size;
@@ -114,13 +122,13 @@ export default async function SeasonStreamingPage({ params }: Props) {
         crumbs={[{ href: "/", label: "ホーム" }, { href: "/streaming", label: "今期配信" }, { label: info.label }]}
         eyebrow={`${info.year} ${SEASON_EN[info.season]} ・ ${SEASON_MONTHS[info.season]}`}
         title={info.label}
-        sub={upcoming ? "いつから？ 放送順まとめ" : "どこで見られる？ 配信サービス別一覧"}
+        sub={guide ? `一覧｜テレビ${guide.tvCount}作品・映画${guide.movieCount}作品` : "どこで見られる？ 配信サービス別一覧"}
         stats={
           upcoming
             ? [
                 { n: upcoming.works.length, unit: "作品" },
                 ...(firstDay ? [{ n: `${firstDay[1]}/${firstDay[2]}`, unit: `（${"日月火水木金土"[new Date(Date.UTC(firstDay[0], firstDay[1] - 1, firstDay[2])).getUTCDay()]}）から放送開始` }] : []),
-                { n: guide?.datedCount ?? 0, unit: "作品の放送日が決定" },
+                { n: works, unit: "作品の配信先を確認" },
               ]
             : entries.length > 0
               ? [

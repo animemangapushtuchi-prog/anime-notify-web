@@ -15,6 +15,7 @@ import { publicSearchUrl, searchTitle, STREAM_SERVICES } from "@/lib/streaming";
 import { trackEvent } from "@/lib/track";
 import { serviceAccent } from "@/components/ServiceIcon";
 import Dots from "@/components/ServiceDots";
+import { feeLabel, selectedSchedule } from "@/lib/serviceDetails";
 import {
   FAMOUS_SERVICES,
   SEASON_COLOR,
@@ -74,15 +75,15 @@ export default function AnimeList({
     const next: Filters = {
       year: sp.get("year") ?? "",
       season: sp.get("season") ?? "",
-      svc: sp.get("svc") ?? "",
-      day: sp.get("day") ?? "",
+      svc: serviceFilter ? sp.get("svc") ?? "" : "",
+      day: dayFilter ? sp.get("day") ?? "" : "",
       sort,
       mine: sp.get("mine") === "1",
     };
     if (JSON.stringify(next) !== JSON.stringify(DEFAULTS(defaultSort))) setF(next);
     const n = Number(sessionStorage.getItem(`listLimit:${location.pathname}${location.search}`));
     if (n > PAGE) setLimit(n);
-  }, [defaultSort]);
+  }, [defaultSort, serviceFilter, dayFilter]);
 
   useEffect(() => {
     if (!user) return;
@@ -122,7 +123,8 @@ export default function AnimeList({
   }, [works]);
 
   const shown = useMemo(() => {
-    const list = works.filter((w) => {
+    const key = lockedService || f.svc;
+    const list = works.map((w) => selectedSchedule(w, key)).filter((w) => {
       if (f.year && String(w.year) !== f.year) return false;
       if (f.season && w.season !== f.season) return false;
       if (f.svc && !w.services.some((s) => s.key === f.svc)) return false;
@@ -131,7 +133,7 @@ export default function AnimeList({
       return true;
     });
     return sortWorks(list, f.sort);
-  }, [works, f, subKeys]);
+  }, [works, f, subKeys, lockedService]);
 
   // 札は有名な6社を先に（作品数の多い順）。残りは「その他」を押すと出る。選んでいるサービスは常に見せる
   const [moreSvc, setMoreSvc] = useState(false);
@@ -222,7 +224,7 @@ export default function AnimeList({
         )}
         {dayFilter && (
           <label className={label}>
-            曜日
+            毎週の配信曜日
             <select value={f.day} onChange={(e) => update({ day: e.target.value })} className={select}>
               <option value="">すべて</option>
               {WD.map((w, i) => (
@@ -270,6 +272,7 @@ export default function AnimeList({
               key={w.id}
               w={w}
               preferred={preferred}
+              lockedService={lockedService}
               expanded={open.has(w.id)}
               onExpand={() => setOpen((p) => new Set(p).add(w.id))}
               showWeekly={showWeekly}
@@ -305,7 +308,9 @@ export default function AnimeList({
 // 配信先の名前は点の title と読み上げ用の文字に入れ、細かい情報（リンク・独占・見放題）は作品ページで見せる
 function AnimePoster({ w, preferred, showWeekly }: { w: ListWork; preferred: Set<string>; showWeekly: boolean }) {
   const excl = w.services.find((s) => s.exclusive);
-  const when = showWeekly && w.weekly ? w.weekly.replace(/曜/, "") : posterStart(w);
+  const chosen = w.services.find((s) => preferred.has(s.key));
+  const when = chosen ? [chosen.release, chosen.weekly].filter(Boolean).join("・") || "配信日時は未確認"
+    : showWeekly && w.weekly ? w.weekly.replace(/曜/, "") : posterStart(w);
   return (
     <li>
       <Link href={`/work/${w.id}`} className="group block">
@@ -321,6 +326,7 @@ function AnimePoster({ w, preferred, showWeekly }: { w: ListWork; preferred: Set
       </Link>
       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#8f98ab]">
         {when && <span className="num">{when}</span>}
+        {chosen?.fee && <span className="w-full text-ink-2">{feeLabel(chosen.key, chosen.fee)}</span>}
         {w.services.length ? (
           <Dots w={w} preferred={preferred} />
         ) : (
@@ -397,6 +403,7 @@ const TODAY_JST = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 
 
 export function AnimeRow({
   w,
+  lockedService,
   preferred = new Set(),
   expanded = false,
   onExpand,
@@ -404,6 +411,7 @@ export function AnimeRow({
   extra,
 }: {
   w: ListWork;
+  lockedService?: string;
   preferred?: Set<string>;
   expanded?: boolean;
   onExpand?: () => void;
@@ -411,6 +419,8 @@ export function AnimeRow({
   extra?: ReactNode; // 行の下に足す要素（検索結果の「シリーズ全○作品」など）
 }) {
   const ranked = rankServices(w.services, preferred);
+  const chosen = w.services.find((s) => s.key === lockedService);
+  const schedule = [chosen?.release, w.weekly].filter(Boolean).join("・");
   const visible = expanded || ranked.length <= 3 ? ranked : ranked.slice(0, 2);
   const hidden = ranked.length - visible.length;
   const period = periodLabel(w);
@@ -442,10 +452,18 @@ export function AnimeRow({
               <dd className="num text-[14px] text-ink">{w.broadcast}</dd>
             </div>
           )}
-          {showWeekly && w.weekly && (
+          {showWeekly && (schedule || chosen) && (
             <div className="grid grid-cols-1 items-baseline gap-0.5 min-[551px]:grid-cols-[60px_minmax(0,1fr)] min-[551px]:gap-2">
               <dt className="whitespace-nowrap text-[13px] text-[#b6bfcc]">配信</dt>
-              <dd className="num text-[14px] text-ink">{w.weekly}</dd>
+              <dd className="num text-[14px] text-ink">{schedule || "日時は未確認"}</dd>
+            </div>
+          )}
+          {chosen?.fee && (
+            <div className="grid grid-cols-1 items-baseline gap-0.5 min-[551px]:grid-cols-[60px_minmax(0,1fr)] min-[551px]:gap-2">
+              <dt className="text-[13px] text-[#b6bfcc]">料金</dt>
+              <dd className={`text-[13px] font-bold ${chosen.fee === "unknown" ? "text-ink-2" : chosen.fee === "included" || chosen.fee === "free" ? "text-[#8FD6A8]" : "text-amber-ink"}`}>
+                {feeLabel(chosen.key, chosen.fee)}
+              </dd>
             </div>
           )}
           <div className="grid grid-cols-1 items-baseline gap-1 min-[551px]:grid-cols-[60px_minmax(0,1fr)] min-[551px]:gap-2">

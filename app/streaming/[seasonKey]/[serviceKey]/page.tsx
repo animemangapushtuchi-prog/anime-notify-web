@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/seo";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
-import { servableSeason } from "@/lib/season";
+import { adjacentSeasonKey, currentSeasonKey, servableSeason } from "@/lib/season";
 import { STREAM_SERVICES, serviceNameOf } from "@/lib/streaming";
 import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
 import prices from "@/content/service-prices.json";
@@ -59,10 +59,16 @@ export default async function ServiceStreamingPage({ params }: Props) {
     getSeasonMeta(info.key),
   ]);
   const entries = all.filter((e) => e.serviceKey === serviceKey);
-  const seasonWorks = new Set(all.map((e) => e.anilistId)).size;
-  const exclusive = entries.filter((e) => e.isExclusive).length;
-  const fastest = entries.filter((e) => e.isFastest).length;
-  const included = entries.filter((e) => e.availability === "included").length;
+  const current = currentSeasonKey();
+  const recent = info.key === current || info.key === adjacentSeasonKey(current, 1);
+  const labels = {
+    included: recent ? (serviceKey === "prime-video" ? "プライム会員特典" : "会員なら追加料金なし") : "見放題",
+    free: "無料", rental: "レンタル", channel: "追加チャンネル", unknown: "料金未確認",
+  };
+  const breakdown = Object.entries(labels).flatMap(([key, label]) => {
+    const count = entries.filter((e) => e.availability === key).length;
+    return count ? [{ key, label, count }] : [];
+  });
   const price = PRICE[serviceKey];
   const ids = new Set(entries.map((e) => e.anilistId));
   const serviceWorks = entries.length ? (await getSeasonWorks(info.key, all)).filter((w) => ids.has(w.id)) : [];
@@ -79,18 +85,11 @@ export default async function ServiceStreamingPage({ params }: Props) {
         title={
           <span className="flex items-center gap-3">
             <ServiceIcon name={name} size={40} />
-            <span>{name}で配信されるアニメ</span>
+            <span>{name}で配信される{info.label}一覧</span>
           </span>
         }
         desc={
           <>
-            {entries.length > 0 && (
-              <p>
-                アニミル！が確認した{info.label}{seasonWorks}作品のうち、{name}で配信されるのは{entries.length}作品です。
-                {[included > 0 && `見放題${included}作品`, exclusive > 0 && `独占${exclusive}作品`, fastest > 0 && `最速配信${fastest}作品`].filter(Boolean).join("・")}
-                {included + exclusive + fastest > 0 ? "を含みます。" : ""}
-              </p>
-            )}
             {price && (
               <p className="mt-1">
                 月額 <strong className="text-ink">{price.monthly.toLocaleString()}円</strong>（{price.plan}。
@@ -100,23 +99,29 @@ export default async function ServiceStreamingPage({ params }: Props) {
             <p className="mt-1 text-xs">確認済みの情報を掲載しています。配信状況は変更される場合があります。</p>
           </>
         }
-        aside={
-          entries.length > 0 ? (
-            <div className="rounded-2xl border border-line bg-panel px-5 py-3">
-              <p className="text-[11px] text-ink-2">作品</p>
-              <p className="num text-2xl font-bold text-ink">{entries.length}</p>
-            </div>
-          ) : null
-        }
       >
-        {serviceKey === "prime-video" && entries.length > 0 && (
-          <p className="mt-5 rounded-2xl border border-amber-soft bg-amber-wash px-4 py-3 text-xs leading-relaxed text-ink">
-            Prime Videoには、会員なら追加料金なしで見られる「見放題」と、1話ごとに料金がかかる「レンタル・購入」があります。
-            「見放題」「レンタル」の表示が無い作品は、公式サイトにどちらか書かれていなかったものです。
-            見る前にPrime Videoで作品名を検索して確認してください。
-          </p>
+        {entries.length > 0 && (
+          <section aria-label="料金の内訳" className="mt-4 rounded-2xl border border-line bg-panel px-4 py-3 sm:px-5">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <h2 className="text-sm font-bold text-ink">全<span className="num mx-1 text-xl">{entries.length}</span>作品</h2>
+              <dl className="grid w-full gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:gap-x-6">
+                {breakdown.map(({ key, label, count }) => (
+                  <div key={key} className="flex items-center justify-between gap-2 text-sm">
+                    <dt className={key === "included" || key === "free" ? "text-[#8FD6A8]" : key === "unknown" ? "text-ink-2" : "text-amber-ink"}>{label}</dt>
+                    <dd className="num font-bold text-ink">{count}作品</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            {serviceKey === "prime-video" && (
+              <p className="mt-3 border-t border-line pt-2 text-xs leading-relaxed text-ink-2">
+                {recent ? "プライム会員特典は追加料金なしで視聴できます。" : "見放題はプライム会員なら追加料金なしで視聴できます。"}
+                料金が未確認の作品は、視聴前にPrime Videoでご確認ください。
+              </p>
+            )}
+          </section>
         )}
-        <div className="mt-5">
+        <div className="mt-5 flex flex-wrap gap-2">
           <Link
             href={`/streaming/${info.key}`}
             className="inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
@@ -125,7 +130,7 @@ export default async function ServiceStreamingPage({ params }: Props) {
           </Link>
           <Link
             href="/streaming/planner"
-            className="ml-2 inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
+            className="inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
           >
             見たい作品からサブスク診断 ›
           </Link>
