@@ -23,7 +23,11 @@ import AdSlot from "@/components/AdSlot";
 import SeasonGuide from "@/components/SeasonGuide";
 import { seasonGuide, type GuideWork } from "@/lib/seasonGuide";
 
-export const revalidate = 3600;
+// 全件を事前生成せず、最初のアクセスで公開ページを作り、番組表・配信情報と同じ30分で再検証する。
+export function generateStaticParams() {
+  return [];
+}
+export const revalidate = 1800;
 
 const SEASON_EN = { winter: "WINTER", spring: "SPRING", summer: "SUMMER", fall: "AUTUMN" } as const;
 const SEASON_MONTHS = { winter: "1月〜3月", spring: "4月〜6月", summer: "7月〜9月", fall: "10月〜12月" } as const;

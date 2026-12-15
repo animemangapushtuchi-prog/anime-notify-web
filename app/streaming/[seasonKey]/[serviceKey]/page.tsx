@@ -16,7 +16,11 @@ import UpcomingStarts from "@/components/UpcomingStarts";
 import AdSlot from "@/components/AdSlot";
 import AffiliateLinks from "@/components/AffiliateLinks";
 
-export const revalidate = 3600;
+// 全件を事前生成せず、最初のアクセスで公開ページを作り、番組表・配信情報と同じ30分で再検証する。
+export function generateStaticParams() {
+  return [];
+}
+export const revalidate = 1800;
 
 type Props = { params: Promise<{ seasonKey: string; serviceKey: string }> };
 

@@ -8,6 +8,7 @@
 //
 // ブラウザ側の部品（StreamingList など）からは lib/seasonStreaming.ts を読むこと（next/cache を持ち込まないため）。
 import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import {
   readSeasonDoc,
   getSeasonMeta as getSeasonMetaWith,
@@ -19,10 +20,12 @@ import {
 } from "@/lib/seasonStreaming";
 
 // 失敗したときは例外のまま返す＝キャッシュに入らない（「データ無し」を30分覚えてしまわないように）
-const readCached = unstable_cache((seasonKey: string) => readSeasonDoc(seasonKey), ["season-doc-v1"], {
+const readSeasonCached = unstable_cache((seasonKey: string) => readSeasonDoc(seasonKey), ["season-doc-v1"], {
   revalidate: 1800,
   tags: ["season-doc"],
 });
+// 同じページで配信一覧とカレンダーが同じ季節を読むとき、大きな文書の復元も1回にする。
+const readCached = cache(readSeasonCached);
 
 export function getSeasonMeta(seasonKey: string): Promise<SeasonMeta | null> {
   return getSeasonMetaWith(seasonKey, readCached);

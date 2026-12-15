@@ -29,8 +29,11 @@ import { songsOfWork, ROLE_LONG } from "@/lib/songs";
 import { workEvent } from "@/lib/calendarServer";
 import { toPlain } from "@/lib/calendarIcs";
 
-// ISR：1時間ごとに再生成
-export const revalidate = 3600;
+// 全件を事前生成せず、最初のアクセスで公開ページを作り、番組表・配信情報と同じ30分で再検証する。
+export function generateStaticParams() {
+  return [];
+}
+export const revalidate = 1800;
 
 const SITE = "https://www.animiru.com";
 
