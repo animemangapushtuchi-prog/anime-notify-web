@@ -1,5 +1,30 @@
 /* FCM サービスワーカー：アプリを開いていない/別タブのとき、届いた通知をブラウザ通知として表示する。
    （compat SDKをCDNから読み込む定石。アプリ本体のFirebase v12とは独立） */
+// Firebase より先に受け付け、1回のタップで開く画面を1つにする。
+self.addEventListener("notificationclick", (event) => {
+  event.stopImmediatePropagation();
+  event.notification.close();
+  const data = event.notification.data;
+  // Firebase 10.13.2 が自動で付けるデータと、端末内テスト・旧版のデータに対応。
+  const raw = data?.FCM_MSG?.data?.url || data?.url;
+  const fallback = new URL("/notifications", self.location.origin);
+  let target = fallback;
+  if (typeof raw === "string") {
+    try {
+      const dest = new URL(raw, self.location.origin);
+      if (dest.origin === self.location.origin && /^\/work\/\d+$/.test(dest.pathname)) {
+        target = new URL(dest.pathname, self.location.origin);
+      }
+    } catch { /* 移動先が不明なら通知一覧へ */ }
+  }
+  event.waitUntil((async () => {
+    const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const same = list.find(c => c.url === target.href && "focus" in c);
+    if (same) return same.focus();
+    return self.clients.openWindow(target.href);
+  })());
+});
+
 importScripts("https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js");
 
@@ -15,26 +40,10 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-  const title = (payload.notification && payload.notification.title) || "アニメ新着情報";
-  const body = (payload.notification && payload.notification.body) || "";
-  /* サーバーが data.url に遷移先(animiru.com内)を入れてくる。クリック処理へ引き継ぐ */
-  const url = (payload.data && payload.data.url) || "";
-  self.registration.showNotification(title, { body, data: url ? { url } : {} });
-});
-
-/* 通知クリック時：通知を閉じ、既にタブが開いていればフォーカス、なければ遷移先を開く。
-   遷移先は通知の data.url（テスト通知など）、無ければ通知センター。 */
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || "/notifications";
-  event.waitUntil(
-    self.clients
-      .matchAll({ type: "window", includeUncontrolled: true })
-      .then((list) => {
-        const client = list.find((c) => "focus" in c);
-        if (client) return client.focus();
-        return self.clients.openWindow(url);
-      })
-      .catch(() => {})
-  );
+  // 通知付きのメッセージは Firebase が既に表示している。
+  if (payload.notification) return;
+  const { title, body, url } = payload.data || {};
+  return self.registration.showNotification(title || "アニメ新着情報", {
+    body: body || "", data: url ? { url } : {},
+  });
 });
