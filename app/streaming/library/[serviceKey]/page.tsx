@@ -9,7 +9,11 @@ import LibraryList from "@/components/LibraryList";
 import PageHeader from "@/components/PageHeader";
 import ServiceIcon from "@/components/ServiceIcon";
 
-export const revalidate = 86400;
+// 初回に作り、配信情報と同じ30分で更新する。
+export function generateStaticParams() {
+  return [];
+}
+export const revalidate = 1800;
 
 type Props = { params: Promise<{ serviceKey: string }> };
 

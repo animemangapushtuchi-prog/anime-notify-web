@@ -20,6 +20,10 @@ export function seasonSongs(key: string): SeasonSongs | null {
   return s && s.songs.length > 0 ? s : null;
 }
 
+export function songSeasonKeys(): string[] {
+  return Object.keys(ALL).filter((key) => seasonSongs(key) !== null);
+}
+
 // 作品ページ用：その作品の主題歌と、一覧ページの季節
 export function songsOfWork(id: number): { season: string; checkedAt: string; songs: Song[] } | null {
   for (const s of Object.values(ALL)) {

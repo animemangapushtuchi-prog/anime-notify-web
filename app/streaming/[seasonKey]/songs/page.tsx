@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 import { OG_IMAGE } from "@/lib/seo";
 import { servableSeason } from "@/lib/season";
 import { seasonSchedule, startLabel } from "@/lib/upcoming";
-import { seasonSongs, ROLE_LABEL, type Song, type SongRole } from "@/lib/songs";
+import { seasonSongs, songSeasonKeys, ROLE_LABEL, type Song, type SongRole } from "@/lib/songs";
 import { Cover } from "@/components/AnimeList";
 
 // 季節の主題歌一覧（OP・ED。2026-12-10）。曲名と歌手は各作品の公式サイトの文で確かめたものだけ（scripts/upcoming/songs-build.mjs）。
 // 歌詞は載せない。放送予定（content/upcoming）がある作品で、まだ主題歌が発表されていないものは「未発表」に並べる
-export const revalidate = 3600;
+// 主題歌・放送予定は公開時に更新されるファイルだけを使う。
+export function generateStaticParams() {
+  return songSeasonKeys().filter(servableSeason).map((seasonKey) => ({ seasonKey }));
+}
 
 type Props = { params: Promise<{ seasonKey: string }> };
 

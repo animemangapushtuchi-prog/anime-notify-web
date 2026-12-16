@@ -75,7 +75,7 @@ export async function workEvents(list: { id: number; title: string; episodes: nu
 
 // 作品ページの「カレンダーに追加」の中身
 export async function workEvent(id: number, title: string, episodes: number | null): Promise<WorkEvent | null> {
-  const [progs, works] = await Promise.all([getTvProgramsServer(), calendarWorks().catch(() => [] as MakerWork[])]);
+  const [progs, works] = await Promise.all([getTvProgramsServer(), calendarWorks(id).catch(() => [] as MakerWork[])]);
   const nowMs = Date.now();
   const next = programsOf(title, progs, nowMs / 1000)[0] ?? null;
   return planWorkEvent({ id, title, episodes, next, official: officialWork(works, id), nowMs });

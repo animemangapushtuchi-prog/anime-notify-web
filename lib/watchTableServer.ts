@@ -10,10 +10,10 @@ import { parseSlot, type MakerService, type MakerWork } from "@/lib/watchTable";
 const ORDER = new Map(STREAM_SERVICES.map((s, i) => [s.key, i]));
 
 // 来期の放送予定があれば来期、無ければ配信データがある最新の季節
-export async function makerSeason(): Promise<string> {
+export async function makerSeason(workId?: number): Promise<string> {
   const next = adjacentSeasonKey(currentSeasonKey(), 1);
   if (seasonSchedule(next)) return next;
-  return latestSeasonKeyWithData().catch(() => currentSeasonKey());
+  return latestSeasonKeyWithData(undefined, workId).catch(() => currentSeasonKey());
 }
 
 function jstDay(sec: number): string {
@@ -21,9 +21,10 @@ function jstDay(sec: number): string {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
 }
 
-export function buildWorks(key: string, entries: PublicEntry[]): MakerWork[] {
+export function buildWorks(key: string, entries: PublicEntry[], workId?: number): MakerWork[] {
   const byId = new Map<number, MakerWork>();
   for (const s of seasonSchedule(key)?.works ?? []) {
+    if (workId !== undefined && s.id !== workId) continue;
     if (s.kind === "movie") continue; // 劇場版は毎週の視聴表に入れない
     const p = parseSlot(s.slot);
     byId.set(s.id, {
@@ -89,15 +90,15 @@ export function buildWorks(key: string, entries: PublicEntry[]): MakerWork[] {
 
 
 // 季節の作品一覧（視聴表メーカーの季節）
-export async function makerWorks(key: string): Promise<MakerWork[]> {
-  const entries = await getPublishedEntries(key).catch(() => [] as PublicEntry[]);
-  return buildWorks(key, entries);
+export async function makerWorks(key: string, workId?: number): Promise<MakerWork[]> {
+  const entries = await getPublishedEntries(key, workId).catch(() => [] as PublicEntry[]);
+  return buildWorks(key, entries, workId);
 }
 
 // カレンダー用：視聴表メーカーの季節と、いま配信データを出している季節の両方から探す
-export async function calendarWorks(): Promise<MakerWork[]> {
-  const keys = [...new Set([await makerSeason(), await latestSeasonKeyWithData().catch(() => currentSeasonKey())])];
+export async function calendarWorks(workId?: number): Promise<MakerWork[]> {
+  const keys = [...new Set([await makerSeason(workId), await latestSeasonKeyWithData(undefined, workId).catch(() => currentSeasonKey())])];
   const out = new Map<number, MakerWork>();
-  for (const k of keys) for (const w of await makerWorks(k)) if (!out.has(w.id)) out.set(w.id, w);
+  for (const k of keys) for (const w of await makerWorks(k, workId)) if (!out.has(w.id)) out.set(w.id, w);
   return [...out.values()];
 }
