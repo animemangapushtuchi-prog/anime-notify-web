@@ -93,7 +93,7 @@ export default function SeasonHero({
           </div>
         )}
 
-        {/* PC：数字と確認日 */}
+        {/* PC：数字 */}
         <div className="mt-7 hidden items-end gap-9 lg:flex">
           {stats.map((s) => (
             <p key={s.unit} className="leading-none">
@@ -101,8 +101,8 @@ export default function SeasonHero({
               <span className="ml-1 text-[15px] font-bold text-ink-2">{s.unit}</span>
             </p>
           ))}
-          <p className="pb-1.5 text-[12.5px] text-[#8f98ab]">{note}</p>
         </div>
+        <p className="mt-2 text-[12.5px] leading-relaxed text-ink-2 lg:mt-3 lg:text-sm">{note}</p>
 
         {/* スマホ：人気作から入る */}
         {top && (

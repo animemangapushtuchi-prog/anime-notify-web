@@ -51,13 +51,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!info) return { title: "今期アニメ配信一覧｜アニミル！" };
   // 来期は配信先の発表前の作品が多いので、放送日の一覧として見せる
   const upcoming = upcomingSeason(info.key) && seasonSchedule(info.key);
-  // 来期は検索候補の「冬アニメ いつから」「放送順」「一覧」に合わせる（2026-12-04）
   const first = upcoming ? seasonGuide(upcoming.works as GuideWork[]).first : null;
   const title = upcoming
-    ? `${info.label}一覧｜${lineup(upcoming.works)}｜アニミル！`
+    ? `${info.label}一覧｜放送日順・放送局・配信先まとめ【${upcoming.works.length}作品】｜アニミル！`
     : `${info.label}の配信一覧｜Prime Video・Netflix・ABEMA・dアニメ｜アニミル！`;
   const description = upcoming
-    ? `${info.label}一覧。${lineup(upcoming.works)}の放送日・放送局・公開日と配信先をまとめました。${first ? `テレビ放送は${first.label.replace(/^\d+年/, "")}の「${first.works[0].title}」から。` : ""}`
+    ? `${info.label}一覧。${lineup(upcoming.works)}を放送日・公開日順に掲載。初回の放送日時、放送局、配信先を確認できます。${first ? `テレビ放送は${first.label.replace(/^\d+年/, "")}から。` : ""}`
     : `${info.label}を配信サービス別に比較。Prime Video、Netflix、ABEMA、dアニメストアなどの確認済み配信作品、開始日、更新曜日を掲載。`;
   // まだデータを入れていないシーズンは、中身が空のまま200を返してしまう。
   // 薄いページとして扱われないよう検索結果には出さない（公開すれば自動で戻る）。
@@ -126,7 +125,7 @@ export default async function SeasonStreamingPage({ params }: Props) {
         crumbs={[{ href: "/", label: "ホーム" }, { href: "/streaming", label: "今期配信" }, { label: info.label }]}
         eyebrow={`${info.year} ${SEASON_EN[info.season]} ・ ${SEASON_MONTHS[info.season]}`}
         title={info.label}
-        sub={guide ? `一覧｜テレビ${guide.tvCount}作品・映画${guide.movieCount}作品` : "どこで見られる？ 配信サービス別一覧"}
+        sub={guide ? "一覧｜放送日順・放送局・配信先" : "どこで見られる？ 配信サービス別一覧"}
         stats={
           upcoming
             ? [
@@ -141,7 +140,11 @@ export default async function SeasonStreamingPage({ params }: Props) {
                 ]
               : []
         }
-        note={checked ? `公式サイトで確かめた情報だけ ・ ${checked} 確認` : "公式サイトで確かめた情報だけ"}
+        note={upcoming ? (
+          <>放送・公開日の確認日 <time dateTime={upcoming.checkedAt} className="font-bold text-ink">{checked}</time><span className="inline-block">（各作品の公式サイト）</span></>
+        ) : (
+          <span className="hidden lg:inline">{checked ? `公式サイトで確かめた情報だけ ・ ${checked} 確認` : "公式サイトで確かめた情報だけ"}</span>
+        )}
         prev={hasPrev ? { href: `/streaming/${prev.key}`, label: prev.label } : null}
         next={hasNext ? { href: `/streaming/${next.key}`, label: next.label } : null}
         works={byPop}

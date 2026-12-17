@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { adjacentSeasonKey, currentSeasonKey, servableSeason } from "@/lib/season";
 import { STREAM_SERVICES, serviceNameOf } from "@/lib/streaming";
 import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
+import { upcomingSeason } from "@/lib/upcoming";
+import { latestCheckedLabel } from "@/lib/workMeta";
 import prices from "@/content/service-prices.json";
 import AnimeList from "@/components/AnimeList";
 import { getSeasonWorks } from "@/lib/animeListServer";
@@ -30,6 +32,10 @@ const PRICE = prices as Record<string, { monthly: number; plan: string; url: str
 // generateMetadata と本体で二重に読まないようにまとめる
 const loadEntries = cache((key: string) => getPublishedEntries(key));
 
+function showPrimeSchedule(seasonKey: string, serviceKey: string, count: number) {
+  return serviceKey === "prime-video" && count > 0 && !!upcomingSeason(seasonKey);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { seasonKey, serviceKey } = await params;
   const info = servableSeason(seasonKey);
@@ -39,9 +45,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // 検索結果には出さない（データを公開すれば自動で戻る）。
   const all = await loadEntries(info.key).catch(() => []);
   const count = all.filter((e) => e.serviceKey === serviceKey).length;
-  const title = `${info.label} ${name}で配信されるアニメ一覧${count > 0 ? `（${count}作品）` : ""}｜アニミル！`;
+  const primeSchedule = showPrimeSchedule(info.key, serviceKey, count);
+  const title = primeSchedule
+    ? `${info.label}｜アマプラ配信予定${count}作品・開始日と曜日一覧｜アニミル！`
+    : `${info.label} ${name}で配信されるアニメ一覧${count > 0 ? `（${count}作品）` : ""}｜アニミル！`;
   const price = PRICE[serviceKey];
-  const description = `${info.label}に${name}で配信される${count > 0 ? `${count}作品` : "アニメ"}の一覧。開始日・更新曜日・見放題/無料などを掲載。${price ? `${name}の月額は${price.monthly.toLocaleString()}円（${price.plan}）。` : ""}`;
+  const description = primeSchedule
+    ? `${info.label}のうち、Amazon Prime Video（アマプラ）で配信予定の${count}作品を掲載。配信開始日と更新曜日、プライム会員特典・レンタルの区別を、公式発表で確認できた範囲で紹介します。`
+    : `${info.label}に${name}で配信される${count > 0 ? `${count}作品` : "アニメ"}の一覧。開始日・更新曜日・見放題/無料などを掲載。${price ? `${name}の月額は${price.monthly.toLocaleString()}円（${price.plan}）。` : ""}`;
   return {
     title,
     description,
@@ -63,6 +74,8 @@ export default async function ServiceStreamingPage({ params }: Props) {
     getSeasonMeta(info.key),
   ]);
   const entries = all.filter((e) => e.serviceKey === serviceKey);
+  const primeSchedule = showPrimeSchedule(info.key, serviceKey, entries.length);
+  const checked = primeSchedule ? latestCheckedLabel(entries) : null;
   const current = currentSeasonKey();
   const recent = info.key === current || info.key === adjacentSeasonKey(current, 1);
   const labels = {
@@ -89,10 +102,16 @@ export default async function ServiceStreamingPage({ params }: Props) {
         title={
           <span className="flex items-center gap-3">
             <ServiceIcon name={name} size={40} />
-            <span>{name}で配信される{info.label}一覧</span>
+            {primeSchedule ? (
+              <span>
+                <span className="block text-sm font-bold text-ink-2">{info.label}｜Prime Video</span>
+                アマプラ配信予定
+                <span className="block text-lg sm:inline sm:ml-2">開始日と曜日一覧</span>
+              </span>
+            ) : <span>{name}で配信される{info.label}一覧</span>}
           </span>
         }
-        desc={
+        desc={primeSchedule ? null : (
           <>
             {price && (
               <p className="mt-1">
@@ -102,8 +121,13 @@ export default async function ServiceStreamingPage({ params }: Props) {
             )}
             <p className="mt-1 text-xs">確認済みの情報を掲載しています。配信状況は変更される場合があります。</p>
           </>
-        }
+        )}
       >
+        {primeSchedule && (
+          <p className="mt-3 text-sm text-ink-2">
+            {checked ? <>配信情報の最終確認日 <strong className="whitespace-nowrap text-ink">{checked}</strong></> : "公式発表で確認できた配信情報を掲載しています。"}
+          </p>
+        )}
         {entries.length > 0 && (
           <section aria-label="料金の内訳" className="mt-4 rounded-2xl border border-line bg-panel px-4 py-3 sm:px-5">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -119,6 +143,14 @@ export default async function ServiceStreamingPage({ params }: Props) {
             </div>
             {serviceKey === "prime-video" && (
               <p className="mt-3 border-t border-line pt-2 text-xs leading-relaxed text-ink-2">
+                {primeSchedule && price && (
+                  <span data-nosnippet="" className="mb-1 block">
+                    {price.plan} <strong className="text-ink">{price.monthly.toLocaleString()}円</strong>
+                    <a href={price.url} target="_blank" rel="noopener noreferrer" className="ml-2 inline-block underline underline-offset-2">
+                      料金確認日 {price.checkedAt.replaceAll("-", "/")}
+                    </a>
+                  </span>
+                )}
                 {recent ? "プライム会員特典は追加料金なしで視聴できます。" : "見放題はプライム会員なら追加料金なしで視聴できます。"}
                 料金が未確認の作品は、視聴前にPrime Videoでご確認ください。
               </p>
@@ -159,7 +191,7 @@ export default async function ServiceStreamingPage({ params }: Props) {
 
       <p className="mt-8 text-[11px] text-ink-2">
         出典：各作品の公式サイト・{name}公式・AniList
-        {meta?.lastPublishedAt ? `（最終確認日 ${jstDate(meta.lastPublishedAt)}）` : ""}
+        {!primeSchedule && meta?.lastPublishedAt ? `（最終確認日 ${jstDate(meta.lastPublishedAt)}）` : ""}
       </p>
     </main>
   );
