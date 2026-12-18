@@ -53,17 +53,17 @@
    "id": 189121,
    "kind": "tv",
    "start": "2027-01-08",
-   "slot": "毎週金曜 23:30〜",
-   "tv": "全国同時放送",
-   "evidence": "2027年1月8日（金）23:30〜全国同時放送スタート"
+   "slot": "初回 24:15〜、第2話から毎週金曜 23:30〜",
+   "tv": "日本テレビ系全国30局",
+   "evidence": "2027年1月8日（金）24:15〜全国同時放送スタート！ ※#2以降は毎週金曜23:30～の放送となります。"
   },
   {
    "id": 199337,
    "kind": "tv",
    "start": "2027-01-09",
    "slot": "毎週土曜 17:30〜",
-   "tv": "",
-   "evidence": "2027年1月9日(土)夕方5時30分〜放送開始"
+   "tv": "読売テレビ・日本テレビ系全国ネット",
+   "evidence": "第2期 読売テレビ・日本テレビ系全国ネット 2027年1月9日(土)夕方5時30分〜"
   },
   {
    "id": 214049,
@@ -108,10 +108,10 @@
   {
    "id": 169579,
    "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "evidence": "2027 年 1 月 放送決定"
+   "start": "2027-01-13",
+   "slot": "毎週水曜 22:30〜（AT-X）",
+   "tv": "AT-X・TOKYO MXほか",
+   "evidence": "AT-X 2027年1月13日（水）毎週水曜22:30～23:00"
   },
   {
    "id": 177704,
@@ -206,8 +206,8 @@
    "kind": "tv",
    "start": "2027-01-06",
    "slot": "毎週水曜 23:00〜",
-   "tv": "TOKYO MXほか",
-   "evidence": "2027年1月6日より毎週水曜23:00～ TOKYO MXほかにて放送開始"
+   "tv": "TOKYO MXほか全12局",
+   "evidence": "2027年1月6日より毎週水曜23:00～ TOKYO MXほか全12局にて放送開始"
   },
   {
    "id": 200578,
@@ -359,7 +359,7 @@
    "start": "2027-01-11",
    "slot": "毎週月曜 23:00〜",
    "tv": "TOKYO MX・BS日テレ・読売テレビ",
-   "evidence": "2027年1月11日(月)より放送開始!"
+   "evidence": "TOKYO MX 1月11日より毎週月曜日 23:00～"
   },
   {
    "id": 190244,
@@ -419,7 +419,7 @@
    "evidence": "TOKYO MX 1月10日(日)より毎週日曜22時30分〜",
    "manual": {
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-18",
     "note": "ページに年の記載は無い。1月10日が日曜になるのは2027年で、AniList の開始日（2027-01-10）とも一致"
    }
   },
@@ -432,20 +432,20 @@
    "evidence": "2027年2月19日(金)劇場版アニメ公開",
    "manual": {
     "url": "https://medalist-pr.com/",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-18",
     "note": "日付は画像（alt「2027.2.19 ROADSHOW」）とページの説明文（meta description）に記載"
    }
   },
   {
    "id": 215695,
    "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "テレ東系列6局ネット",
-   "evidence": "2027年1月よりテレ東系列６局ネットでの放送が決定",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 7:00〜",
+   "tv": "テレ東系列6局ネット「アニもり！」内",
+   "evidence": "2027年1月10日（日）より毎週日曜あさ7時～",
    "manual": {
-    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=9qb29c9lif9d",
-    "checkedAt": "2026-12-09"
+    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
+    "checkedAt": "2026-12-18"
    }
   },
   {
@@ -564,9 +564,9 @@
    "id": 214537,
    "kind": "tv",
    "start": "2027-01-09",
-   "slot": "",
-   "tv": "BS日テレ",
-   "evidence": "BS日テレにて2027年1月9日(土)23時30分から放送開始！"
+   "slot": "毎週土曜 8:00〜",
+   "tv": "テレビ愛知・テレ東系列6局ネットほか",
+   "evidence": "テレビ愛知・テレ東系列6局ネットにて2027年1月9日(土)あさ8時から放送開始！"
   },
   {
    "id": 217129,
@@ -596,6 +596,99 @@
     "checkedAt": "2026-12-15",
     "note": "放送情報は画像で本文に無い。テレ東系列 1月10日(日)17:30〜、BS11 1月11日(月)23:00〜、AT-X 1月12日(火)20:30〜（ブラウザで確認）"
    }
+  },
+  {
+   "id": 203141,
+   "kind": "tv",
+   "start": "2027-01-13",
+   "slot": "毎週水曜 24:26〜",
+   "tv": "テレ東ほか",
+   "evidence": "2027年1月13日からテレ東ほかにて 毎週水曜深夜24時26分～放送決定！"
+  },
+  {
+   "id": 187303,
+   "kind": "tv",
+   "start": "2027-01-11",
+   "slot": "毎週月曜 25:30〜",
+   "tv": "テレ東・BS日テレほか",
+   "evidence": "2027年1月11日（月）から毎週月曜深夜1時30分～テレ東にて放送開始！",
+   "url": "https://www.tv-tokyo.co.jp/information/202612/6005.html"
+  },
+  {
+   "id": 220875,
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "日曜深夜",
+   "tv": "テレ東",
+   "evidence": "2027年1月10日（日）深夜から放送開始",
+   "url": "https://www.tv-tokyo.co.jp/information/202612/5978.html"
+  },
+  {
+   "id": 186603,
+   "kind": "movie",
+   "start": "2027-02-05",
+   "slot": "",
+   "tv": "劇場公開",
+   "evidence": "映画『完結編 最終章』2027年2月5日（金）劇場公開決定！",
+   "manual": {
+    "url": "https://www.lovelive-anime.jp/nijigasaki/movie/detail.php?p=01_6704",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 212653,
+   "kind": "movie",
+   "start": "2027-03-05",
+   "slot": "",
+   "tv": "劇場公開",
+   "evidence": "2027年3月5日(金) 公開 File 3",
+   "url": "https://ezy.patlabor.tokyo/news/443/"
+  },
+  {
+   "id": 183692,
+   "kind": "movie",
+   "start": "2027-01-15",
+   "slot": "",
+   "tv": "劇場公開",
+   "evidence": "2027年1月15日（金）劇場公開予定",
+   "manual": {
+    "url": "https://gundam-official.com/series/seed-freedom-zero",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 217008,
+   "kind": "tv",
+   "start": "2027-01-04",
+   "slot": "毎週月曜 26:00〜",
+   "tv": "テレビ東京・BS朝日",
+   "evidence": "2027年1月4日（月）から毎週月曜 26時〜26時30分",
+   "manual": {
+    "url": "https://shin-oishinbo-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 220004,
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 10:00〜",
+   "tv": "テレビ朝日「PicoAniTime」内",
+   "evidence": "2027年1月10日（日）より毎週日曜午前10時～",
+   "url": "https://post.tv-asahi.co.jp/post-914284/"
+  },
+  {
+   "id": 210309,
+   "kind": "movie",
+   "start": "2027-03-19",
+   "slot": "",
+   "tv": "劇場公開",
+   "evidence": "映画『CHERRY AND VIRGIN』オフィシャルサイト　3.19 FRI.",
+   "manual": {
+    "url": "https://www.toei-video.co.jp/cherryandvirgin/",
+    "checkedAt": "2026-12-18",
+    "note": "公式ページの題名に3.19 FRI.。AniListの2027年3月19日（金）と一致"
+   }
   }
  ],
  "streaming": [
@@ -616,11 +709,11 @@
    "serviceKey": "netflix",
    "availability": "unknown",
    "firstDate": "2027-01-06",
-   "weeklyDay": null,
-   "weeklyTime": null,
+   "weeklyDay": 3,
+   "weeklyTime": "23:00",
    "isFastest": true,
    "isExclusive": false,
-   "evidence": "Netflixにて2027年1月6日(水)23:00～ 地上波同時・先行配信決定",
+   "evidence": "NETFLIXにて地上波同時・先行配信！ 1月6日(水)より毎週水曜 23:00～",
    "watchUrl": ""
   },
   {
@@ -669,7 +762,8 @@
    "isFastest": false,
    "isExclusive": false,
    "evidence": "2027年1月より、Netflixでの世界配信とU-NEXTでの配信が決定しました",
-   "watchUrl": ""
+   "watchUrl": "",
+   "url": "https://hirayasumi-anime.jp/news/61me3iapu/"
   },
   {
    "id": 196333,
@@ -681,7 +775,8 @@
    "isFastest": false,
    "isExclusive": false,
    "evidence": "2027年1月より、Netflixでの世界配信とU-NEXTでの配信が決定しました",
-   "watchUrl": ""
+   "watchUrl": "",
+   "url": "https://hirayasumi-anime.jp/news/61me3iapu/"
   },
   {
    "id": 204363,
@@ -2619,12 +2714,12 @@
    "id": 211258,
    "serviceKey": "d-anime",
    "availability": "unknown",
-   "firstDate": null,
-   "weeklyDay": null,
-   "weeklyTime": null,
-   "isFastest": false,
+   "firstDate": "2027-01-04",
+   "weeklyDay": 1,
+   "weeklyTime": "22:30",
+   "isFastest": true,
    "isExclusive": false,
-   "evidence": "dアニメストアほか、",
+   "evidence": "dアニメストア・ABEMAにて 地上波同時・最速配信決定！ 2027年1月4日（月）より毎週月曜22:30～",
    "watchUrl": ""
   },
   {
@@ -3964,11 +4059,11 @@
    "serviceKey": "d-anime",
    "availability": "unknown",
    "firstDate": "2027-01-05",
-   "weeklyDay": 2,
-   "weeklyTime": "26:00",
+   "weeklyDay": null,
+   "weeklyTime": null,
    "isFastest": true,
    "isExclusive": false,
-   "evidence": "ｄアニメストア 1月5日 より 毎週火曜深夜26:00 より 先行配信開始",
+   "evidence": "ｄアニメストアで、1月5日(火)深夜26:00より、先行配信開始！",
    "watchUrl": ""
   },
   {
@@ -4294,12 +4389,2718 @@
    "isExclusive": false,
    "evidence": "ニコニコ動画",
    "watchUrl": ""
+  },
+  {
+   "id": 171630,
+   "serviceKey": "netflix",
+   "availability": "unknown",
+   "firstDate": "2027-02-04",
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": true,
+   "evidence": "2027年2月4日(木)よりNetflixにて世界配信",
+   "watchUrl": "",
+   "url": "https://one-piece.com/news/83709/",
+   "note": "世界独占配信はNetflix公式発表 https://about.netflix.com/ja/news/the-one-piece-coming-february-2027"
+  },
+  {
+   "id": 169579,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": "2027-01-13",
+   "weeklyDay": 3,
+   "weeklyTime": "23:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "ABEMA 2027年1月13日（水）より 毎週水曜23:00～",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": "2027-01-13",
+   "weeklyDay": 3,
+   "weeklyTime": "23:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストア 2027年1月13日（水）より 毎週水曜23:00～",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "disney-plus",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ディズニープラス",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "niconico（ニコニコ生放送／ニコニコチャンネル）",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD バンダイチャンネル Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル Hulu TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA（見放題プラン）",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "netflix",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Netflix Prime Video U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Netflix Prime Video U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 169579,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT アニメ放題",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信 ( みほうだいはいしん ) Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 173334,
+   "serviceKey": "d-anime",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": "2027-01-03",
+   "weeklyDay": 0,
+   "weeklyTime": "24:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストアにて 地上波先行・単独最速配信決定！2027年1月3日（日）より毎週日曜24:00～",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "abema",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "disney-plus",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ディズニープラス",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "niconico",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 186741,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "アニメフェスタ Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "abema",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "先行見放題配信 放送終了30分後に配信開始予定 ABEMA Hulu dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "先行見放題配信 放送終了30分後に配信開始予定 ABEMA Hulu dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "d-anime",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "先行見放題配信 放送終了30分後に配信開始予定 ABEMA Hulu dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信 放送翌週月曜24:00〜配信開始 U-NEXT アニメ放題 Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "niconico",
+   "availability": "free",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "最新話期間限定 無料配信 ABEMA ニコニコ生放送",
+   "watchUrl": ""
+  },
+  {
+   "id": 189121,
+   "serviceKey": "fod",
+   "availability": "rental",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "カンテレドーガ FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "prime-video",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "fod",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "anime-times",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "アニメタイムズ",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "niconico",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ニコニコチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": "2027-01-10",
+   "weeklyDay": 0,
+   "weeklyTime": "21:30",
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "2027年1月10日 21:30～配信開始 以降毎週日曜日 21:30より配信 バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 194030,
+   "serviceKey": "telasa",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT アニメ放題 Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "d-anime",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "abema",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "disney-plus",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ディズニープラス",
+   "watchUrl": ""
+  },
+  {
+   "id": 197619,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "niconico",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA、DMM TV、dアニメストア、Hulu、J:COM STREAM、Lemino、",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA、DMM TV、dアニメストア、Hulu、J:COM STREAM、Lemino、",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA、DMM TV、dアニメストア、Hulu、J:COM STREAM、Lemino、",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA、DMM TV、dアニメストア、Hulu、J:COM STREAM、Lemino、",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA、DMM TV、dアニメストア、Hulu、J:COM STREAM、Lemino、",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "prime-video",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "milplus、Prime Video、TELASA、U-NEXT、アニメ放題、バンダイチャンネル、ふらっと動画",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "telasa",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "milplus、Prime Video、TELASA、U-NEXT、アニメ放題、バンダイチャンネル、ふらっと動画",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "u-next",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "milplus、Prime Video、TELASA、U-NEXT、アニメ放題、バンダイチャンネル、ふらっと動画",
+   "watchUrl": ""
+  },
+  {
+   "id": 199337,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "milplus、Prime Video、TELASA、U-NEXT、アニメ放題、バンダイチャンネル、ふらっと動画",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "abema",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "niconico",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 199590,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題パックプライム Prime Video TVer",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題サイト U-NEXT アニメ放題 Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "niconico",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 200578,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 203141,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 203141,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 203141,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 203141,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 203141,
+   "serviceKey": "prime-video",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 203141,
+   "serviceKey": "u-next",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Prime Video U-NEXT YouTube",
+   "watchUrl": ""
+  },
+  {
+   "id": 203141,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": "2027-02-05",
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "2月5日から金曜21時～ （4話ごとまとめて配信） バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 203141,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": "2027-04-01",
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "4月1日～ ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "disney-plus",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Disney+",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "fod",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "prime-video",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "telasa",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "niconico",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ニコニコ生放送/ ニコニコチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 207782,
+   "serviceKey": "netflix",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "全話一挙配信 （2027年6月16日(木)24時00分～） Netflix",
+   "watchUrl": ""
+  },
+  {
+   "id": 209980,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "anime-times",
+   "availability": "unknown",
+   "firstDate": "2027-01-04",
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "2027年1月4日(月)24:00 より 地上波先行配信 アニメタイムズ",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": "2027-01-09",
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "2027年1月9日(土)25:00 より 地上波同時配信 dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "u-next",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Abema TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "fod",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "BANDAI CHANNEL",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "telasa",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "niconico",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "niconico",
+   "watchUrl": ""
+  },
+  {
+   "id": 211070,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": "2027-01-04",
+   "weeklyDay": 1,
+   "weeklyTime": "22:30",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストア・ABEMAにて 地上波同時・最速配信決定！ 2027年1月4日（月）より毎週月曜22:30～",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "netflix",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "NETFLIX",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "niconico",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "milplus 見放題パックプライム Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 211258,
+   "serviceKey": "fod",
+   "availability": "rental",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "都度課金サイト ビデオマーケット FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信開始！ Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "abema",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 213498,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ニコニコチャンネル・ニコニコ生放送",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "anime-times",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "アニメタイムズ",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "d-anime",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "netflix",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV Netflix U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "abema",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "アニメ放題 ABEMA J:COM STREAM",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA バンダイチャンネル Prime Video milplus見放題パックプライム",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "fod",
+   "availability": "rental",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "販売価格：220円(税込)／話 FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "niconico",
+   "availability": "rental",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ニコニコチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 213752,
+   "serviceKey": "hulu",
+   "availability": "rental",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ビデオマーケット Hulu Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "月額見放題サービス 2027年１月９日（土）より 配信開始 NETFLIX Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Prime Video U-NEXT アニメ放題",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "d-anime",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "dアニメストア （本店）",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "netflix",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "NETFLIX",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "abema",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 213877,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ニコニコチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "1月11日(月) 26:30〜 dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "prime-video",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "LINEマンガ Prime Video U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "u-next",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "anime-times",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "アニメタイムズ",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "fod",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino FOD FODチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "niconico",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ニコニコチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 214049,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA （見放題プラン）",
+   "watchUrl": ""
+  },
+  {
+   "id": 214537,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": "2027-01-03",
+   "weeklyDay": 3,
+   "weeklyTime": "23:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストアにて、地上波先行・最速配信！ 第1話 1月3日(日)23:00～ 第2話以降 1月13日より毎週水曜日23:00～",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "abema",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino milplus Prime Video TELASA U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 214969,
+   "serviceKey": "niconico",
+   "availability": "free",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ytv MyDo! ニコニコ生放送",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "fod",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "telasa",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "prime-video",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Prime Video",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "u-next",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": ""
+  },
+  {
+   "id": 216858,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "dアニメストア",
+   "watchUrl": ""
+  },
+  {
+   "id": 215695,
+   "serviceKey": "anime-times",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "・アニメタイムズ",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 215695,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 215695,
+   "serviceKey": "d-anime",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "dアニメストア",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 215695,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 215695,
+   "serviceKey": "hulu",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 215695,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "U-NEXT",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 215695,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "d-anime",
+   "availability": "unknown",
+   "firstDate": "2027-01-11",
+   "weeklyDay": 1,
+   "weeklyTime": "26:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストア、U-NEXT、アニメ放題、Leminoにて 放送直後より先行配信！",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "u-next",
+   "availability": "unknown",
+   "firstDate": "2027-01-11",
+   "weeklyDay": 1,
+   "weeklyTime": "26:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストア、U-NEXT、アニメ放題、Leminoにて 放送直後より先行配信！",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "lemino",
+   "availability": "unknown",
+   "firstDate": "2027-01-11",
+   "weeklyDay": 1,
+   "weeklyTime": "26:00",
+   "isFastest": true,
+   "isExclusive": false,
+   "evidence": "dアニメストア、U-NEXT、アニメ放題、Leminoにて 放送直後より先行配信！",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "dmm-tv",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "DMM TV",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "abema",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ABEMA",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "anime-times",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "アニメタイムズ",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "prime-video",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Amazonプライムビデオ",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "hulu",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Hulu",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "bandai-channel",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "バンダイチャンネル",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "fod",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "FOD",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "niconico",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "ニコニコチャンネル",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
+  },
+  {
+   "id": 187303,
+   "serviceKey": "telasa",
+   "availability": "unknown",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "TELASA",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://giant-ojosama-anime.com/onair/",
+    "checkedAt": "2026-12-18"
+   }
   }
  ],
  "skip": [
   {
    "id": 171630,
-   "reason": "AniList に公式サイトの登録なし"
+   "reason": "Netflixの配信のみ確認。放送日としては未掲載"
   },
   {
    "id": 202282,
@@ -4314,22 +7115,6 @@
    "reason": "公開日の記載なし（本文は「ついに公開」のみ）"
   },
   {
-   "id": 187303,
-   "reason": "自動では本文が取れない。2026-11-12 にブラウザで確認：「2027年ついに待望のテレビアニメ化」とあるだけで、放送の月の記載なし"
-  },
-  {
-   "id": 183692,
-   "reason": "AniList の公式サイトが英語版で、本文が取れない"
-  },
-  {
-   "id": 203141,
-   "reason": "公式ページは前作（2025年4月）の案内のみ"
-  },
-  {
-   "id": 212653,
-   "reason": "公開日の記載なし。「U-NEXT にて独占配信中」は既存の File の案内"
-  },
-  {
    "id": 202846,
    "reason": "AniList に公式サイトの登録なし"
   },
@@ -4340,14 +7125,6 @@
   {
    "id": 220211,
    "reason": "AniList に公式サイトの登録なし"
-  },
-  {
-   "id": 217008,
-   "reason": "自動では本文が取れない（JavaScript で描くサイト）"
-  },
-  {
-   "id": 220004,
-   "reason": "robots.txt で自動の読み取りが禁止されている"
   },
   {
    "id": 219924,
@@ -4374,8 +7151,12 @@
    "reason": "AniList に公式サイトの登録なし"
   },
   {
-   "id": 220875,
-   "reason": "AniList に公式サイトの登録なし"
+   "id": 168102,
+   "reason": "2026年12月開始の海外配信作品。日本での冬の放送・配信は未確認"
+  },
+  {
+   "id": 122510,
+   "reason": "2026年12月開始の海外配信作品。日本での冬の放送・配信は未確認"
   }
  ],
  "songs": [
@@ -5131,7 +7912,8 @@
    "artist": "majiko × Daoko",
    "evidence": [
     "オープニングテーマがmajiko × Daoko「TWIN FLAMES」に決定！"
-   ]
+   ],
+   "url": "https://ansatsu-kizoku.jp/news/post-57"
   },
   {
    "id": 169579,
@@ -5140,14 +7922,141 @@
    "artist": "Nowlu",
    "evidence": [
     "エンディングテーマがNowlu「鏡」に決定！"
+   ],
+   "url": "https://ansatsu-kizoku.jp/news/post-57"
+  },
+  {
+   "id": 197619,
+   "role": "ed",
+   "title": "恋してる、feat.ダズビー,神山羊",
+   "artist": "MAISONdes",
+   "evidence": [
+    "エンディング",
+    "MAISONdes 「恋してる、feat.ダズビー,神山羊」"
    ]
+  },
+  {
+   "id": 207782,
+   "role": "op",
+   "title": "ヨーロレヨーエン",
+   "artist": "REIRIE",
+   "evidence": [
+    "オープニングテーマ",
+    "REIRIE「ヨーロレヨーエン」"
+   ],
+   "url": "https://odebuakujo-anime.com/news/12/"
+  },
+  {
+   "id": 207782,
+   "role": "ed",
+   "title": "シルエットレター",
+   "artist": "SERRA",
+   "evidence": [
+    "エンディングテーマ",
+    "SERRA「シルエットレター」"
+   ],
+   "url": "https://odebuakujo-anime.com/news/12/"
+  },
+  {
+   "id": 217433,
+   "role": "ed",
+   "title": "しぬくらいに",
+   "artist": "Kvi Baba",
+   "evidence": [
+    "EDテーマがKvi Babaの「しぬくらいに」に決定！"
+   ],
+   "url": "https://anime.monster-strike.com/meradeath/news/20261217_1/"
+  },
+  {
+   "id": 216858,
+   "role": "ed",
+   "title": "貯金箱みたいな♡ソング",
+   "artist": "ののちゃん(村方乃々佳)",
+   "evidence": [
+    "ED主題歌 『貯金箱みたいな♡ソング』",
+    "うた ののちゃん(村方乃々佳)"
+   ]
+  },
+  {
+   "id": 211258,
+   "role": "ed",
+   "title": "あれこれダイブ",
+   "artist": "セレスティーナ・ヴァン・ソリステア（CV:会沢紗弥）",
+   "evidence": [
+    "エンディング主題歌 「あれこれダイブ」",
+    "セレスティーナ・ヴァン・ソリステア （CV:会沢紗弥）"
+   ]
+  },
+  {
+   "id": 187303,
+   "role": "op",
+   "title": "ジャイアントヒロイン",
+   "artist": "オーイシマサヨシ",
+   "evidence": [
+    "オープニングテーマ：「ジャイアントヒロイン」／オーイシマサヨシ"
+   ]
+  },
+  {
+   "id": 187303,
+   "role": "ed",
+   "title": "ビグラブ",
+   "artist": "HoneyWorks feat. ハコニワリリィ",
+   "evidence": [
+    "エンディングテーマ：「ビグラブ」／HoneyWorks feat. ハコニワリリィ"
+   ]
+  },
+  {
+   "id": 220875,
+   "role": "ed",
+   "title": "禁忌科目",
+   "artist": "INUWASI",
+   "evidence": [
+    "【エンディングテーマ】 INUWASI 「禁忌科目」"
+   ]
+  },
+  {
+   "id": 220004,
+   "role": "theme",
+   "title": "はたらきたくない",
+   "artist": "じょせまる",
+   "evidence": [
+    "本作の主題歌が“じょせまる”による『はたらきたくない』に決定"
+   ]
+  },
+  {
+   "id": 199337,
+   "role": "op",
+   "title": "CHASE!",
+   "artist": "CHiCO with HoneyWorks",
+   "evidence": [
+    "第2期OPテーマはCHiCO with HoneyWorksの「CHASE!」"
+   ],
+   "url": "https://yaiba-pr.com/news/20261118-2.html"
+  },
+  {
+   "id": 183692,
+   "role": "theme",
+   "title": "ABSOLUTE ZERO",
+   "artist": "西川貴教 with t.komuro",
+   "evidence": [
+    "主題歌",
+    "西川貴教 with t.komuro 「ABSOLUTE ZERO」"
+   ],
+   "url": "https://gundam-official.com/seed/freedom/staffcast/"
+  },
+  {
+   "id": 183692,
+   "role": "ed",
+   "title": "夕暮れを待つノスタルジア",
+   "artist": "See-Saw",
+   "evidence": [
+    "エンディング・テーマ",
+    "See-Saw 「夕暮れを待つノスタルジア」"
+   ],
+   "url": "https://gundam-official.com/seed/freedom/staffcast/"
   }
  ],
  "songsSkip": [
-  {
-   "id": 183692,
-   "reason": "英語版の音楽ページのみ。THEME SONGは歌手（Takanori Nishikawa with t.komuro）だけで曲名なし、ENDINGはSee-Saw｢Yugure wo Matsu Nostalgia｣とローマ字表記だけ"
-  },
   {
    "id": 189121,
    "reason": "OPはAve Mujicaの4th Singleとだけ記載（タイトル未定）"
@@ -5157,20 +8066,8 @@
    "reason": "OPは星野源の書き下ろし新曲とだけ記載（曲名未発表）。EDは登録済み"
   },
   {
-   "id": 199337,
-   "reason": "第2期・第1期第2クール・第1期第1クールのタブが並び、CHiCO with HoneyWorks「CHASE!」がどの期の曲か本文で判別できない"
-  },
-  {
    "id": 206798,
    "reason": "OP『脳内妄想フルコンボ！』は曲名だけで歌手の記載なし。EDは登録済み"
-  },
-  {
-   "id": 209980,
-   "reason": "読めたのは第1期の音楽ページ（/music/1st/）だけで、2nd Seasonの曲の記載なし"
-  },
-  {
-   "id": 211258,
-   "reason": "ED「あれこれダイブ」の歌手名が2行に分かれ（セレスティーナ・／ヴァン・ソリステア（CV:会沢紗弥））、曲名と歌手を2行の根拠に収められない。OPは登録済み"
   },
   {
    "id": 217011,
@@ -5185,10 +8082,6 @@
    "reason": "フレデリック「ナンセンスナンセンス」は2026年7月開始のシリーズの新主題歌。2027年の新シリーズの曲の記載なし"
   },
   {
-   "id": 217433,
-   "reason": "EDはComing soon（OPは登録済み）"
-  },
-  {
    "id": 212653,
    "reason": "トップに EZY シリーズの OP・ED が載っているが、File 3 の曲とは書かれていない"
   },
@@ -5197,8 +8090,12 @@
    "reason": "2026-12-12：音楽ページは曲名「カラダ伝わる、秘めたヒカリ」と歌：MAO だけになり「主題歌」の文字が消えた（OP・ED・主題歌のどれか本文で確かめられない）"
   },
   {
-   "id": 216858,
-   "reason": "2026-12-15 公式サイト（animationid.com）に届かず確認できない。12/12 は ED「貯金箱みたいな♡ソング」ののちゃん(村方乃々佳)。サイトが戻ったら songs-scan して戻す"
+   "id": 217008,
+   "reason": "2026-12-18 公式 /music/ に牧野由依「PROMISE ME」と Skoop On Somebody「証」。本文が自動照合できないため掲載保留。"
+  },
+  {
+   "id": 209980,
+   "reason": "2026-12-18 公式 /music/2nd/ のOP 家入レオ「No Eden」、ED 理芽「水星」は本文を自動照合できず掲載保留。第1期の曲は使用しない。"
   }
  ]
 }

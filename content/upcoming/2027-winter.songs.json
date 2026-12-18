@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-15",
+ "checkedAt": "2026-12-18",
  "works": [
   {
    "id": 169579,
@@ -13,6 +13,12 @@
    "title": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2期",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181951-jTcWy5CUkS7L.jpg",
    "format": "TV"
+  },
+  {
+   "id": 183692,
+   "title": "機動戦士ガンダムSEED FREEDOM ZERO",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx183692-DjWG6dp2JVE6.jpg",
+   "format": "MOVIE"
   },
   {
    "id": 183960,
@@ -41,7 +47,13 @@
   {
    "id": 186822,
    "title": "気になってる人が男じゃなかった",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186822-9zsR5NtOP0yJ.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186822-B2zr3LYps5Zh.png",
+   "format": "TV"
+  },
+  {
+   "id": 187303,
+   "title": "ジャイアントお嬢様",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx187303-WjiSJzIFrNff.jpg",
    "format": "TV"
   },
   {
@@ -96,6 +108,12 @@
    "id": 198728,
    "title": "風を継ぐもの",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198728-vuqIf9HHt6s7.jpg",
+   "format": "TV"
+  },
+  {
+   "id": 199337,
+   "title": "真•侍伝 YAIBA 第二期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199337-ZGs9fsoxYT6N.jpg",
    "format": "TV"
   },
   {
@@ -159,6 +177,12 @@
    "format": "TV"
   },
   {
+   "id": 207782,
+   "title": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx207782-jmxrbTF1tLob.jpg",
+   "format": "TV"
+  },
+  {
    "id": 209221,
    "title": "異世界転生騒動記",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209221-QBpwh553rVNr.png",
@@ -209,7 +233,7 @@
   {
    "id": 213752,
    "title": "マリッジトキシン 第2期",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213752-UNsERPORVGfJ.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213752-YfDpYySkg9ZM.jpg",
    "format": "TV"
   },
   {
@@ -261,6 +285,12 @@
    "format": "TV"
   },
   {
+   "id": 216858,
+   "title": "ハルとゲン ～70歳、はじめての子育て～",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216858-NzPvwHTaYzID.png",
+   "format": "TV_SHORT"
+  },
+  {
    "id": 217433,
    "title": "メラ×デス 死神と僕の異常な恋",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-FMRlzJZ64Yzw.jpg",
@@ -279,10 +309,22 @@
    "format": "TV"
   },
   {
+   "id": 220004,
+   "title": "じょせまる",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx220004-UI3cBUzNxndy.jpg",
+   "format": "TV_SHORT"
+  },
+  {
    "id": 220422,
    "title": "モブ顔令嬢～乙女ゲー世界の悪役令嬢に転生したのにどうしてこうなった～",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx220422-82UpI3c4CIPS.jpg",
    "format": "TV"
+  },
+  {
+   "id": 220875,
+   "title": "闇芝居 十八期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx220875-Ip8ELtWlhtkT.jpg",
+   "format": "TV_SHORT"
   }
  ],
  "songs": [
@@ -313,6 +355,20 @@
    "title": "車輪",
    "artist": "Laura day romance",
    "sourceUrl": "https://spice-and-wolf.com/"
+  },
+  {
+   "id": 183692,
+   "role": "ed",
+   "title": "夕暮れを待つノスタルジア",
+   "artist": "See-Saw",
+   "sourceUrl": "https://gundam-official.com/seed/freedom/staffcast/"
+  },
+  {
+   "id": 183692,
+   "role": "theme",
+   "title": "ABSOLUTE ZERO",
+   "artist": "西川貴教 with t.komuro",
+   "sourceUrl": "https://gundam-official.com/seed/freedom/staffcast/"
   },
   {
    "id": 183960,
@@ -383,6 +439,20 @@
    "title": "NO DOUBT",
    "artist": "音羽-otoha-",
    "sourceUrl": "https://kinioto-anime.com/"
+  },
+  {
+   "id": 187303,
+   "role": "op",
+   "title": "ジャイアントヒロイン",
+   "artist": "オーイシマサヨシ",
+   "sourceUrl": "https://www.tv-tokyo.co.jp/information/202612/6005.html"
+  },
+  {
+   "id": 187303,
+   "role": "ed",
+   "title": "ビグラブ",
+   "artist": "HoneyWorks feat. ハコニワリリィ",
+   "sourceUrl": "https://www.tv-tokyo.co.jp/information/202612/6005.html"
   },
   {
    "id": 188546,
@@ -476,6 +546,13 @@
    "sourceUrl": "https://kekkaishi-ichirinka-anime.com/music/"
   },
   {
+   "id": 197619,
+   "role": "ed",
+   "title": "恋してる、feat.ダズビー,神山羊",
+   "artist": "MAISONdes",
+   "sourceUrl": "https://kekkaishi-ichirinka-anime.com/music/"
+  },
+  {
    "id": 198728,
    "role": "op",
    "title": "風を継ぐもの",
@@ -488,6 +565,13 @@
    "title": "涙の河",
    "artist": "羊文学+くるり",
    "sourceUrl": "https://kaze-tsugu.com/music/"
+  },
+  {
+   "id": 199337,
+   "role": "op",
+   "title": "CHASE!",
+   "artist": "CHiCO with HoneyWorks",
+   "sourceUrl": "https://yaiba-pr.com/news/20261118-2.html"
   },
   {
    "id": 199590,
@@ -602,6 +686,20 @@
    "sourceUrl": "https://asley-anime.com/"
   },
   {
+   "id": 207782,
+   "role": "op",
+   "title": "ヨーロレヨーエン",
+   "artist": "REIRIE",
+   "sourceUrl": "https://odebuakujo-anime.com/music/opening/"
+  },
+  {
+   "id": 207782,
+   "role": "ed",
+   "title": "シルエットレター",
+   "artist": "SERRA",
+   "sourceUrl": "https://odebuakujo-anime.com/news/12/"
+  },
+  {
    "id": 209221,
    "role": "op",
    "title": "異世界",
@@ -662,6 +760,13 @@
    "role": "op",
    "title": "世界は俺を休ませない",
    "artist": "クレイジーケンバンド",
+   "sourceUrl": "https://arafo-kenja.com/music/index.html"
+  },
+  {
+   "id": 211258,
+   "role": "ed",
+   "title": "あれこれダイブ",
+   "artist": "セレスティーナ・ヴァン・ソリステア（CV:会沢紗弥）",
    "sourceUrl": "https://arafo-kenja.com/music/index.html"
   },
   {
@@ -812,11 +917,25 @@
    "sourceUrl": "https://sss-revival.com/news/index00040000.html"
   },
   {
+   "id": 216858,
+   "role": "ed",
+   "title": "貯金箱みたいな♡ソング",
+   "artist": "ののちゃん(村方乃々佳)",
+   "sourceUrl": "https://animationid.com/haruandgen/"
+  },
+  {
    "id": 217433,
    "role": "op",
    "title": "Zer0 Grav1ty",
    "artist": "Midnight Grand Orchestra",
    "sourceUrl": "https://anime.monster-strike.com/meradeath/music/"
+  },
+  {
+   "id": 217433,
+   "role": "ed",
+   "title": "しぬくらいに",
+   "artist": "Kvi Baba",
+   "sourceUrl": "https://anime.monster-strike.com/meradeath/"
   },
   {
    "id": 219621,
@@ -840,11 +959,25 @@
    "sourceUrl": "https://isekai-douraku.aniplex.co.jp/"
   },
   {
+   "id": 220004,
+   "role": "theme",
+   "title": "はたらきたくない",
+   "artist": "じょせまる",
+   "sourceUrl": "https://post.tv-asahi.co.jp/post-914284/"
+  },
+  {
    "id": 220422,
    "role": "theme",
    "title": "魔訶不思議でございます。～mob 2nd",
    "artist": "柏木ひなた",
    "sourceUrl": "https://mobugao-reijo.aniplex.co.jp/"
+  },
+  {
+   "id": 220875,
+   "role": "ed",
+   "title": "禁忌科目",
+   "artist": "INUWASI",
+   "sourceUrl": "https://www.tv-tokyo.co.jp/information/202612/5978.html"
   }
  ]
 }

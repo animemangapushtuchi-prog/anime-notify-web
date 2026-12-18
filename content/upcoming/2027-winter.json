@@ -1,27 +1,7 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-15",
+ "checkedAt": "2026-12-18",
  "works": [
-  {
-   "id": 169579,
-   "title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169579-KxMH0iq7jlPr.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://ansatsu-kizoku.jp/"
-  },
-  {
-   "id": 215695,
-   "title": "こまどり モフモフパレード",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx215695-yMA5eRI5lz9f.png",
-   "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
-   "tv": "テレ東系列6局ネット",
-   "sourceUrl": "https://mofmofparade.bn-ent.net/news-detail/?id=9qb29c9lif9d"
-  },
   {
    "id": 216404,
    "title": "アオハル・ワンスモア",
@@ -143,6 +123,16 @@
    "sourceUrl": "https://animationid.com/haruandgen/"
   },
   {
+   "id": 217008,
+   "title": "新 美味しんぼ",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217008-F5nigq5dj2hI.png",
+   "kind": "tv",
+   "start": "2027-01-04",
+   "slot": "毎週月曜 26:00〜",
+   "tv": "テレビ東京・BS朝日",
+   "sourceUrl": "https://shin-oishinbo-anime.com/onair/"
+  },
+  {
    "id": 188892,
    "title": "黒岩メダカに私の可愛いが通じない 第2期",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188892-Ri32v0CZDL3z.png",
@@ -175,7 +165,7 @@
   {
    "id": 213752,
    "title": "マリッジトキシン 第2期",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213752-UNsERPORVGfJ.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213752-YfDpYySkg9ZM.jpg",
    "kind": "tv",
    "start": "2027-01-05",
    "slot": "毎週火曜 23:00〜",
@@ -209,7 +199,7 @@
    "kind": "tv",
    "start": "2027-01-06",
    "slot": "毎週水曜 23:00〜",
-   "tv": "TOKYO MXほか",
+   "tv": "TOKYO MXほか全12局",
    "sourceUrl": "https://kekkaishi-ichirinka-anime.com/onair/"
   },
   {
@@ -335,7 +325,7 @@
   {
    "id": 186822,
    "title": "気になってる人が男じゃなかった",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186822-9zsR5NtOP0yJ.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186822-B2zr3LYps5Zh.png",
    "kind": "tv",
    "start": "2027-01-08",
    "slot": "毎週金曜 23:00〜",
@@ -345,11 +335,11 @@
   {
    "id": 189121,
    "title": "BanG Dream! MyGO!!!!! // Ave Mujica",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189121-m3EHJ33Y8jgT.png",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189121-crIK004K2ZA0.png",
    "kind": "tv",
    "start": "2027-01-08",
-   "slot": "毎週金曜 23:30〜",
-   "tv": "全国同時放送",
+   "slot": "初回 24:15〜、第2話から毎週金曜 23:30〜",
+   "tv": "日本テレビ系全国30局",
    "sourceUrl": "https://anime.bang-dream.com/mygo-avemujica/onair/"
   },
   {
@@ -429,8 +419,8 @@
    "kind": "tv",
    "start": "2027-01-09",
    "slot": "毎週土曜 17:30〜",
-   "tv": "",
-   "sourceUrl": "https://www.yaiba-pr.com/"
+   "tv": "読売テレビ・日本テレビ系全国ネット",
+   "sourceUrl": "https://www.yaiba-pr.com/onair/index.html"
   },
   {
    "id": 204747,
@@ -528,8 +518,8 @@
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214537-iwCVAJaviFw2.png",
    "kind": "tv",
    "start": "2027-01-09",
-   "slot": "",
-   "tv": "BS日テレ",
+   "slot": "毎週土曜 8:00〜",
+   "tv": "テレビ愛知・テレ東系列6局ネットほか",
    "sourceUrl": "https://anime.cf-vanguard.com/veillift/onair/"
   },
   {
@@ -613,6 +603,16 @@
    "sourceUrl": "https://www.shinnoseijo-anime.com/onair/"
   },
   {
+   "id": 215695,
+   "title": "こまどり モフモフパレード",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx215695-yMA5eRI5lz9f.png",
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 7:00〜",
+   "tv": "テレ東系列6局ネット「アニもり！」内",
+   "sourceUrl": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro"
+  },
+  {
    "id": 217070,
    "title": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第二幕",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217070-Muh7Kjw4RQsi.jpg",
@@ -631,6 +631,36 @@
    "slot": "毎週日曜 7:00〜",
    "tv": "テレ東系列6局ネット（アニもり！内）",
    "sourceUrl": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/onair/"
+  },
+  {
+   "id": 220004,
+   "title": "じょせまる",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx220004-UI3cBUzNxndy.jpg",
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "毎週日曜 10:00〜",
+   "tv": "テレビ朝日「PicoAniTime」内",
+   "sourceUrl": "https://post.tv-asahi.co.jp/post-914284/"
+  },
+  {
+   "id": 220875,
+   "title": "闇芝居 十八期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx220875-Ip8ELtWlhtkT.jpg",
+   "kind": "tv",
+   "start": "2027-01-10",
+   "slot": "日曜深夜",
+   "tv": "テレ東",
+   "sourceUrl": "https://www.tv-tokyo.co.jp/information/202612/5978.html"
+  },
+  {
+   "id": 187303,
+   "title": "ジャイアントお嬢様",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx187303-WjiSJzIFrNff.jpg",
+   "kind": "tv",
+   "start": "2027-01-11",
+   "slot": "毎週月曜 25:30〜",
+   "tv": "テレ東・BS日テレほか",
+   "sourceUrl": "https://www.tv-tokyo.co.jp/information/202612/6005.html"
   },
   {
    "id": 214969,
@@ -653,6 +683,16 @@
    "sourceUrl": "https://www.iseleve.com/onair/2nd/"
   },
   {
+   "id": 169579,
+   "title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169579-KxMH0iq7jlPr.png",
+   "kind": "tv",
+   "start": "2027-01-13",
+   "slot": "毎週水曜 22:30〜（AT-X）",
+   "tv": "AT-X・TOKYO MXほか",
+   "sourceUrl": "https://ansatsu-kizoku.jp/onair/"
+  },
+  {
    "id": 181951,
    "title": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2期",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181951-jTcWy5CUkS7L.jpg",
@@ -661,6 +701,26 @@
    "slot": "毎週水曜 24:00〜",
    "tv": "テレ東ほか",
    "sourceUrl": "https://spice-and-wolf.com/"
+  },
+  {
+   "id": 203141,
+   "title": "えぶりでいホスト (続編)",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx203141-O5BLSDhZTAHR.png",
+   "kind": "tv",
+   "start": "2027-01-13",
+   "slot": "毎週水曜 24:26〜",
+   "tv": "テレ東ほか",
+   "sourceUrl": "https://www.tv-tokyo.co.jp/anime/everydayhost/"
+  },
+  {
+   "id": 183692,
+   "title": "機動戦士ガンダムSEED FREEDOM ZERO",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx183692-DjWG6dp2JVE6.jpg",
+   "kind": "movie",
+   "start": "2027-01-15",
+   "slot": "",
+   "tv": "劇場公開",
+   "sourceUrl": "https://gundam-official.com/series/seed-freedom-zero"
   },
   {
    "id": 204363,
@@ -693,6 +753,16 @@
    "sourceUrl": "https://poleprincess.jp/news/detail.php?id=1136364"
   },
   {
+   "id": 186603,
+   "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 最終章",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186603-k8UXYXV2a5CU.jpg",
+   "kind": "movie",
+   "start": "2027-02-05",
+   "slot": "",
+   "tv": "劇場公開",
+   "sourceUrl": "https://www.lovelive-anime.jp/nijigasaki/movie/detail.php?p=01_6704"
+  },
+  {
    "id": 194213,
    "title": "ghost／夜の果て",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx194213-MZDr0UcflB0Y.jpg",
@@ -711,6 +781,26 @@
    "slot": "",
    "tv": "劇場公開",
    "sourceUrl": "https://medalist-pr.com/"
+  },
+  {
+   "id": 212653,
+   "title": "機動警察パトレイバー EZY File 3",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212653-eRPfWpO72vzm.jpg",
+   "kind": "movie",
+   "start": "2027-03-05",
+   "slot": "",
+   "tv": "劇場公開",
+   "sourceUrl": "https://ezy.patlabor.tokyo/news/443/"
+  },
+  {
+   "id": 210309,
+   "title": "CHERRY AND VIRGIN",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx210309-Wpu4ENxifjA2.jpg",
+   "kind": "movie",
+   "start": "2027-03-19",
+   "slot": "",
+   "tv": "劇場公開",
+   "sourceUrl": "https://www.toei-video.co.jp/cherryandvirgin/"
   },
   {
    "id": 190244,
