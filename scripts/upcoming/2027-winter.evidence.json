@@ -8261,6 +8261,62 @@
     "第2クール エンディングテーマ",
     "五鳥 蓮「炎舞」"
    ]
+  },
+  {
+   "id": 209980,
+   "role": "op",
+   "title": "No Eden",
+   "artist": "家入レオ",
+   "evidence": [
+    "OP THEME",
+    "No Eden 家入レオ"
+   ],
+   "manual": {
+    "url": "https://www.iseleve.com/music/2nd/",
+    "checkedAt": "2026-12-21"
+   }
+  },
+  {
+   "id": 209980,
+   "role": "ed",
+   "title": "水星",
+   "artist": "理芽",
+   "evidence": [
+    "ED THEME",
+    "水星 理芽"
+   ],
+   "manual": {
+    "url": "https://www.iseleve.com/music/2nd/",
+    "checkedAt": "2026-12-21"
+   }
+  },
+  {
+   "id": 217008,
+   "role": "op",
+   "title": "PROMISE ME",
+   "artist": "牧野由依",
+   "evidence": [
+    "オープニング主題歌",
+    "牧野由依「PROMISE ME」"
+   ],
+   "manual": {
+    "url": "https://shin-oishinbo-anime.com/music/",
+    "checkedAt": "2026-12-21"
+   }
+  },
+  {
+   "id": 217008,
+   "role": "ed",
+   "title": "証",
+   "artist": "Skoop On Somebody",
+   "evidence": [
+    "エンディング主題歌",
+    "Skoop On Somebody 「証」"
+   ],
+   "manual": {
+    "url": "https://shin-oishinbo-anime.com/music/",
+    "checkedAt": "2026-12-21"
+   }
   }
  ],
  "songsSkip": [
@@ -8291,14 +8347,6 @@
   {
    "id": 219618,
    "reason": "2026-12-12：音楽ページは曲名「カラダ伝わる、秘めたヒカリ」と歌：MAO だけになり「主題歌」の文字が消えた（OP・ED・主題歌のどれか本文で確かめられない）"
-  },
-  {
-   "id": 217008,
-   "reason": "2026-12-21 公式 /music/ に牧野由依「PROMISE ME」と Skoop On Somebody「証」。本文が自動照合できないため掲載保留。"
-  },
-  {
-   "id": 209980,
-   "reason": "2026-12-21 公式 /music/2nd/ のOP 家入レオ「No Eden」、ED 理芽「水星」は本文を自動照合できず掲載保留。第1期の曲は使用しない。"
   }
  ]
 }

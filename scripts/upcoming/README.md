@@ -32,6 +32,7 @@ node scripts/upcoming/songs-build.mjs  # 曲名と歌手が根拠の文にある
 ```
 
 - songs の行：`{ "id", "role": "op|ed|theme", "title", "artist", "evidence": ["公式の文（1〜2行）"] }`。曲名と歌手が両方 evidence に入っていること
+- 公式サイトの本文を自動で読めないときは、ブラウザで対象の期と曲の種類・曲名・歌手を確認し、曲ごとに根拠の短い文と `"manual": { "url": "https://example.com/music/", "checkedAt": "2026-12-21" }` を記録する。URL は AniList の公式サイトまたは放送予定の出典と同じホストのページ、確認日は実際に見た日（日本時間）。30日を過ぎたら次の書き出しが止まるので、再確認する。追加済みの作品は songsSkip から外す。
 - 続編はこの期の曲と分かるものだけ。歌手だけ・曲名だけの発表は入れない（songsSkip に理由）。歌詞は扱わない
 
 ## 台帳（2027-winter.evidence.json）の書き方
