@@ -1,11 +1,17 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-18",
+ "checkedAt": "2026-12-21",
  "works": [
   {
    "id": 169579,
    "title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169579-KxMH0iq7jlPr.png",
+   "format": "TV"
+  },
+  {
+   "id": 177704,
+   "title": "マッシュル-MASHLE- 三魔対争神覚者最終試験編",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177704-f2TBC7j9d7ug.png",
    "format": "TV"
   },
   {
@@ -101,7 +107,7 @@
   {
    "id": 197619,
    "title": "結界師の一輪華",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx197619-EZYu0cg8NADa.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx197619-MS9mvIPyFC0j.png",
    "format": "TV"
   },
   {
@@ -219,6 +225,12 @@
    "format": "TV"
   },
   {
+   "id": 213360,
+   "title": "あかね噺 第2期",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213360-xNEWCLeQkXkI.jpg",
+   "format": "TV"
+  },
+  {
    "id": 213497,
    "title": "すだちの魔王城",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213497-bi5uWSWWtGmH.jpg",
@@ -291,6 +303,12 @@
    "format": "TV_SHORT"
   },
   {
+   "id": 217070,
+   "title": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第二幕",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217070-Muh7Kjw4RQsi.jpg",
+   "format": "TV"
+  },
+  {
    "id": 217433,
    "title": "メラ×デス 死神と僕の異常な恋",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-FMRlzJZ64Yzw.jpg",
@@ -341,6 +359,20 @@
    "title": "鏡",
    "artist": "Nowlu",
    "sourceUrl": "https://ansatsu-kizoku.jp/news/post-57"
+  },
+  {
+   "id": 177704,
+   "role": "op",
+   "title": "I'm not the Villain",
+   "artist": "HANA",
+   "sourceUrl": "https://mashle.pw/"
+  },
+  {
+   "id": 177704,
+   "role": "ed",
+   "title": "Gu-Pan",
+   "artist": "ピラフ星人",
+   "sourceUrl": "https://mashle.pw/"
   },
   {
    "id": 181951,
@@ -784,6 +816,20 @@
    "sourceUrl": "https://dengeki-daisy.com/news/?article_id=71802"
   },
   {
+   "id": 213360,
+   "role": "op",
+   "title": "魅せられてしまった",
+   "artist": "SUPER BEAVER",
+   "sourceUrl": "https://akane-banashi.com/news/?id=71954"
+  },
+  {
+   "id": 213360,
+   "role": "ed",
+   "title": "ひとに",
+   "artist": "SUPER BEAVER",
+   "sourceUrl": "https://akane-banashi.com/news/?id=71954"
+  },
+  {
    "id": 213497,
    "role": "op",
    "title": "青春曜日",
@@ -922,6 +968,20 @@
    "title": "貯金箱みたいな♡ソング",
    "artist": "ののちゃん(村方乃々佳)",
    "sourceUrl": "https://animationid.com/haruandgen/"
+  },
+  {
+   "id": 217070,
+   "role": "op",
+   "title": "My SiStar",
+   "artist": "yama",
+   "sourceUrl": "https://futsutsuka.net/"
+  },
+  {
+   "id": 217070,
+   "role": "ed",
+   "title": "炎舞",
+   "artist": "五鳥 蓮",
+   "sourceUrl": "https://futsutsuka.net/music/ending_2nd.html"
   },
   {
    "id": 217433,

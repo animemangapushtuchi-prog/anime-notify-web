@@ -445,7 +445,7 @@
    "evidence": "2027年1月10日（日）より毎週日曜あさ7時～",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -483,10 +483,10 @@
   {
    "id": 216404,
    "kind": "tv",
-   "start": "2027-01",
-   "slot": "",
+   "start": "2027-01-07",
+   "slot": "毎週木曜 26:00〜",
    "tv": "テレビ東京",
-   "evidence": "2027年1月よりテレビ東京にて放送開始"
+   "evidence": "2027年1月7日より、 テレ東にて毎週木曜26:00～放送開始！"
   },
   {
    "id": 173334,
@@ -719,38 +719,41 @@
   {
    "id": 177704,
    "serviceKey": "abema",
-   "availability": "unknown",
-   "firstDate": null,
-   "weeklyDay": null,
-   "weeklyTime": null,
-   "isFastest": false,
+   "availability": "included",
+   "firstDate": "2027-01-09",
+   "weeklyDay": 6,
+   "weeklyTime": "24:00",
+   "isFastest": true,
    "isExclusive": false,
-   "evidence": "ABEMA・dアニメストアほか各配信プラットフォームにて順次配信開始",
-   "watchUrl": ""
+   "evidence": "ABEMA・ｄアニメ・Huluにて1月9日（土）より毎週土曜24:00～地上波同時・最速配信",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
   },
   {
    "id": 177704,
    "serviceKey": "d-anime",
-   "availability": "unknown",
-   "firstDate": null,
-   "weeklyDay": null,
-   "weeklyTime": null,
-   "isFastest": false,
+   "availability": "included",
+   "firstDate": "2027-01-09",
+   "weeklyDay": 6,
+   "weeklyTime": "24:00",
+   "isFastest": true,
    "isExclusive": false,
-   "evidence": "ABEMA・dアニメストアほか各配信プラットフォームにて順次配信開始",
-   "watchUrl": ""
+   "evidence": "ABEMA・ｄアニメ・Huluにて1月9日（土）より毎週土曜24:00～地上波同時・最速配信",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
   },
   {
    "id": 177704,
    "serviceKey": "hulu",
-   "availability": "unknown",
-   "firstDate": null,
-   "weeklyDay": null,
-   "weeklyTime": null,
-   "isFastest": false,
+   "availability": "included",
+   "firstDate": "2027-01-09",
+   "weeklyDay": 6,
+   "weeklyTime": "24:00",
+   "isFastest": true,
    "isExclusive": false,
-   "evidence": "ABEMA・dアニメストア・Huluほか各配信プラットフォームにて順次配信開始",
-   "watchUrl": ""
+   "evidence": "ABEMA・ｄアニメ・Huluにて1月9日（土）より毎週土曜24:00～地上波同時・最速配信",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
   },
   {
    "id": 196333,
@@ -3391,7 +3394,7 @@
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "ABEMA",
+   "evidence": "1月10日（日）毎週日曜24時30分から順次配信 DMM TV ABEMA",
    "watchUrl": ""
   },
   {
@@ -6805,7 +6808,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6821,7 +6824,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6837,7 +6840,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6853,7 +6856,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6869,7 +6872,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6885,7 +6888,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6901,7 +6904,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6917,7 +6920,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6933,7 +6936,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6949,7 +6952,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6965,7 +6968,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6981,7 +6984,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -6997,7 +7000,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -7013,7 +7016,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -7029,7 +7032,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -7045,7 +7048,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -7061,7 +7064,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -7077,7 +7080,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
   },
   {
@@ -7093,8 +7096,151 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-18"
+    "checkedAt": "2026-12-21"
    }
+  },
+  {
+   "id": 177704,
+   "serviceKey": "u-next",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信 1月12日(火)12:00以降順次より配信開始 U-NEXT",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "prime-video",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信 1月12日(火)12:00以降順次より配信開始 U-NEXT アニメ放題 Prime Video",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "dmm-tv",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信 1月12日(火)12:00以降順次より配信開始 U-NEXT アニメ放題 Prime Video DMM TV",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "bandai-channel",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信 1月12日(火)12:00以降順次より配信開始 U-NEXT アニメ放題 Prime Video DMM TV バンダイチャンネル",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "fod",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信 1月12日(火)12:00以降順次より配信開始 U-NEXT アニメ放題 Prime Video DMM TV バンダイチャンネル FOD",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "telasa",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "見放題配信 1月12日(火)12:00以降順次より配信開始 U-NEXT アニメ放題 Prime Video DMM TV バンダイチャンネル FOD TELASA",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "lemino",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "niconico",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino ニコニコ",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "anime-times",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino ニコニコ アニメタイムズ",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "disney-plus",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino ニコニコ アニメタイムズ ディズニープラス",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
+  },
+  {
+   "id": 177704,
+   "serviceKey": "netflix",
+   "availability": "included",
+   "firstDate": null,
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "evidence": "Lemino ニコニコ アニメタイムズ ディズニープラス Netflix",
+   "watchUrl": "",
+   "url": "https://mashle.pw/onair/"
   }
  ],
  "skip": [
@@ -7157,6 +7303,10 @@
   {
    "id": 122510,
    "reason": "2026年12月開始の海外配信作品。日本での冬の放送・配信は未確認"
+  },
+  {
+   "id": 214872,
+   "reason": "AniListに公式サイトの登録がなく、日本での放送・配信時期を確認できないため"
   }
  ],
  "songs": [
@@ -7487,7 +7637,8 @@
    "evidence": [
     "オープニングテーマは Gero の新曲！",
     "『アングラ』"
-   ]
+   ],
+   "url": "https://www.nhk-character.com/chara/irumafia/news/146/"
   },
   {
    "id": 207251,
@@ -8054,6 +8205,62 @@
     "See-Saw 「夕暮れを待つノスタルジア」"
    ],
    "url": "https://gundam-official.com/seed/freedom/staffcast/"
+  },
+  {
+   "id": 177704,
+   "role": "op",
+   "title": "I'm not the Villain",
+   "artist": "HANA",
+   "evidence": [
+    "オープニングテーマはHANAの「I'm not the Villain」に決定！"
+   ]
+  },
+  {
+   "id": 177704,
+   "role": "ed",
+   "title": "Gu-Pan",
+   "artist": "ピラフ星人",
+   "evidence": [
+    "エンディングテーマはピラフ星人の「Gu-Pan」に決定！"
+   ]
+  },
+  {
+   "id": 213360,
+   "role": "op",
+   "title": "魅せられてしまった",
+   "artist": "SUPER BEAVER",
+   "evidence": [
+    "オープニング主題歌：SUPER BEAVER 「魅せられてしまった」"
+   ]
+  },
+  {
+   "id": 213360,
+   "role": "ed",
+   "title": "ひとに",
+   "artist": "SUPER BEAVER",
+   "evidence": [
+    "エンディング主題歌：SUPER BEAVER 「ひとに」"
+   ]
+  },
+  {
+   "id": 217070,
+   "role": "op",
+   "title": "My SiStar",
+   "artist": "yama",
+   "evidence": [
+    "第2クール オープニングテーマ",
+    "yama「My SiStar」"
+   ]
+  },
+  {
+   "id": 217070,
+   "role": "ed",
+   "title": "炎舞",
+   "artist": "五鳥 蓮",
+   "evidence": [
+    "第2クール エンディングテーマ",
+    "五鳥 蓮「炎舞」"
+   ]
   }
  ],
  "songsSkip": [
@@ -8074,10 +8281,6 @@
    "reason": "第1期・第2期の見出しが並ぶが、どの曲・歌手が第2期のものか本文で判別できない"
   },
   {
-   "id": 217070,
-   "reason": "milet「Sunny」・ロクデナシ「ホウキボシ」の記載はあるが、第二幕の曲とは書かれていない（第一幕と同じか不明）"
-  },
-  {
    "id": 217129,
    "reason": "フレデリック「ナンセンスナンセンス」は2026年7月開始のシリーズの新主題歌。2027年の新シリーズの曲の記載なし"
   },
@@ -8091,11 +8294,11 @@
   },
   {
    "id": 217008,
-   "reason": "2026-12-18 公式 /music/ に牧野由依「PROMISE ME」と Skoop On Somebody「証」。本文が自動照合できないため掲載保留。"
+   "reason": "2026-12-21 公式 /music/ に牧野由依「PROMISE ME」と Skoop On Somebody「証」。本文が自動照合できないため掲載保留。"
   },
   {
    "id": 209980,
-   "reason": "2026-12-18 公式 /music/2nd/ のOP 家入レオ「No Eden」、ED 理芽「水星」は本文を自動照合できず掲載保留。第1期の曲は使用しない。"
+   "reason": "2026-12-21 公式 /music/2nd/ のOP 家入レオ「No Eden」、ED 理芽「水星」は本文を自動照合できず掲載保留。第1期の曲は使用しない。"
   }
  ]
 }
