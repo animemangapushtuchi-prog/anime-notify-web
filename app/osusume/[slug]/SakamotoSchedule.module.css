@@ -1,0 +1,107 @@
+.guide {
+  --gold: #ffca74;
+  --rule: #404958;
+  --muted: #c0c7d4;
+  --ice: #87dfef;
+  margin-top: 18px;
+  color: #f3f4f8;
+}
+.guide h1 {
+  font-size: clamp(21px, 3vw, 30px);
+  font-weight: 900;
+  line-height: 1.4;
+  text-wrap: pretty;
+  line-break: strict;
+}
+.subtitle { display: inline-block; }
+.layout, .seasons, .months { display: grid; gap: 16px; }
+.layout { margin-top: 20px; }
+.seasons { align-content: stretch; }
+.first, .second, .calendar {
+  border-radius: 20px;
+  padding: 22px;
+  background: #1c2432;
+  border: 1px solid var(--rule);
+  min-width: 0;
+}
+.first {
+  --accent: var(--gold);
+  background: linear-gradient(120deg, #30281f, #191e29 80%);
+  border-color: #826340;
+}
+.second {
+  --accent: var(--ice);
+  background: linear-gradient(120deg, #153440, #191e29 85%);
+  border-color: #356270;
+}
+.identity { display: flex; align-items: center; gap: 22px; }
+.identity img { width: 28%; height: auto; border-radius: 9px; flex: none; }
+.second img { width: 20%; }
+.guide h2 { font-size: 17px; font-weight: 800; line-height: 1.4; }
+.identity h2 span {
+  display: inline-block;
+  background: var(--accent);
+  color: #10151f;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 900;
+  margin-right: 5px;
+}
+.headline, .deadline, .premiere { font-weight: 900; line-height: 1.24; margin-top: 7px; }
+.headline { font-size: 36px; }
+.until { margin-top: 14px; color: var(--gold); font-size: 14px; font-weight: 700; }
+.deadline { margin-top: 0; font-size: 42px; color: var(--gold); display: block; }
+.deadline small { font-size: 60%; }
+.deadline strong { font-size: 24px; display: block; }
+.range { margin-top: 16px; font-weight: 700; font-size: 17px; }
+.range time { color: var(--gold); }
+.tip { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.guide b { color: var(--accent, var(--gold)); }
+.premiere { font-size: 23px; margin-bottom: 8px; }
+.second .identity p:not(.premiere) { font-size: 16px; }
+.calendar { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.calendar h2 { font-size: 20px; }
+.calendar p { font-size: 14px; }
+.calendar i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; background: var(--gold); }
+.calendar i + i { margin-left: 12px; background: var(--ice); }
+.month { width: 100%; table-layout: fixed; border-spacing: 0 3px; border-collapse: separate; text-align: center; }
+.month caption { text-align: left; font-size: 14px; font-weight: bold; border-top: 1px solid var(--rule); padding-top: 8px; }
+.month caption b { font-size: 19px; color: inherit; }
+.month th { font-size: 12px; color: var(--muted); }
+.month th:first-child { color: #ffa6a6; }
+.month th:last-child { color: #a6ccff; }
+.month td { color: #abb5c8; font-size: 15px; height: 30px; }
+.month .free { font-weight: 800; background: #54432c; color: #ffdf9e; }
+.month .start, .month .end { font-weight: 900; color: #10151f; background: var(--gold); border-radius: 7px; }
+.month .end { background: var(--ice); box-shadow: inset 0 0 0 2px var(--gold); }
+.month .free:first-child { border-radius: 7px 0 0 7px; }
+.month .free:last-child { border-radius: 0 7px 7px 0; }
+.note { color: var(--muted); }
+.updated { margin-top: 10px; font-size: 12px; text-align: right; color: var(--muted); }
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: 1.55fr 1fr; gap: 22px; }
+  .seasons { grid-template-rows: auto 1fr; }
+  .second { display: flex; flex-direction: column; justify-content: center; }
+}
+@media (min-width: 590px) and (max-width: 1023px) {
+  .months { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (max-width: 589px) {
+  .first, .second, .calendar { padding: 15px; border-radius: 16px; }
+  .layout, .seasons { gap: 12px; }
+  .identity { gap: 12px; }
+  .identity img { width: 32%; }
+  .second img { width: 23%; }
+  .guide h2 { font-size: 14px; }
+  .identity h2 span { padding: 3px 7px; margin-right: 2px; }
+  .headline { font-size: clamp(22px, 6.7vw, 30px); }
+  .until { margin-top: 10px; font-size: 12px; }
+  .deadline { font-size: clamp(25px, 7.8vw, 34px); }
+  .deadline strong { font-size: clamp(17px, 5vw, 22px); }
+  .range { font-size: 15px; }
+  .range time { display: block; font-size: clamp(13px, 4.15vw, 19px); }
+  .tip { font-size: 14px; }
+  .premiere { font-size: clamp(15px, 4.45vw, 20px); }
+  .second .identity p:not(.premiere) { font-size: 13px; }
+  .calendar h2 { font-size: 18px; }
+}

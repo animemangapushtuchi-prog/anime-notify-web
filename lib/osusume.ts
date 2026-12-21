@@ -62,6 +62,7 @@ export function tocOf(o: Osusume): { id: string; text: string }[] {
 
 // カード/ヒーローのサムネイル指定（画像が無い記事でも主題が伝わるようにする）
 export type OsusumeThumbSpec = {
+  covers?: [string, string]; // 第1期・第2期の順で掲載する表紙のURL
   label: string; // 主題（大きく出す）
   sub?: string; // 補助テキスト
   stat?: string; // 数字などの要点

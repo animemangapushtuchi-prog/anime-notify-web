@@ -59,6 +59,18 @@ export default async function OsusumeListPage() {
                   {o.heroImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={o.heroImage} alt="" className={big ? "h-56 w-full object-cover lg:h-auto lg:w-3/5" : "h-36 w-full object-cover"} />
+                  ) : o.thumb?.covers ? (
+                    <div className={`flex items-center justify-center gap-4 bg-night p-3 ${big ? "h-56 lg:h-auto lg:w-3/5" : "h-36"}`}>
+                      {o.thumb.covers.map((cover, index) => (
+                        <div key={cover} className="relative flex h-full min-w-0 items-center justify-center">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={cover} alt="" className="h-full max-h-64 rounded-lg object-contain" />
+                          <span className={`absolute bottom-1 rounded px-2 py-0.5 text-xs font-bold text-night ${index ? "bg-[#87dfef]" : "bg-amber-ink"}`}>
+                            第{index + 1}期
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     <OsusumeThumb
                       spec={o.thumb ?? { label: o.title.slice(0, 12) }}

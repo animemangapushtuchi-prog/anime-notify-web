@@ -1,7 +1,6 @@
 {
   "title": "『サカモトデイズ』1期はABEMAでいつまで無料？ 2期のNetflix先行は何話から？",
   "description": "アニメ『SAKAMOTO DAYS』第1期の全22話がABEMAで無料になる期間と、第2期のテレビ・Netflix・ABEMAの開始時刻を紹介。1日1話、2話、3話で初回に間に合う日も逆算しました。",
-  "intro": "『SAKAMOTO DAYS』第1期は、ABEMAで2026年12月22日（火）午前0時30分から2027年1月19日（火）午前0時30分まで、全22話を無料で視聴できます。\n\nNetflixでは、第2期の第1話をテレ東系列と同時に配信します。テレビより1話先に見られるのは第2話からです。",
   "updatedAt": "2026-12-21",
   "tags": [
     "2027年冬",
@@ -10,9 +9,13 @@
   ],
   "thumb": {
     "label": "サカモトデイズ",
-    "sub": "第1期の無料配信はいつまで？",
-    "stat": "全22話",
-    "color": "#193643"
+    "sub": "第1期 ｜ ABEMA",
+    "stat": "全22話無料",
+    "color": "#193643",
+    "covers": [
+      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177709-e5Qx6RlsBgD5.png",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204363-MtBgHE8uhEpJ.jpg"
+    ]
   },
   "body": [
     {

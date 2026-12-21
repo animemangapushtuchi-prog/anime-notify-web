@@ -6,6 +6,7 @@ import { getOsusume, listOsusumeSlugs, listOsusume, articleWorkIds, tocOf, type 
 import Mascot from "@/components/Mascot";
 import { fetchWorkBriefs, type WorkBrief } from "@/lib/anilist";
 import OsusumeThumb from "@/components/OsusumeThumb";
+import SakamotoSchedule from "./SakamotoSchedule";
 
 export const revalidate = 3600;
 
@@ -192,27 +193,33 @@ export default async function OsusumeDetail({
       </nav>
 
       {/* ヒーロー：絵（サムネ）を大きく、その下に夜色の見出し */}
-      <section className="mt-4 overflow-hidden rounded-[28px] bg-night text-white shadow-[0_30px_80px_-40px_rgba(21,17,42,0.9)]">
-        {o.heroImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={o.heroImage} alt="" className="h-48 w-full object-cover lg:h-72" />
-        ) : o.thumb ? (
-          <OsusumeThumb
-            spec={o.thumb}
-            images={(o.thumb.workIds ?? []).map((id) => covers[id]).filter(Boolean)}
-            className="h-48 w-full lg:h-72"
-            size="lg"
-          />
-        ) : null}
-        <div className="relative px-6 pb-8 pt-7 lg:px-12 lg:pb-11 lg:pt-9">
-          <div aria-hidden="true" className="starfield absolute inset-0 opacity-50" />
-          <p className="num relative text-[11px] font-bold uppercase tracking-[0.22em] text-bell">Feature</p>
-          <h1 className="relative mt-2 max-w-4xl text-[24px] font-black leading-[1.35] lg:text-[36px]">{o.title}</h1>
-          {o.updatedAt && <p className="relative mt-3 text-xs text-white/65">更新 <span className="num">{o.updatedAt}</span></p>}
-          {o.intro && <p className="relative mt-4 max-w-3xl whitespace-pre-line text-[14px] leading-[1.95] text-white/80">{o.intro}</p>}
+      {slug === "sakamoto-days-abema-netflix" ? (
+        <SakamotoSchedule article={o}>
           {o.links && <ArticleLinks links={o.links} buttons />}
-        </div>
-      </section>
+        </SakamotoSchedule>
+      ) : (
+        <section className="mt-4 overflow-hidden rounded-[28px] bg-night text-white shadow-[0_30px_80px_-40px_rgba(21,17,42,0.9)]">
+          {o.heroImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={o.heroImage} alt="" className="h-48 w-full object-cover lg:h-72" />
+          ) : o.thumb ? (
+            <OsusumeThumb
+              spec={o.thumb}
+              images={(o.thumb.workIds ?? []).map((id) => covers[id]).filter(Boolean)}
+              className="h-48 w-full lg:h-72"
+              size="lg"
+            />
+          ) : null}
+          <div className="relative px-6 pb-8 pt-7 lg:px-12 lg:pb-11 lg:pt-9">
+            <div aria-hidden="true" className="starfield absolute inset-0 opacity-50" />
+            <p className="num relative text-[11px] font-bold uppercase tracking-[0.22em] text-bell">Feature</p>
+            <h1 className="relative mt-2 max-w-4xl text-[24px] font-black leading-[1.35] lg:text-[36px]">{o.title}</h1>
+            {o.updatedAt && <p className="relative mt-3 text-xs text-white/65">更新 <span className="num">{o.updatedAt}</span></p>}
+            {o.intro && <p className="relative mt-4 max-w-3xl whitespace-pre-line text-[14px] leading-[1.95] text-white/80">{o.intro}</p>}
+            {o.links && <ArticleLinks links={o.links} buttons />}
+          </div>
+        </section>
+      )}
 
       <div className="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
       <div className="mx-auto min-w-0 max-w-[720px] lg:order-1 lg:mx-0 lg:max-w-none">
