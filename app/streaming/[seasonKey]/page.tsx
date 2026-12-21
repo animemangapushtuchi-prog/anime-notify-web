@@ -11,6 +11,9 @@ import {
 import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
 import { seasonSchedule, upcomingSeason } from "@/lib/upcoming";
 import { seasonSongs } from "@/lib/songs";
+import Link from "@/components/Link";
+import WinterList from "@/components/winter/WinterList";
+import { lineup as winterLineup } from "@/components/winter/model";
 import AnimeList from "@/components/AnimeList";
 import { getSeasonWorks, getUpcomingWorks } from "@/lib/animeListServer";
 import Mascot from "@/components/Mascot";
@@ -50,24 +53,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const info = servableSeason(seasonKey);
   if (!info) return { title: "今期アニメ配信一覧｜アニミル！" };
   // 来期は配信先の発表前の作品が多いので、放送日の一覧として見せる
-  const upcoming = upcomingSeason(info.key) && seasonSchedule(info.key);
+  const upcoming = (info.key === "2027-winter" || upcomingSeason(info.key)) && seasonSchedule(info.key);
   const first = upcoming ? seasonGuide(upcoming.works as GuideWork[]).first : null;
+  const entries = await loadEntries(info.key).catch(() => []);
+  const total = new Set([...entries.map(e => e.anilistId), ...(upcoming?.works.map(w => w.id) ?? [])]).size;
+  const winter = info.key === "2027-winter" && upcoming;
   const title = upcoming
-    ? `${info.label}一覧｜放送日順・放送局・配信先まとめ【${upcoming.works.length}作品】｜アニミル！`
+    ? `${info.label}一覧｜放送日順・放送局・配信先まとめ【${winter ? total : upcoming.works.length}作品】｜アニミル！`
     : `${info.label}の配信一覧｜Prime Video・Netflix・ABEMA・dアニメ｜アニミル！`;
-  const description = upcoming
+  const description = winter
+    ? `${info.label}一覧。テレビ・映画・配信の${total}作品を表紙や開始日から探せます。初回の放送日時と放送局、配信先ごとの見放題作品を比較できます。`
+    : upcoming
     ? `${info.label}一覧。${lineup(upcoming.works)}を放送日・公開日順に掲載。初回の放送日時、放送局、配信先を確認できます。${first ? `テレビ放送は${first.label.replace(/^\d+年/, "")}から。` : ""}`
     : `${info.label}を配信サービス別に比較。Prime Video、Netflix、ABEMA、dアニメストアなどの確認済み配信作品、開始日、更新曜日を掲載。`;
   // まだデータを入れていないシーズンは、中身が空のまま200を返してしまう。
   // 薄いページとして扱われないよう検索結果には出さない（公開すれば自動で戻る）。
-  const entries = await loadEntries(info.key).catch(() => []);
   return {
     title,
     description,
     alternates: { canonical: `/streaming/${info.key}` },
     openGraph: { title, description, url: `/streaming/${info.key}`, images: [OG_IMAGE] },
     // 作品が少ない季節（来期の発表が出始めたばかりなど）も、中身の薄いページになるので検索に出さない（15作品未満）
-    ...(new Set([...entries.map((e) => e.anilistId), ...(upcoming?.works.map((w) => w.id) ?? [])]).size < 15
+    ...(total < 15
       ? { robots: { index: false, follow: true } }
       : {}),
   };
@@ -96,14 +103,18 @@ export default async function SeasonStreamingPage({ params }: Props) {
   const hasPrev = (prevMeta?.confirmedCount ?? 0) > 0;
   const hasNext = (nextMeta?.confirmedCount ?? 0) > 0;
 
-  const upcoming = upcomingSeason(info.key) && seasonSchedule(info.key);
+  const upcoming = (info.key === "2027-winter" || upcomingSeason(info.key)) && seasonSchedule(info.key);
   // 一覧の行（作品ごとに、放送開始日・配信先をまとめたもの）
-  const listWorks = upcoming ? await getUpcomingWorks(upcoming, entries) : await getSeasonWorks(info.key, entries);
+  const winter = info.key === "2027-winter" && upcoming;
+  const listWorks = winter ? [] : upcoming ? await getUpcomingWorks(upcoming, entries) : await getSeasonWorks(info.key, entries);
   const works = new Set(entries.map((e) => e.anilistId)).size;
   const services = new Set(entries.map((e) => e.serviceKey)).size;
 
   // 表紙の壁・スマホの順位は AniList の登録数の順（6時間使い回し。取れなければ一覧の順のまま・順位は出さない）
-  const pop = await fetchPopularity(listWorks.map((w) => w.id)).catch(() => ({}) as Record<number, number>);
+  const ids = winter
+    ? [...new Set([...winter.works.map(w => w.id), ...entries.map(e => e.anilistId)])]
+    : listWorks.map(w => w.id);
+  const pop = await fetchPopularity(ids).catch(() => ({}) as Record<number, number>);
   const ranked = Object.keys(pop).length > 0;
   const byPop = ranked ? [...listWorks].sort((a, b) => (pop[b.id] ?? 0) - (pop[a.id] ?? 0)) : listWorks;
   const guide = upcoming ? seasonGuide(upcoming.works as GuideWork[]) : null;
@@ -120,7 +131,15 @@ export default async function SeasonStreamingPage({ params }: Props) {
   ];
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8">
+    <main className={winter ? "mx-auto max-w-[1280px] px-4 pb-6 lg:px-8" : "mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8"}>
+      {winter ? <>
+        <WinterList works={winterLineup(winter.works, entries, pop)} label={info.label} checked={checked} />
+        <nav aria-label="冬アニメの関連ページ" className="flex flex-wrap gap-2 border-t border-line pt-4">
+          {hasPrev && <Link className="p-3 text-ink-2" href={'/streaming/' + prev.key}>← {prev.label}</Link>}
+          {tools.map(t => <Link className="rounded-xl bg-panel-2 p-3 font-bold" key={t.href} href={t.href}>{t.title}</Link>)}
+          {hasNext && <Link className="p-3 text-ink-2" href={'/streaming/' + next.key}>{next.label} →</Link>}
+        </nav>
+      </> : <>
       <SeasonHero
         crumbs={[{ href: "/", label: "ホーム" }, { href: "/streaming", label: "今期配信" }, { label: info.label }]}
         eyebrow={`${info.year} ${SEASON_EN[info.season]} ・ ${SEASON_MONTHS[info.season]}`}
@@ -164,6 +183,7 @@ export default async function SeasonStreamingPage({ params }: Props) {
         </>
       )}
 
+      </>}
       {upcoming && <SeasonGuide label={info.label} works={upcoming.works} checkedAt={upcoming.checkedAt} />}
 
       {!upcoming && <UpcomingStarts entries={entries} />}

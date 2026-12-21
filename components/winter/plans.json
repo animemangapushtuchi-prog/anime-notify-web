@@ -1,0 +1,134 @@
+{
+  "prime-video": {
+    "name": "Prime Video",
+    "plan": "プライム会員",
+    "note": "会員特典または見放題として案内された作品を数えます。レンタルと追加チャンネルは別料金です。",
+    "urls": [
+      "https://digprjsurvey.amazon.co.jp/csad/help/node/TLKV1OADtdHSPuczvv",
+      "https://www.aboutamazon.jp/news/guide/prime-video-subscription"
+    ],
+    "color": "#54c3ff"
+  },
+  "netflix": {
+    "name": "Netflix",
+    "plan": "広告なしプラン",
+    "note": "日本での本編配信を確認した作品を、広告なしのスタンダード／プレミアムで数えます。広告つきでは一部作品を視聴できません。",
+    "urls": [
+      "https://help.netflix.com/ja/node/24926?region=JP",
+      "https://help.netflix.com/ja/node/126831"
+    ],
+    "color": "#ff6472"
+  },
+  "u-next": {
+    "name": "U-NEXT",
+    "plan": "月額プラン",
+    "note": "見放題対象の本編を数えます。ポイントの使用やレンタルが必要な作品は含みません。",
+    "urls": [
+      "https://help.unext.jp/guide/detail/what-is-a-unlimited-contents",
+      "https://help.unext.jp/guide/detail/u-next-cost-perf"
+    ],
+    "color": "#73d6ff"
+  },
+  "d-anime": {
+    "name": "dアニメストア",
+    "plan": "本店",
+    "note": "本店の見放題を対象にします。個別レンタルや他社経由の支店は含みません。",
+    "urls": [
+      "https://animestore.docomo.ne.jp/animestore/CH/danime",
+      "https://animestore.docomo.ne.jp/animestore/CF/winter"
+    ],
+    "color": "#ffad5e"
+  },
+  "abema": {
+    "name": "ABEMA",
+    "plan": "プレミアム",
+    "note": "有料会員向けの見放題と、放送中や最新話に限った無料視聴を区別します。先行配信だけでは料金を決めません。",
+    "urls": [
+      "https://help.abema.tv/hc/ja/articles/360013822011--ABEMA-%E3%81%A8%E3%81%AF"
+    ],
+    "color": "#d2e8f5"
+  },
+  "dmm-tv": {
+    "name": "DMM TV",
+    "plan": "DMMプレミアム",
+    "note": "プレミアム対象の本編を数えます。サンプル、無料動画、レンタルや購入は別扱いです。",
+    "urls": [
+      "https://support.dmm.com/dmm-tv/article/48351"
+    ],
+    "color": "#ff89c8"
+  },
+  "hulu": {
+    "name": "Hulu",
+    "plan": "月額見放題",
+    "note": "月額で見放題の作品を数えます。個別レンタルや購入は含みません。",
+    "urls": [
+      "https://help.hulu.jp/hc/ja/articles/360047373334-%E4%BD%9C%E5%93%81%E3%82%92%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB-%E8%B3%BC%E5%85%A5%E3%81%99%E3%82%8B"
+    ],
+    "color": "#7fda79"
+  },
+  "fod": {
+    "name": "FOD",
+    "plan": "プレミアム",
+    "note": "プレミアムで見放題の作品を数えます。見逃し無料や個別レンタルとは区別します。",
+    "urls": [
+      "https://help.fod.fujitv.co.jp/hc/ja/articles/360008579393"
+    ],
+    "color": "#ff8753"
+  },
+  "lemino": {
+    "name": "Lemino",
+    "plan": "プレミアム",
+    "note": "プレミアムの見放題を数えます。無料枠や購入・レンタルは別扱いです。",
+    "urls": [
+      "https://lemino.docomo.ne.jp/leminonews/articles/979640286042914816"
+    ],
+    "color": "#ff9bd4"
+  },
+  "telasa": {
+    "name": "TELASA",
+    "plan": "見放題プラン",
+    "note": "見放題プランの対象作品を数えます。レンタルも選べる場合、見放題対象と確認できれば見放題に含めます。",
+    "urls": [
+      "https://help.telasa.jp/faq/category/rental/"
+    ],
+    "color": "#ffab60"
+  },
+  "disney-plus": {
+    "name": "Disney+",
+    "plan": "本体の月額プラン",
+    "note": "国内のDisney+本体で配信予定の作品は、全作品見放題という公式案内に基づいて数えます。",
+    "urls": [
+      "https://disneyplus.disney.co.jp/blog/maximum-guide/disney-vod"
+    ],
+    "color": "#7ebcff"
+  },
+  "niconico": {
+    "name": "ニコニコ",
+    "plan": "プレミアム",
+    "note": "プレミアムの見放題、期間限定の無料配信、個別購入を分けます。生放送や支店の名前だけで見放題とは判定しません。",
+    "urls": [
+      "https://dwango.co.jp//news/6327657763438592/"
+    ],
+    "color": "#dbe8f6"
+  },
+  "bandai-channel": {
+    "name": "バンダイチャンネル",
+    "plan": "見放題会員",
+    "note": "見放題対象の作品を数えます。レンタル限定の作品は含みません。",
+    "urls": [
+      "https://faq.b-ch.com/post3977/"
+    ],
+    "color": "#87aef1"
+  },
+  "anime-times": {
+    "name": "アニメタイムズ",
+    "plan": "別契約が必要",
+    "note": "アニメタイムズ本体での配信を、このチャンネルの契約者向けに数えます。プライム会員特典やYouTubeのLiteとは別です。",
+    "urls": [
+      "https://animetimes.co.jp/",
+      "https://prtimes.jp/main/html/rd/p/000000036.000085059.html",
+      "https://www.aboutamazon.jp/news/guide/prime-video-subscription"
+    ],
+    "color": "#eda5ab"
+  }
+}

@@ -5,7 +5,7 @@
 // - メニューは全画面で2行目。スマホでは検索欄も次の行へ送る
 // - メニューを増やすときは、ここの buildNav と、スマホの下タブ（BottomTabs.tsx。マイリストなど個人の画面）の両方を見直す
 // - 検索は /search?q=… へ移動する。作品の検索結果は今期・過去の両方から探す（app/search/page.tsx）
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "@/components/Link";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
@@ -82,6 +82,8 @@ function SearchBox({ className = "" }: { className?: string }) {
 
 export default function SiteHeader({ now, next, songsKey }: { now: NavSeason; next: NavSeason | null; songsKey: string | null }) {
   const path = usePathname();
+  const compact = path === "/streaming/2027-winter";
+  const [expanded, setExpanded] = useState(false);
   const NAV = buildNav(now, next, songsKey);
   const navRef = useRef<HTMLDivElement>(null);
   // スマホ（横にずらすメニュー）：今いるページの項目が画面に入るように寄せる
@@ -90,7 +92,7 @@ export default function SiteHeader({ now, next, songsKey }: { now: NavSeason; ne
     const box = el?.parentElement;
     if (!el || !box || box.scrollWidth <= box.clientWidth) return;
     box.scrollLeft = Math.max(0, el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2);
-  }, [path]);
+  }, [path, expanded]);
 
   const nav = (
     <nav aria-label="メインメニュー" className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto whitespace-nowrap lg:-mx-3">
@@ -140,15 +142,25 @@ export default function SiteHeader({ now, next, songsKey }: { now: NavSeason; ne
                 <span>{m.label}</span>
               </Link>
             ))}
+            {compact && <button type="button" aria-controls="winter-site-menu" aria-expanded={expanded}
+              className="flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 text-sm font-bold text-ink-2 sm:hidden"
+              onClick={() => setExpanded(value => !value)}>
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d={expanded ? "M5 5l14 14M19 5 5 19" : "M3 5h18M3 12h18M3 19h18"}/>
+              </svg>
+              <span className="max-[360px]:sr-only">{expanded ? "閉じる" : "メニュー"}</span>
+            </button>}
             <ProfileMenu />
           </div>
         </div>
+        <div id={compact ? "winter-site-menu" : undefined} className={compact && !expanded ? "hidden sm:block" : undefined}>
         <SearchBox className="pb-2 sm:hidden" />
         {/* メニューは全画面で2行目（2026-12-12。1行に並べると右のマイリスト・アカウントが画面の外に押し出されていた）。
             スマホは横にずらして全部見られる。右端をぼかして「続きがある」と分かるように */}
         <div ref={navRef} className="relative pb-1.5">
           {nav}
           <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -right-4 w-12 bg-gradient-to-l from-paper to-transparent sm:-right-6 lg:hidden" />
+        </div>
         </div>
       </div>
     </header>
