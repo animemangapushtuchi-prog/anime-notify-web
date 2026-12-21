@@ -22,6 +22,7 @@ import {
   type SeasonAnime,
   type Suggestion,
 } from "@/lib/anilist";
+import { titleQuery } from "@/lib/titleSearch";
 import { AnimeRow } from "@/components/AnimeList";
 import type { ListService, ListWork } from "@/lib/animeList";
 import AdSlot from "@/components/AdSlot";
@@ -210,7 +211,7 @@ function SearchInner() {
     if (target?.kind === "studio") return studioWorksPage(target.id, pg, signal);
     if (target?.kind === "person") return personWorksPage(target.id, pg, signal);
     return searchMediaPage(
-      { search: q.trim(), type: cur.type ?? null, status: cur.status ?? null, genres: tags, sort: sortKey, season: cur.season, format: cur.format },
+      { search: titleQuery(q), type: cur.type ?? null, status: cur.status ?? null, genres: tags, sort: sortKey, season: cur.season, format: cur.format },
       pg,
       signal
     );
@@ -227,7 +228,7 @@ function SearchInner() {
       keyRef.current = "";
       return;
     }
-    const key = makeKey(mode, target, q, sortKey, tags);
+    const key = makeKey(mode, target, entity ? q : titleQuery(q), sortKey, tags);
     keyRef.current = key;
 
     const cached = searchCache.get(key);
@@ -269,15 +270,14 @@ function SearchInner() {
   }, [q, mode, sortKey, tags, target]);
 
   useEffect(() => {
-    if (!q.trim()) {
-      setSug([]);
-      return;
-    }
+    if (!sugOpen || !q.trim()) return;
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
-        const fn = cur.kind === "studio" ? suggestStudios : cur.kind === "voice" ? suggestStaff : suggestWorks;
-        setSug(await fn(q, ctrl.signal));
+        const results = cur.kind === "studio" ? await suggestStudios(q, ctrl.signal)
+          : cur.kind === "voice" ? await suggestStaff(q, ctrl.signal)
+          : await suggestWorks(titleQuery(q, true), ctrl.signal, cur.type);
+        if (!ctrl.signal.aborted) setSug(results);
       } catch {
         /* noop */
       }
@@ -287,7 +287,7 @@ function SearchInner() {
       ctrl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, mode]);
+  }, [q, mode, sugOpen]);
 
   useEffect(() => {
     let raf = 0;
@@ -377,11 +377,15 @@ function SearchInner() {
           aria-label="検索"
           value={q}
           onChange={(e) => {
+            setSug([]);
             setQ(e.target.value);
             if (target) setTarget(null);
             setSugOpen(true);
           }}
-          onFocus={() => setSugOpen(true)}
+          onFocus={() => { setSug([]); setSugOpen(true); }}
+          onKeyDown={e => {
+            if (!e.nativeEvent.isComposing && (e.key === "Enter" || e.key === "Escape")) setSugOpen(false);
+          }}
           onBlur={() => setTimeout(() => setSugOpen(false), 150)}
           placeholder={
             cur.kind === "studio"
@@ -398,10 +402,8 @@ function SearchInner() {
               <button
                 key={`${s.kind}-${s.id}`}
                 type="button"
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  pickSuggestion(s);
-                }}
+                onMouseDown={e => e.preventDefault()}
+                onClick={() => pickSuggestion(s)}
                 className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-amber-wash"
               >
                 {s.kind === "work" && s.cover ? (
@@ -429,6 +431,7 @@ function SearchInner() {
             key={m.key}
             type="button"
             onClick={() => {
+              setSug([]);
               setMode(m.key);
               setTarget(null);
             }}

@@ -826,12 +826,12 @@ async function anilistData(
 }
 
 // 作品サジェスト（タイトル）
-export async function suggestWorks(q: string, signal?: AbortSignal): Promise<Suggestion[]> {
+export async function suggestWorks(q: string, signal?: AbortSignal, type?: "ANIME" | "MANGA" | null): Promise<Suggestion[]> {
   const s = q.trim();
   if (!s) return [];
   const d = await anilistData(
-    `query ($q: String) { Page(perPage: 8) { media(search: $q, isAdult: false, sort: SEARCH_MATCH, type_in: [ANIME, MANGA]) { id title { native romaji } coverImage { medium } format } } }`,
-    { q: s },
+    `query ($q: String, $type: MediaType) { Page(perPage: 8) { media(search: $q, isAdult: false, sort: SEARCH_MATCH, type: $type) { id title { native romaji } coverImage { medium } format } } }`,
+    { q: s, type: type ?? "ANIME" },
     signal
   );
   return (d?.Page?.media ?? []).map((m: any) => ({

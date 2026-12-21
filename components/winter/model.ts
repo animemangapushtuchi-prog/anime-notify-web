@@ -43,9 +43,6 @@ export function calendar(month: string) {
   if(!y||!m) return [];
   return Array.from({length:new Date(Date.UTC(y,m,0)).getUTCDate()},(_,i)=>month+"-"+String(i+1).padStart(2,"0"));
 }
-export function normalize(s: string) {
-  return s.normalize("NFKC").toLowerCase().replace(/[\s・！!]/g,"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
-}
 export function sortList(list: Work[], order: Order) {
   if(order==="pick") return list;
   return [...list].sort((a,b)=>order==="name"?a.title.localeCompare(b.title,"ja"):

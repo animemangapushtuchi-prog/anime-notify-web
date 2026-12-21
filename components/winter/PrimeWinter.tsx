@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import Link from "@/components/Link";
 import { trackEvent } from "@/lib/track";
 import { Icon } from "./icons";
-import { normalize, weekday, days } from "./model";
+import { titleFilter } from "@/lib/titleSearch";
+import { weekday, days } from "./model";
 import { startDates, type PrimeCard } from "./primeSchedule";
 import s from "./PrimeWinter.module.css";
 
@@ -18,7 +19,6 @@ const groups = {
 } as const;
 type Group = keyof typeof groups;
 const shortDate = (date: string) => date.slice(5).split("-").map(Number).join("/");
-const lookup = (text: string) => normalize(text).replaceAll("sakamotodays", "さかもとでいず");
 
 export default function PrimeWinter({ cards, label }: { cards: PrimeCard[]; label: string }) {
   const [fee, setFee] = useState<Group>(cards.some(c => c.fee === "included") ? "included" : "all");
@@ -29,8 +29,8 @@ export default function PrimeWinter({ cards, label }: { cards: PrimeCard[]; labe
   const aside = useRef<HTMLElement>(null);
   const dates = startDates(cards);
   const categories = (Object.keys(groups) as Group[]).filter(k => k === "all" || cards.some(c => c.fee === k));
-  const needle = lookup(query);
-  const matching = cards.filter(c => lookup(c.title).includes(needle));
+  const matchesTitle = titleFilter(query);
+  const matching = cards.filter(c => matchesTitle(c.title));
   const shown = matching.filter(c => fee === "all" || c.fee === fee);
   if (byTitle) shown.sort((a, b) => a.title.localeCompare(b.title, "ja"));
 

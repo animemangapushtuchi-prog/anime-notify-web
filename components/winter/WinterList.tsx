@@ -3,12 +3,13 @@
 import { useEffect,useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { getUserPrefs,isSubscribedService } from "@/lib/subscriptions";
+import { titleFilter } from "@/lib/titleSearch";
 import { trackEvent } from "@/lib/track";
 import Calendar from "./Calendar";
 import Compare from "./Compare";
 import { Icon } from "./icons";
 import { Tiles,Dialog,WorkDetails,PlanNotes,nameOf,plans,brand } from "./ui";
-import { bestDay,fees,feeKeys,groupOffers,normalize,orders,sortList,type Filter,type Order,type View,type Work } from "./model";
+import { bestDay,fees,feeKeys,groupOffers,orders,sortList,type Filter,type Order,type View,type Work } from "./model";
 import type { Availability } from "@/lib/seasonStreaming";
 import "./winter.css";
 
@@ -20,7 +21,6 @@ type DialogType="a"|"b"|"all"|"order"|"guide"|Work;
 const storage="animiru:winter:2027:bookmarks";
 const views=[["covers","表紙","grid"],["dates","日付","cal"],["services","配信先","tv"]] as const;
 const firstFee=(list:Work[],k:string)=>feeKeys.find(f=>list.some(w=>w.services[k]?.fee===f))||"all";
-const aliases:Record<number,string>={204363:"サカモトデイズ",177704:"マッシュル"};
 function restore(base:State,keys:string[],works:Work[]){
   const sp=new URLSearchParams(location.search);
   const next={...base};
@@ -110,8 +110,8 @@ export default function WinterList({works,label,checked}:{works:Work[];label:str
     },
     detail:(w:Work)=>setDialog(w),
   };
-  const needle=normalize(query);
-  const visible=works.filter(w=>(!needle||normalize(w.title+(aliases[w.id]||"")).includes(needle))&&(!marked||saved.includes(w.id))&&
+  const matchesTitle=titleFilter(query);
+  const visible=works.filter(w=>matchesTitle(w.title)&&(!marked||saved.includes(w.id))&&
     (!mine||!user||!subscriptions.length||Object.keys(w.services).some(k=>isSubscribedService(nameOf(k),subscriptions))));
   const list=sortList(visible.filter(w=>!feeView?
     (!dates||w.start)&&(!svc||w.services[svc]):
