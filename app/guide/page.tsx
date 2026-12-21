@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-line bg-panel p-4">
+    <section id={title.replaceAll(" ", "-")} className="rounded-2xl border border-line bg-panel p-4">
       <h2 className="text-sm font-extrabold text-ink">{title}</h2>
       <div className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-ink-2">
         {children}
@@ -30,8 +30,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function GuidePage() {
   return (
-    <main className="mx-auto max-w-2xl px-4 py-6">
+    <main data-screen="doc" className="mx-auto max-w-2xl px-4 py-6">
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">使い方ガイド</h1>
+      <details className="sc-index"><summary>目次</summary><nav aria-label="目次"><a href="#①-はじめかた">① はじめかた</a><a href="#②-マイリスト">② マイリスト</a><a href="#③-カレンダー">③ カレンダー</a><a href="#④-検索・登録">④ 検索・登録</a><a href="#⑤-通知の仕組み">⑤ 通知の仕組み</a><a href="#⑥-ブラウザ通知（iPhoneの方は特に重要）">⑥ ブラウザ通知（iPhoneの方は特に重要）</a><a href="#⑦-データと安全性">⑦ データと安全性</a><a href="#⑧-よくある質問">⑧ よくある質問</a></nav></details><aside className="sc-links"><h2>目次</h2><nav aria-label="目次"><a href="#①-はじめかた">① はじめかた</a><a href="#②-マイリスト">② マイリスト</a><a href="#③-カレンダー">③ カレンダー</a><a href="#④-検索・登録">④ 検索・登録</a><a href="#⑤-通知の仕組み">⑤ 通知の仕組み</a><a href="#⑥-ブラウザ通知（iPhoneの方は特に重要）">⑥ ブラウザ通知（iPhoneの方は特に重要）</a><a href="#⑦-データと安全性">⑦ データと安全性</a><a href="#⑧-よくある質問">⑧ よくある質問</a></nav></aside>
       <p className="mt-1 text-sm text-ink-2">
         登録した作品の「新話の放送」「配信入り」を自動で通知するアプリです。
       </p>

@@ -60,7 +60,7 @@ export default async function ServicesPage() {
     .sort((a, b) => b.season - a.season || b.library - a.library);
 
   return (
-    <main className="mx-auto max-w-[1440px] px-4 pb-10 sm:px-6 xl:px-[52px]">
+    <main data-screen="services" className="mx-auto max-w-[1440px] px-4 pb-10 sm:px-6 xl:px-[52px]">
       <PageHeader
         crumbs={[{ href: "/", label: "ホーム" }, { label: "配信サービス" }]}
         title="配信サービスから探す"

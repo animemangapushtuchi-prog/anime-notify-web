@@ -30,7 +30,7 @@ export default function MyListView({ preview }: { preview: PreviewEntry[] }) {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">
+      <main data-screen="my" className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">
         読み込み中…
       </main>
     );
@@ -54,7 +54,7 @@ export default function MyListView({ preview }: { preview: PreviewEntry[] }) {
 
   if (!user) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-8">
+      <main data-screen="my" className="mx-auto max-w-3xl px-4 py-8">
         <div className="flex items-center gap-2">
           <Mascot pose="stand" h={60} />
           <div>
@@ -82,7 +82,7 @@ export default function MyListView({ preview }: { preview: PreviewEntry[] }) {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <main data-screen="my" className="mx-auto max-w-3xl px-4 py-8">
       <div className="flex items-baseline justify-between">
         <div className="flex items-center gap-2">
           <Mascot pose="stand" h={60} />

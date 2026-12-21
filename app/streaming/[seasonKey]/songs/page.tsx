@@ -68,7 +68,7 @@ export default async function SongsPage({ params }: Props) {
   const checked = data.checkedAt.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日");
 
   return (
-    <main className="mx-auto max-w-[1180px] px-4 pb-12 sm:px-6">
+    <main data-screen="songs" className="mx-auto max-w-[1180px] px-4 pb-12 sm:px-6">
       <nav aria-label="パンくずリスト" className="pt-5 text-[13px] text-ink-2">
         <ol className="flex flex-wrap items-center gap-1">
           <li><Link href="/" className="hover:text-ink hover:underline">ホーム</Link></li>
@@ -80,9 +80,9 @@ export default async function SongsPage({ params }: Props) {
       </nav>
 
       <header className="mt-5 lg:mt-8">
-        <p className="text-[13px] font-bold tracking-[0.12em] text-[#FF8FB8]">OPENING &amp; ENDING THEMES</p>
+
         <h1 className="font-display mt-2 text-[30px] leading-tight text-ink sm:text-[42px] lg:text-[54px]">
-          {info.label}
+          <small>{info.label}</small>
           <span className="block text-[18px] sm:text-[24px] lg:text-[30px]">主題歌一覧（OP・ED）</span>
         </h1>
         <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
@@ -94,13 +94,13 @@ export default async function SongsPage({ params }: Props) {
           <div className="flex items-baseline gap-1.5">
             <dt className="sr-only">曲数</dt>
             <dd className="num text-[40px] font-black leading-none text-bell lg:text-[52px]">{data.songs.length}</dd>
-            <span className="text-[14px] font-bold text-ink">曲が発表済み</span>
+            <span className="text-[14px] font-bold text-ink">曲</span>
           </div>
           {pending.length > 0 && (
             <div className="flex items-baseline gap-1.5">
               <dt className="sr-only">未発表</dt>
               <dd className="num text-[40px] font-black leading-none text-ink-2 lg:text-[52px]">{pending.length}</dd>
-              <span className="text-[14px] font-bold text-ink-2">作品は未発表</span>
+              <span className="text-[14px] font-bold text-ink-2">作品 未発表</span>
             </div>
           )}
         </dl>

@@ -14,7 +14,7 @@ const REVISED = "2026年10月29日";
 
 function Article({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section>
+    <section id={title.replaceAll(" ", "-")}>
       <h2 className="text-[15px] font-bold text-ink">{title}</h2>
       <div className="mt-1.5 space-y-2 text-[13px] leading-relaxed text-ink">{children}</div>
     </section>
@@ -23,8 +23,9 @@ function Article({ title, children }: { title: string; children: React.ReactNode
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8">
+    <main data-screen="doc" className="mx-auto max-w-2xl px-4 py-8">
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">プライバシーポリシー</h1>
+      <details className="sc-index"><summary>目次</summary><nav aria-label="目次"><a href="#1.-取得する情報">1. 取得する情報</a><a href="#2.-利用目的">2. 利用目的</a><a href="#3.-Cookie（クッキー）について">3. Cookie（クッキー）について</a><a href="#4.-広告配信・アフィリエイトプログラムについて">4. 広告配信・アフィリエイトプログラムについて</a><a href="#5.-アクセス解析について">5. アクセス解析について</a><a href="#6.-プッシュ通知について">6. プッシュ通知について</a><a href="#7.-第三者への提供・業務委託">7. 第三者への提供・業務委託</a><a href="#8.-情報の保存期間と削除">8. 情報の保存期間と削除</a><a href="#9.-未成年者の利用">9. 未成年者の利用</a><a href="#10.-改定・お問い合わせ">10. 改定・お問い合わせ</a></nav></details><aside className="sc-links"><h2>目次</h2><nav aria-label="目次"><a href="#1.-取得する情報">1. 取得する情報</a><a href="#2.-利用目的">2. 利用目的</a><a href="#3.-Cookie（クッキー）について">3. Cookie（クッキー）について</a><a href="#4.-広告配信・アフィリエイトプログラムについて">4. 広告配信・アフィリエイトプログラムについて</a><a href="#5.-アクセス解析について">5. アクセス解析について</a><a href="#6.-プッシュ通知について">6. プッシュ通知について</a><a href="#7.-第三者への提供・業務委託">7. 第三者への提供・業務委託</a><a href="#8.-情報の保存期間と削除">8. 情報の保存期間と削除</a><a href="#9.-未成年者の利用">9. 未成年者の利用</a><a href="#10.-改定・お問い合わせ">10. 改定・お問い合わせ</a></nav></aside>
       <p className="mt-1 text-xs text-ink-2">最終改定日：{REVISED}</p>
 
       <div className="mt-6 space-y-6">

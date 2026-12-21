@@ -179,7 +179,7 @@ export default async function OsusumeDetail({
   ];
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1180px] lg:px-8">
+    <main data-screen="story" className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1180px] lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav aria-label="パンくずリスト" className="pt-4 text-[11px] text-ink-2 lg:pt-6">
@@ -198,7 +198,7 @@ export default async function OsusumeDetail({
           {o.links && <ArticleLinks links={o.links} buttons />}
         </SakamotoSchedule>
       ) : (
-        <section className="mt-4 overflow-hidden rounded-[28px] bg-night text-white shadow-[0_30px_80px_-40px_rgba(21,17,42,0.9)]">
+        <section data-intro className="mt-4 overflow-hidden rounded-[28px] bg-night text-white shadow-[0_30px_80px_-40px_rgba(21,17,42,0.9)]">
           {o.heroImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={o.heroImage} alt="" className="h-48 w-full object-cover lg:h-72" />
@@ -212,7 +212,7 @@ export default async function OsusumeDetail({
           ) : null}
           <div className="relative px-6 pb-8 pt-7 lg:px-12 lg:pb-11 lg:pt-9">
             <div aria-hidden="true" className="starfield absolute inset-0 opacity-50" />
-            <p className="num relative text-[11px] font-bold uppercase tracking-[0.22em] text-bell">Feature</p>
+            <p className="num relative text-[11px] font-bold uppercase tracking-[0.22em] text-bell">特集</p>
             <h1 className="relative mt-2 max-w-4xl text-[24px] font-black leading-[1.35] lg:text-[36px]">{o.title}</h1>
             {o.updatedAt && <p className="relative mt-3 text-xs text-white/65">更新 <span className="num">{o.updatedAt}</span></p>}
             {o.intro && <p className="relative mt-4 max-w-3xl whitespace-pre-line text-[14px] leading-[1.95] text-white/80">{o.intro}</p>}

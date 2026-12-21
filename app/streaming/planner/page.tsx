@@ -100,12 +100,12 @@ export default async function PlannerPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1180px] lg:px-8">
+    <main data-screen="plan" className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1180px] lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHeader
         crumbs={[{ href: "/", label: "ホーム" }, { href: "/streaming", label: "今期配信" }, { label: "サブスク診断" }]}
         eyebrow="Subscription planner"
-        title={<>見たい作品から選ぶ<br className="sm:hidden" /> サブスク診断</>}
+        title="サブスク診断"
         desc={
           <p>
             {season.label}の見たい作品を選ぶと、全部見るのにいちばん安い配信サービスの組み合わせと、月額の合計を計算します。
@@ -114,7 +114,7 @@ export default async function PlannerPage() {
         }
       />
 
-      <Planner works={works} prices={MONTHLY} />
+      <p className="sc-step">見たい作品を選ぶと、月額の合計を計算します。</p><Planner works={works} prices={MONTHLY} />
 
       {bests.length > 0 && (
         <section aria-labelledby="best-h" className="mt-12">

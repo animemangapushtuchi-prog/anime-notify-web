@@ -28,7 +28,7 @@ export default async function OsusumeListPage() {
   // サムネ背景用のカバー画像をまとめて取得（失敗しても文字だけで成立する）
   const covers = await fetchCovers(thumbWorkIds(list)).catch(() => ({} as Record<number, string>));
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8">
+    <main data-screen="articles" className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8">
       <PageHeader
         crumbs={[{ href: "/", label: "ホーム" }, { label: "特集・読みもの" }]}
         eyebrow="Features"
@@ -81,7 +81,7 @@ export default async function OsusumeListPage() {
                   )}
                   <div className={`flex flex-1 flex-col ${big ? "p-6 lg:p-8" : "p-5"}`}>
                     {big && (
-                      <p className="num text-[11px] font-bold uppercase tracking-[0.2em] text-amber-ink">Latest</p>
+                      <p className="num text-[11px] font-bold uppercase tracking-[0.2em] text-amber-ink">最新の特集</p>
                     )}
                     <p className={`${big ? "mt-2 text-xl lg:text-2xl" : "text-[15px]"} font-black leading-snug text-ink group-hover:text-amber-ink`}>
                       {o.title}

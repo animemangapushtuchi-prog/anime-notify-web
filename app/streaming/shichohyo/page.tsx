@@ -38,10 +38,10 @@ export default async function ShichohyoPage() {
   const name = info.label.replace(/^\d+年/, "");
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[900px] lg:px-8">
+    <main data-screen="sheet" className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[900px] lg:px-8">
       <PageHeader
         crumbs={[{ href: "/", label: "ホーム" }, { href: `/streaming/${key}`, label: info.label }, { label: "視聴表メーカー" }]}
-        title={<>今期なに見る？<br className="sm:hidden" />視聴表メーカー</>}
+        title="視聴表メーカー"
         desc={
           <p>
             見たい作品を選ぶと、曜日ごとの視聴表の画像ができます。X に「#今期何見る」で投稿したり、保存して見逃し防止に使ったりできます。
@@ -51,7 +51,7 @@ export default async function ShichohyoPage() {
         }
       />
 
-      <WatchTableMaker
+      <p className="sc-step">{info.label}から見たい作品を選び、曜日ごとの画像にできます。</p><WatchTableMaker
         seasonKey={key}
         seasonLabel={info.label}
         seasonName={name}

@@ -113,7 +113,7 @@ export default async function ServiceStreamingPage({ params }: Props) {
   const serviceWorks = entries.length ? (await getSeasonWorks(info.key, all)).filter((w) => ids.has(w.id)) : [];
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8">
+    <main data-screen="provider" className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8">
       <PageHeader
         crumbs={[
           { href: "/streaming", label: "今期配信" },
@@ -130,7 +130,7 @@ export default async function ServiceStreamingPage({ params }: Props) {
                 アマプラ配信予定
                 <span className="block text-lg sm:inline sm:ml-2">開始日と曜日一覧</span>
               </span>
-            ) : <span>{name}で配信される{info.label}一覧</span>}
+            ) : <span>{name}<small>{info.label}の配信予定</small></span>}
           </span>
         }
         desc={primeSchedule ? null : (
@@ -179,23 +179,10 @@ export default async function ServiceStreamingPage({ params }: Props) {
             )}
           </section>
         )}
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Link
-            href={`/streaming/${info.key}`}
-            className="inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
-          >
-            ← {info.label} の全サービス一覧へ
-          </Link>
-          <Link
-            href="/streaming/planner"
-            className="inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 text-xs font-bold text-amber-ink transition hover:border-amber"
-          >
-            見たい作品からサブスク診断 ›
-          </Link>
-        </div>
-      </PageHeader>
+        </PageHeader>
 
-      <UpcomingStarts entries={entries} showService={false} />
+
+
 
       {entries.length === 0 ? (
         <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-line bg-panel p-10 text-center text-sm text-ink-2">
@@ -207,6 +194,7 @@ export default async function ServiceStreamingPage({ params }: Props) {
         <AnimeList works={serviceWorks} lockedService={serviceKey} dayFilter showWeekly />
       )}
 
+      <div className="sc-related"><Link href={"/streaming/"+info.key}>{info.label}の全サービス一覧</Link><Link href="/streaming/planner">サブスク診断</Link></div><UpcomingStarts entries={entries} showService={false} />
       {/* このサービスの紹介リンク（PR）。content/ads.json に登録が無ければ何も出ない */}
       {entries.length > 0 && <AffiliateLinks serviceKeys={[serviceKey]} className="mt-8" />}
       <AdSlot name="streaming" className="mt-8" />

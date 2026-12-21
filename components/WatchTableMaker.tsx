@@ -148,7 +148,7 @@ export default function WatchTableMaker({ seasonLabel, seasonName, seasonTag, se
   ];
 
   return (
-    <div className="mt-6">
+    <div data-maker className="mt-6">
       <div className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 pb-2 pt-2 backdrop-blur lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
         <input
           type="search"

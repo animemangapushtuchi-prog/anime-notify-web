@@ -216,7 +216,7 @@ export function CalSelectBar() {
         }`}
       >
         <CalIcon />
-        {s.selecting ? "選ぶのをやめる" : "まとめて選んでカレンダーに追加"}
+        {s.selecting ? "選ぶのをやめる" : "まとめて追加"}
       </button>
       {s.target && (
         <span className="text-ink-2">

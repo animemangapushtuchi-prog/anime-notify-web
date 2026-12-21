@@ -32,16 +32,17 @@ function Toggle({
   return (
     <div className={`flex items-center justify-between gap-4 py-3 ${divider ? "border-b border-line" : ""}`}>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-ink">{label}</p>
+        <p className="font-semibold text-ink">{label}</p>
         {note && <p className="mt-0.5 text-[11px] leading-snug text-ink-2">{note}</p>}
       </div>
       <button
         type="button"
+        aria-label={label}
         aria-pressed={value}
         onClick={() => onChange(!value)}
-        className={`relative h-6 w-11 flex-none rounded-full transition ${value ? "bg-amber-deep" : "bg-black/20"}`}
+        className="sc-switch"
       >
-        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-panel transition-all ${value ? "left-[22px]" : "left-0.5"}`} />
+        <span aria-hidden="true">{value ? "オン" : "オフ"}</span>
       </button>
     </div>
   );
@@ -92,14 +93,14 @@ export default function SettingsPage() {
   }, [user]);
 
   if (loading) {
-    return <main className="mx-auto max-w-md px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
+    return <main data-screen="settings" className="mx-auto max-w-md px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
   }
   if (!user) {
     return (
-      <main className="mx-auto max-w-md px-4 py-10">
-        <p className="text-sm text-ink-2">ログインすると設定を保存できます。</p>
+      <main data-screen="settings" className="mx-auto max-w-md px-4 py-10">
+        <div className="sc-sign"><Mascot pose="device" h={85} /><h1>設定</h1><p>テレビの放送局や契約中の配信先に合わせて、表示や通知を設定できます。</p></div>
         <Link href="/login" className="mt-3 inline-block rounded-full bg-amber-deep px-4 py-2 text-sm font-bold text-white">
-          ログイン
+          ログインする
         </Link>
       </main>
     );
@@ -154,7 +155,7 @@ export default function SettingsPage() {
   for (const ch of allChannels) grouped[channelGroup(ch)].push(ch);
 
   return (
-    <main className="mx-auto max-w-md px-4 py-6 lg:max-w-xl lg:px-8">
+    <main data-screen="settings" className="mx-auto max-w-md px-4 py-6 lg:max-w-xl lg:px-8">
       <div className="flex items-center gap-2">
         <Mascot pose="stand" h={60} />
         <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">設定</h1>
@@ -207,8 +208,8 @@ export default function SettingsPage() {
       {/* 通知トグル */}
       {s && (
         <div className="mt-4 rounded-2xl border border-line bg-panel p-4">
-          <h2 className="mb-1 text-xs font-bold text-ink-2">🔔 通知</h2>
-          <Toggle label="通知を受け取る" note="OFFにするとすべての通知が停止します（サーバー側で尊重）" value={s.enabled} onChange={(v) => save({ ...s, enabled: v })} />
+          <h2 className="mb-1 font-bold">通知</h2>
+          <Toggle label="通知を受け取る" note="オフにすると、すべての通知が止まります。" value={s.enabled} onChange={(v) => save({ ...s, enabled: v })} />
           {s.enabled && (
             <>
               <Toggle label="新話の放送" note="「第◯話が放送されました」「放送開始/終了」" value={s.ep} onChange={(v) => save({ ...s, ep: v })} />
@@ -221,7 +222,7 @@ export default function SettingsPage() {
 
       {/* 視聴できるテレビ放送＋放送リマインド */}
       <div className="mt-4 rounded-2xl border border-line bg-panel p-4">
-        <h2 className="mb-1 text-xs font-bold text-ink-2">📺 視聴できるテレビ放送（複数選択可）</h2>
+        <h2 className="mb-1 font-bold">視聴できるテレビ局（複数選択可）</h2>
         <p className="mb-2 text-[11px] leading-snug text-ink-2">
           選んだ放送局を「次回の放送」に優先表示し、下のリマインド通知にも使います。
         </p>
@@ -267,7 +268,7 @@ export default function SettingsPage() {
 
       {/* 契約中の配信サービス */}
       <div className="mt-4 rounded-2xl border border-line bg-panel p-4">
-        <h2 className="mb-1 text-xs font-bold text-ink-2">📡 契約中の配信サービス</h2>
+        <h2 className="mb-1 font-bold">契約中の配信サービス</h2>
         <p className="mb-2 text-[11px] leading-snug text-ink-2">
           選んだサービスを作品詳細とマイリストで優先表示します。未選択の場合はすべての配信先を同じ順序で表示します。
         </p>

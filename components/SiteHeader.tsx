@@ -2,7 +2,7 @@
 
 // 全ページ共通の上部（2026-12 改修。以前の左サイドバーの代わり）。
 // 並びは「ロゴとマスコット → 作品名で検索 → メニュー → マイリスト・アカウント」。
-// - メニューは全画面で2行目。スマホでは検索欄も次の行へ送る
+// - 通常は開閉式。冬一覧と作品詳細では従来のナビを使う。
 // - メニューを増やすときは、ここの buildNav と、スマホの下タブ（BottomTabs.tsx。マイリストなど個人の画面）の両方を見直す
 // - 検索は /search?q=… へ移動する。作品の検索結果は今期・過去の両方から探す（app/search/page.tsx）
 import { useEffect, useRef, useState } from "react";
@@ -83,7 +83,31 @@ function SearchBox({ className = "" }: { className?: string }) {
 export default function SiteHeader({ now, next, songsKey }: { now: NavSeason; next: NavSeason | null; songsKey: string | null }) {
   const path = usePathname();
   const compact = path === "/streaming/2027-winter";
-  const [expanded, setExpanded] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const expanded = openPath === path;
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!expanded || !trigger.current) return;
+    const dismiss = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Node && !trigger.current?.contains(target) &&
+          !document.getElementById("screen-nav")?.contains(target)) setOpenPath(null);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenPath(null);
+        trigger.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [expanded]);
   const NAV = buildNav(now, next, songsKey);
   const navRef = useRef<HTMLDivElement>(null);
   // スマホ（横にずらすメニュー）：今いるページの項目が画面に入るように寄せる
@@ -137,6 +161,25 @@ export default function SiteHeader({ now, next, songsKey }: { now: NavSeason; ne
     </nav>
   );
 
+  if (!compact && !path.startsWith("/work/")) {
+    return <header className="screen-top">
+      <div className="screen-bar">
+        <Logo />
+        {path !== "/search" && <SearchBox className="screen-find" />}
+        <Link href="/streaming/weekly" className="screen-primary">放送予定</Link>
+        <Link href="/me" className="screen-primary">マイリスト</Link>
+        <ProfileMenu />
+        <button type="button" ref={trigger} className="screen-menu" aria-label={expanded ? "メニューを閉じる" : "メニューを開く"} aria-expanded={expanded} aria-controls="screen-nav" onClick={()=>setOpenPath(expanded ? null : path)}>
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={expanded?"M5 5l14 14M19 5 5 19":"M3 5h18M3 12h18M3 19h18"}/></svg>
+          <span>メニュー</span>
+        </button>
+      </div>
+      {expanded && <div id="screen-nav" onClick={e=>{if((e.target as Element).closest("a"))setOpenPath(null)}}>
+        <div>{nav}<Link href="/calendar">マイカレンダー</Link><Link href="/settings">設定</Link><Link href="/me">マイリスト</Link><Link href="/search">作品検索</Link><Link href="/streaming/shichohyo">視聴表づくり</Link><Link href="/guide">使い方</Link></div>
+      </div>}
+    </header>;
+  }
+
   return (
     <header className="relative z-40 border-b border-line-soft bg-paper lg:sticky lg:top-0 lg:bg-paper/85 lg:backdrop-blur-md">
       {/* ヘッダーの下に細い色の線（琥珀 → 桃 → 青 → 緑） */}
@@ -167,7 +210,7 @@ export default function SiteHeader({ now, next, songsKey }: { now: NavSeason; ne
             ))}
             {compact && <button type="button" aria-controls="winter-site-menu" aria-expanded={expanded}
               className="flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 text-sm font-bold text-ink-2 sm:hidden"
-              onClick={() => setExpanded(value => !value)}>
+              onClick={() => setOpenPath(expanded ? null : path)}>
               <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d={expanded ? "M5 5l14 14M19 5 5 19" : "M3 5h18M3 12h18M3 19h18"}/>
               </svg>

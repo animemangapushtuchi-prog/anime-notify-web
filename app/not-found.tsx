@@ -3,7 +3,7 @@ import Mascot from "@/components/Mascot";
 
 export default function NotFound() {
   return (
-    <main className="px-3 pb-6 pt-3 sm:px-4 lg:px-8 lg:pt-0">
+    <main data-screen="missing" className="px-3 pb-6 pt-3 sm:px-4 lg:px-8 lg:pt-0">
       <section className="relative isolate mx-auto flex max-w-4xl flex-col items-center overflow-hidden rounded-[28px] bg-night px-6 py-16 text-center text-white lg:py-24">
         <div aria-hidden="true" className="starfield absolute inset-0 -z-10 animate-twinkle" />
         <p className="num text-[64px] font-black leading-none tracking-tight text-white/15 lg:text-[96px]">404</p>

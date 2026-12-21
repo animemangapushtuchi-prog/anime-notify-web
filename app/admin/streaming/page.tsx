@@ -380,12 +380,12 @@ export default function AdminStreamingPage() {
     URL.revokeObjectURL(a.href);
   };
 
-  if (loading) return <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
+  if (loading) return <main data-screen="editor" className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
 
   // 管理者UIDが未設定 / 権限なしのときは、設定に必要な「自分のUID」を画面に出す
   if (!adminConfigured || !admin)
     return (
-      <main className="mx-auto max-w-2xl px-4 py-10">
+      <main data-screen="editor" className="mx-auto max-w-2xl px-4 py-10">
         <h1 className="text-xl font-extrabold text-ink">今期配信データ管理</h1>
         {!user ? (
           <p className="mt-3 text-sm text-ink-2">
@@ -427,7 +427,7 @@ export default function AdminStreamingPage() {
     );
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-6 lg:max-w-6xl lg:px-8">
+    <main data-screen="editor" className="mx-auto max-w-2xl px-4 py-6 lg:max-w-6xl lg:px-8">
       <h1 className="text-xl font-extrabold text-ink">今期配信データ管理</h1>
       <p className="mt-1 text-[11px] text-ink-2">
         確認済み＋公開のものだけが一般ページに出ます。一括で公開する前に、各行の「根拠」を確認してください。
@@ -547,7 +547,7 @@ export default function AdminStreamingPage() {
               <li key={e.id} className="rounded-2xl border border-line bg-panel p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <ServiceIcon name={e.serviceName} size={18} />
-                  <span className="text-sm font-bold text-ink">{e.title || `#${e.anilistId}`}</span>
+                  <span className="sc-editor-title font-bold text-ink">{e.title || `#${e.anilistId}`}</span>
                   <span className="text-[11px] text-ink-2">{e.serviceName}</span>
                   {manualOnly && <span className="rounded bg-[#3A1F26] px-1.5 py-0.5 text-[10px] font-bold text-[#FF8A8A]">要手動確認</span>}
                   {e.published && <span className="rounded bg-[#1D3328] px-1.5 py-0.5 text-[10px] font-bold text-[#8FD6A8]">公開中</span>}
@@ -581,7 +581,7 @@ export default function AdminStreamingPage() {
                   ))}
                 </div>
 
-                <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] md:grid-cols-4">
+                <div className="sc-editor-fields mt-2 grid gap-3">
                   <label className="flex flex-col gap-0.5">状態
                     <select value={e.status} onChange={(ev) => patch(e.id, { status: ev.target.value as EntryStatus })} className="rounded border border-line px-1.5 py-1">
                       {(Object.keys(STATUS_JA) as EntryStatus[]).map((k) => (

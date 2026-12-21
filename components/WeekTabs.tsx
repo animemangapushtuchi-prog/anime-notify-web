@@ -16,10 +16,10 @@ export default function WeekTabs({ days, target }: { days: { label: string; wd: 
     }
   };
   return (
-    <nav aria-label="日付" className="no-scrollbar -mx-4 mt-5 flex gap-1 overflow-x-auto px-4 lg:hidden">
+    <nav aria-label="日付" className="sc-days">
       {days.map((d, i) => (
         <button
-          key={d.label}
+          key={d.label} aria-label={d.label+" "+d.wd+"曜日 "+d.count+"作品"}
           type="button"
           aria-pressed={on === i}
           onClick={() => pick(i)}
@@ -28,7 +28,7 @@ export default function WeekTabs({ days, target }: { days: { label: string; wd: 
           }`}
         >
           <span className="text-[13px] font-black">{d.isToday ? "今日" : d.wd}</span>
-          <span className="num text-[11px] opacity-80">{d.label}</span>
+          <span className="num">{d.label.split("/").pop()}</span><span className="sc-daycount">{d.count}作品</span>
         </button>
       ))}
     </nav>

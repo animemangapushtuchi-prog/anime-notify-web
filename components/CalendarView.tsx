@@ -3,7 +3,6 @@
 // マイカレンダー（登録作品のテレビ放送予定）。app/calendar/page.tsx（サーバー）から見本の予定を受け取る。
 // ログインしていない人・まだ作品を登録していない人には、今期の人気作品の実際の放送予定で作った「見本」を出す（2026-12）
 import { useEffect, useMemo, useState } from "react";
-import Link from "@/components/Link";
 import { useAuth } from "@/lib/auth";
 import { getWorks, type Work } from "@/lib/works";
 import {
@@ -84,7 +83,7 @@ export default function CalendarView({ preview }: { preview: AiringEntry[] }) {
   }, [channels, programs, watched, works]);
 
   if (loading) {
-    return <main className="mx-auto max-w-4xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
+    return <main data-screen="cal" className="mx-auto max-w-4xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
   }
 
   const sample = (
@@ -101,7 +100,7 @@ export default function CalendarView({ preview }: { preview: AiringEntry[] }) {
 
   if (!user) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-6 lg:px-8">
+      <main data-screen="cal" className="mx-auto max-w-4xl px-4 py-6 lg:px-8">
         <div className="flex items-center gap-3">
           <Mascot pose="device" h={60} />
           <div>
@@ -115,7 +114,7 @@ export default function CalendarView({ preview }: { preview: AiringEntry[] }) {
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-5 lg:px-8">
+    <main data-screen="cal" className="mx-auto max-w-4xl px-4 py-5 lg:px-8">
       <div className="flex items-center gap-3">
         <Mascot pose="device" h={60} />
         <div>

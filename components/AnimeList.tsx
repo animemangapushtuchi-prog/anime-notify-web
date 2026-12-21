@@ -150,10 +150,10 @@ export default function AnimeList({
   const label = "grid min-w-0 gap-1 text-[13px] text-[#c6ceda] sm:flex sm:items-center sm:gap-2.5 sm:text-[15px]";
 
   return (
-    <div>
+    <div className="sc-filter">
       {/* 配信サービスで絞る（サービスの色の札。もう一度押すと解除） */}
       {serviceFilter && services.length > 1 && (
-        <div role="group" aria-label="配信サービスで絞り込む" className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        <details className="sc-picker"><summary>配信先で絞り込む{f.svc && " ・ "+serviceNameOf(f.svc)}{f.mine && " ・ 契約中"}</summary><div role="group" data-filter aria-label="配信サービスで絞り込む" className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           <button
             type="button"
             aria-pressed={!f.svc}
@@ -195,7 +195,7 @@ export default function AnimeList({
               </svg>
             </button>
           )}
-        </div>
+        </div></details>
       )}
 
       {/* 絞り込み・並べ替え */}
@@ -259,14 +259,14 @@ export default function AnimeList({
       )}
 
       {shown.length > 0 && view === "posters" && (
-        <ul className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-7 xl:grid-cols-6">
+        <ul data-posters className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-7 xl:grid-cols-6">
           {shown.slice(0, limit).map((w) => (
             <AnimePoster key={w.id} w={w} preferred={preferred} showWeekly={showWeekly} />
           ))}
         </ul>
       )}
       {shown.length > 0 && view === "rows" && (
-        <ul className="mt-1 grid grid-cols-1 min-[961px]:grid-cols-2 min-[961px]:gap-x-[42px] min-[1180px]:grid-cols-3 min-[1180px]:gap-x-[26px]">
+        <ul data-rows className="mt-1 grid grid-cols-1 min-[961px]:grid-cols-2 min-[961px]:gap-x-[42px] min-[1180px]:grid-cols-3 min-[1180px]:gap-x-[26px]">
           {shown.slice(0, limit).map((w) => (
             <AnimeRow
               key={w.id}
@@ -322,7 +322,7 @@ function AnimePoster({ w, preferred, showWeekly }: { w: ListWork; preferred: Set
             </span>
           )}
         </span>
-        <span className="mt-2 line-clamp-2 text-[14.5px] font-bold leading-snug text-ink [overflow-wrap:anywhere] group-hover:text-bell">{w.title}</span>
+        <span className="mt-2 text-[17px] font-bold leading-snug text-ink [overflow-wrap:anywhere] group-hover:text-bell">{w.title}</span>
       </Link>
       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#8f98ab]">
         {when && <span className="num">{when}</span>}
@@ -425,7 +425,7 @@ export function AnimeRow({
   const hidden = ranked.length - visible.length;
   const period = periodLabel(w);
   return (
-    <li className="grid grid-cols-[92px_minmax(0,1fr)] gap-3.5 border-b border-line-soft py-5 min-[551px]:grid-cols-[125px_minmax(0,1fr)] min-[551px]:gap-[23px] min-[1180px]:grid-cols-[110px_minmax(0,1fr)] min-[1180px]:gap-4">
+    <li data-result className="grid grid-cols-[92px_minmax(0,1fr)] gap-3.5 border-b border-line-soft py-5 min-[551px]:grid-cols-[125px_minmax(0,1fr)] min-[551px]:gap-[23px] min-[1180px]:grid-cols-[110px_minmax(0,1fr)] min-[1180px]:gap-4">
       <Link href={`/work/${w.id}`} tabIndex={-1} aria-hidden="true" className="self-start">
         <Cover src={w.cover} />
       </Link>

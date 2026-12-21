@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 function Sec({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-t border-line pt-5">
+    <section id={title.replaceAll(" ", "-")} className="border-t border-line pt-5">
       <h2 className="text-[19px] font-black text-ink">{title}</h2>
       <div className="mt-2 space-y-2 text-[14px] leading-relaxed text-ink-2">{children}</div>
     </section>
@@ -24,8 +24,9 @@ function Sec({ title, children }: { title: string; children: React.ReactNode }) 
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8">
+    <main data-screen="doc" className="mx-auto max-w-2xl px-4 py-8">
       <h1 className="font-display text-[30px] leading-tight text-ink lg:text-[38px]">アニミル！について</h1>
+      <details className="sc-index"><summary>目次</summary><nav aria-label="目次"><a href="#できること">できること</a><a href="#情報の出典と確かめ方">情報の出典と確かめ方</a><a href="#お問い合わせ">お問い合わせ</a><a href="#運営者が作ったゲーム">運営者が作ったゲーム</a></nav></details><aside className="sc-links"><h2>目次</h2><nav aria-label="目次"><a href="#できること">できること</a><a href="#情報の出典と確かめ方">情報の出典と確かめ方</a><a href="#お問い合わせ">お問い合わせ</a><a href="#運営者が作ったゲーム">運営者が作ったゲーム</a></nav></aside>
       <p className="mt-3 text-[15px] leading-relaxed text-ink">
         アニミル！は、アニメが「いつ放送されて、どこで見られるか」を調べて並べ、新しい話の放送・配信をお知らせする個人運営のサイトです。
       </p>

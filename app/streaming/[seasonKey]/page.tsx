@@ -131,7 +131,7 @@ export default async function SeasonStreamingPage({ params }: Props) {
   ];
 
   return (
-    <main className={winter ? "mx-auto max-w-[1280px] px-4 pb-6 lg:px-8" : "mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8"}>
+    <main data-screen={winter?undefined:"season"} className={winter ? "mx-auto max-w-[1280px] px-4 pb-6 lg:px-8" : "mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8"}>
       {winter ? <>
         <WinterList works={winterLineup(winter.works, entries, pop)} label={info.label} checked={checked} />
         <nav aria-label="冬アニメの関連ページ" className="flex flex-wrap gap-2 border-t border-line pt-4">

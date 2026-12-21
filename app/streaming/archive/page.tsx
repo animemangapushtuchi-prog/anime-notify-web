@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default async function ArchivePage() {
   const works = await getArchiveWorks().catch(() => []);
   return (
-    <main className="mx-auto max-w-[1440px] px-4 pb-10 sm:px-6 xl:px-[52px]">
+    <main data-screen="archive" className="mx-auto max-w-[1440px] px-4 pb-10 sm:px-6 xl:px-[52px]">
       <PageHeader
         crumbs={[{ href: "/", label: "ホーム" }, { label: "過去のアニメ" }]}
         title="過去のアニメ一覧"

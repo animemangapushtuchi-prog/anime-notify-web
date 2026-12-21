@@ -12,7 +12,7 @@ const REVISED = "2026年7月15日";
 
 function Article({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section>
+    <section id={title.replaceAll(" ", "-")}>
       <h2 className="text-[15px] font-bold text-ink">{title}</h2>
       <div className="mt-1.5 space-y-2 text-[13px] leading-relaxed text-ink">{children}</div>
     </section>
@@ -21,8 +21,9 @@ function Article({ title, children }: { title: string; children: React.ReactNode
 
 export default function TermsPage() {
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8">
+    <main data-screen="doc" className="mx-auto max-w-2xl px-4 py-8">
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">利用規約</h1>
+      <details className="sc-index"><summary>目次</summary><nav aria-label="目次"><a href="#第1条（適用）">第1条（適用）</a><a href="#第2条（本サービスの内容）">第2条（本サービスの内容）</a><a href="#第3条（アカウント登録）">第3条（アカウント登録）</a><a href="#第4条（通知に関する免責）">第4条（通知に関する免責）</a><a href="#第5条（禁止事項）">第5条（禁止事項）</a><a href="#第6条（知的財産権）">第6条（知的財産権）</a><a href="#第7条（広告の掲載）">第7条（広告の掲載）</a><a href="#第8条（サービスの変更・中断・終了）">第8条（サービスの変更・中断・終了）</a><a href="#第9条（免責事項）">第9条（免責事項）</a><a href="#第10条（本規約の変更）">第10条（本規約の変更）</a><a href="#第11条（準拠法・お問い合わせ）">第11条（準拠法・お問い合わせ）</a></nav></details><aside className="sc-links"><h2>目次</h2><nav aria-label="目次"><a href="#第1条（適用）">第1条（適用）</a><a href="#第2条（本サービスの内容）">第2条（本サービスの内容）</a><a href="#第3条（アカウント登録）">第3条（アカウント登録）</a><a href="#第4条（通知に関する免責）">第4条（通知に関する免責）</a><a href="#第5条（禁止事項）">第5条（禁止事項）</a><a href="#第6条（知的財産権）">第6条（知的財産権）</a><a href="#第7条（広告の掲載）">第7条（広告の掲載）</a><a href="#第8条（サービスの変更・中断・終了）">第8条（サービスの変更・中断・終了）</a><a href="#第9条（免責事項）">第9条（免責事項）</a><a href="#第10条（本規約の変更）">第10条（本規約の変更）</a><a href="#第11条（準拠法・お問い合わせ）">第11条（準拠法・お問い合わせ）</a></nav></aside>
       <p className="mt-1 text-xs text-ink-2">最終改定日：{REVISED}</p>
 
       <div className="mt-6 space-y-6">

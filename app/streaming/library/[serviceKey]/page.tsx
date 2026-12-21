@@ -48,7 +48,7 @@ export default async function LibraryServicePage({ params }: Props) {
   if (list.length === 0) notFound();
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8">
+    <main data-screen="libone" className="mx-auto max-w-2xl px-4 pb-6 lg:max-w-[1400px] lg:px-8">
       <PageHeader
         crumbs={[
           { href: "/", label: "ホーム" },

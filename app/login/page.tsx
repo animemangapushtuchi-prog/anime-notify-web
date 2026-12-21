@@ -331,7 +331,7 @@ export default function LoginPage() {
   // ================= member / legacy =================
   if (accountType === "member" || accountType === "legacy") {
     return (
-      <main className="mx-auto max-w-md px-4 py-10 text-center">
+      <main data-screen="login" className="mx-auto max-w-md px-4 py-10 text-center">
         <Mascot pose="cheer" h={110} />
         <h1 className="mt-3 text-[26px] font-black leading-tight text-ink">ログイン済みです</h1>
         <p className="mt-2 text-sm text-ink-2">このままアニミルをお楽しみください。</p>
@@ -346,7 +346,7 @@ export default function LoginPage() {
   // ================= pending（メール確認待ち） =================
   if (accountType === "pending") {
     return (
-      <main className="mx-auto max-w-md px-4 py-10">
+      <main data-screen="login" className="mx-auto max-w-md px-4 py-10">
         <div className="mb-4 flex justify-center">
           <Mascot pose="device" h={110} />
         </div>
@@ -399,7 +399,7 @@ export default function LoginPage() {
   // ================= guest（ゲスト利用中） =================
   if (isGuest) {
     return (
-      <main className="mx-auto max-w-md px-4 py-10">
+      <main data-screen="login" className="mx-auto max-w-md px-4 py-10">
         <div className="mb-4 flex justify-center">
           <Mascot pose="point" h={110} />
         </div>
@@ -520,9 +520,9 @@ export default function LoginPage() {
   // ================= visitor（未ログイン） =================
   const title = mode === "signup" ? "新規登録" : mode === "reset" ? "パスワード再設定" : "ログイン";
   return (
-    <main className="mx-auto max-w-md px-4 py-10">
-      <div className="mb-4 flex justify-center">
-        <Mascot pose="wave" h={110} />
+    <main data-screen="login" className="mx-auto max-w-md px-4 py-10">
+      <div className="sc-access">
+        <Mascot pose="wave" h={110} /><p>好きな作品の放送予定を<br/>ひとつのカレンダーに。</p>
       </div>
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">{title}</h1>
 

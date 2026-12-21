@@ -121,17 +121,17 @@ export default function NotificationsPage() {
   }, [user]);
 
   if (loading) {
-    return <main className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
+    return <main data-screen="notice" className="mx-auto max-w-2xl px-4 py-10 text-sm text-ink-2">読み込み中…</main>;
   }
   if (!user) {
     return (
-      <main className="mx-auto max-w-md px-4 py-10">
-        <p className="text-sm text-ink-2">ログインすると通知と履歴が使えます。</p>
+      <main data-screen="notice" className="mx-auto max-w-md px-4 py-10">
+        <div className="sc-sign"><Mascot pose="device" h={85} /><h1>通知</h1><p>マイリストの作品に新しい放送や配信の予定が入ると、ここで確認できます。</p></div>
         <Link
           href="/login"
           className="mt-3 inline-block rounded-full bg-amber-deep px-4 py-2 text-sm font-bold text-white"
         >
-          ログイン
+          ログインする
         </Link>
       </main>
     );
@@ -178,7 +178,7 @@ export default function NotificationsPage() {
     .filter((g) => g.items.length > 0);
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-6 lg:max-w-3xl lg:px-8">
+    <main data-screen="notice" className="mx-auto max-w-2xl px-4 py-6 lg:max-w-3xl lg:px-8">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Mascot pose="device" h={60} />
@@ -190,13 +190,14 @@ export default function NotificationsPage() {
           disabled={unreadCount === 0}
           className="rounded-full bg-amber-soft px-3 py-1 text-xs font-bold text-amber-ink disabled:opacity-40"
         >
-          ✓✓ 全既読{unreadCount > 0 ? `（${unreadCount}）` : ""}
+          すべて既読にする
         </button>
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="sc-inbox-tabs mt-3 flex flex-wrap gap-2">
         <button
           type="button"
+          aria-pressed={unreadOnly}
           onClick={() => setUnreadOnly((value) => !value)}
           className={`rounded-full px-3 py-1 text-xs font-bold transition ${
             unreadOnly
@@ -210,6 +211,7 @@ export default function NotificationsPage() {
           <button
             key={t.key}
             type="button"
+            aria-pressed={filter === t.key}
             onClick={() => setFilter(t.key)}
             className={`rounded-full px-3 py-1 text-xs font-bold transition ${
               filter === t.key ? "bg-amber-deep text-white" : "bg-amber-soft text-amber"
@@ -230,14 +232,14 @@ export default function NotificationsPage() {
               <p>まだ通知はありません。作品を登録すると、新話や配信入りが届きます。</p>
             </>
           ) : (
-            <p>この種別の通知はありません。</p>
+            <p>{unreadOnly ? "この条件の未読通知はありません。" : "この種別の通知はありません。"}</p>
           )}
         </div>
       ) : (
         <div className="mt-5 space-y-6">
           {groups.map((g) => (
             <section key={g.label}>
-              <h2 className="text-xs font-bold text-ink-2">{g.label}</h2>
+              <h2 className="font-bold">{g.label}</h2>
               <ul className="mt-2 space-y-2">
                 {g.items.map((n) => {
                   const k = kindInfo(n.kind);
@@ -278,7 +280,7 @@ export default function NotificationsPage() {
                           {k.label}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block whitespace-pre-line text-sm text-ink">
+                          <span className="block whitespace-pre-line text-ink">
                             {n.text}
                           </span>
                           <span className="mt-0.5 block text-[10px] text-ink-2">
@@ -286,7 +288,7 @@ export default function NotificationsPage() {
                           </span>
                         </span>
                         {!n.read && (
-                          <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-amber-deep" />
+                          <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-amber"><span className="sr-only">未読</span></span>
                         )}
                       </div>
 

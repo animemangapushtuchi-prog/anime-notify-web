@@ -90,7 +90,7 @@ export default function SurveyPage() {
 
   if (done) {
     return (
-      <main className="mx-auto max-w-md px-4 py-16 text-center">
+      <main data-screen="survey" className="mx-auto max-w-md px-4 py-16 text-center">
         <p className="text-2xl">🙏</p>
         <p className="mt-2 text-lg font-extrabold text-ink">ご協力ありがとうございました！</p>
         <p className="mt-1 text-sm text-ink-2">いただいた感想は次の改善に活かします。</p>
@@ -102,7 +102,7 @@ export default function SurveyPage() {
   }
 
   return (
-    <main className="mx-auto max-w-md px-4 py-6">
+    <main data-screen="survey" className="mx-auto max-w-md px-4 py-6">
       <h1 className="text-[28px] font-black leading-tight text-ink lg:text-[34px]">ベータ版アンケート</h1>
       <p className="mt-1 text-sm text-ink-2">匿名・1分で終わります。感想が次のアップデートに直結します。</p>
 

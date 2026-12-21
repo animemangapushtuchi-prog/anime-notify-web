@@ -99,7 +99,7 @@ const makeKey = (mode: string, target: Target, q: string, sk: string, tags: stri
 export default function SearchPage() {
   // 上部の検索欄から来たときの ?q= を読むため（読み込みはブラウザ側だけ）
   return (
-    <Suspense fallback={<main className="mx-auto max-w-[1440px] px-4 pb-6 pt-6 text-sm text-ink-2 sm:px-6 xl:px-[52px]">読み込み中…</main>}>
+    <Suspense fallback={<main data-screen="search" className="mx-auto max-w-[1440px] px-4 pb-6 pt-6 text-sm text-ink-2 sm:px-6 xl:px-[52px]">読み込み中…</main>}>
       <SearchInner />
     </Suspense>
   );
@@ -120,6 +120,9 @@ function SearchInner() {
   const [hasNext, setHasNext] = useState(false);
   const [loading, setLoading] = useState(true);
   const [paging, setPaging] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [searchError, setSearchError] = useState("");
+  const [failedPage, setFailedPage] = useState<number | null>(null);
   const [searched, setSearched] = useState(false);
 
   const [sug, setSug] = useState<Suggestion[]>([]);
@@ -218,6 +221,8 @@ function SearchInner() {
   };
 
   useEffect(() => {
+    setSearchError("");
+    setFailedPage(null);
     lastState = { q, mode, sortKey, tags, target };
     if (entity && !target) {
       setItems([]);
@@ -254,8 +259,12 @@ function SearchInner() {
         searchCache.set(key, { pages: { 1: { items: r.items, hasNext: r.hasNextPage } }, page: 1, scrollY: 0 });
         setLoading(false);
         setSearched(true);
-      } catch {
+      } catch (error) {
         if (ctrl.signal.aborted) return;
+        setSearchError(error instanceof Error && error.message === "AniList 429"
+          ? "検索が混み合っています。少し待ってから、もう一度お試しください。"
+          : "検索結果を読み込めませんでした。通信状況を確認して、もう一度お試しください。");
+        setPage(1);
         setItems([]);
         setHasNext(false);
         setLoading(false);
@@ -267,7 +276,7 @@ function SearchInner() {
       ctrl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, mode, sortKey, tags, target]);
+  }, [q, mode, sortKey, tags, target, retry]);
 
   useEffect(() => {
     if (!sugOpen || !q.trim()) return;
@@ -307,7 +316,9 @@ function SearchInner() {
 
   async function goToPage(n: number) {
     if (n < 1 || n === page || loading || paging) return;
-    const ent = searchCache.get(keyRef.current);
+    setFailedPage(null);
+    const requestedKey = keyRef.current;
+    const ent = searchCache.get(requestedKey);
     if (ent?.pages[n]) {
       setItems(ent.pages[n].items);
       setPage(n);
@@ -319,6 +330,7 @@ function SearchInner() {
     setPaging(true);
     try {
       const r = await fetchPage(n);
+      if (requestedKey !== keyRef.current) return;
       if (r.items.length === 0 && n > 1) {
         // 実データの終端（AniListのhasNext誤り／成人向け除外で空）。今のページに留まり次を無効化。
         setHasNext(false);
@@ -334,7 +346,7 @@ function SearchInner() {
       }
       scrollToTop();
     } catch {
-      /* noop */
+      if (requestedKey === keyRef.current) setFailedPage(n);
     } finally {
       setPaging(false);
     }
@@ -365,12 +377,12 @@ function SearchInner() {
       : cur.label;
 
   return (
-    <main className="mx-auto max-w-[1440px] px-4 pb-6 pt-5 sm:px-6 lg:pt-7 xl:px-[52px]">
+    <main data-screen="search" className="mx-auto max-w-[1440px] px-4 pb-6 pt-5 sm:px-6 lg:pt-7 xl:px-[52px]">
       <h1 className="text-[26px] font-black leading-tight tracking-[0.03em] text-ink sm:text-[32px]">
         {q.trim() && cur.kind === "media" && !target ? "作品の検索結果" : "作品をさがす"}
       </h1>
 
-      <div className="relative mt-5">
+      <div className="sc-query relative mt-5">
         <svg aria-hidden="true" className="pointer-events-none absolute left-5 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-ink-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
         <input
           type="search"
@@ -425,10 +437,11 @@ function SearchInner() {
         )}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="sc-kinds mt-3 flex flex-wrap gap-2">
         {MODES.map((m) => (
           <button
             key={m.key}
+            aria-pressed={mode===m.key}
             type="button"
             onClick={() => {
               setSug([]);
@@ -463,8 +476,8 @@ function SearchInner() {
         </div>
       )}
 
-      <div ref={listTopRef} className="mt-3 flex items-center justify-between scroll-mt-4">
-        <h2 className="text-xs font-bold text-amber-ink">{header}</h2>
+      <div data-results ref={listTopRef} className="mt-3 flex items-center justify-between scroll-mt-4">
+        <h2 className="text-xs font-bold text-amber-ink">{header === "検索結果" && items.length ? items.length + "件" + (hasNext || page > 1 ? "（このページ）" : "") : header}</h2>
         {!entity && (
           <select value={sortKey} onChange={(e) => setSortKey(e.target.value)} className="rounded-full border border-line bg-panel px-2 py-1 text-xs font-bold text-ink">
             {SORTS.map((s) => (
@@ -482,6 +495,14 @@ function SearchInner() {
         </div>
       ) : loading ? (
         <p className="mt-4 text-sm text-ink-2">読み込み中…</p>
+      ) : searchError ? (
+        <div role="alert" className="mt-5 rounded-2xl border border-line bg-panel p-5 text-center">
+          <p className="font-bold">{searchError}</p>
+          <button type="button" className="mt-4 rounded-xl bg-amber px-5 font-bold text-night"
+            onClick={() => setRetry((count) => count + 1)}>
+            もう一度検索する
+          </button>
+        </div>
       ) : items.length === 0 && searched ? (
         <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-line bg-panel p-6 text-center text-sm text-ink-2">
           <Mascot pose="worried" h={110} />
@@ -494,7 +515,7 @@ function SearchInner() {
         </div>
       ) : (
         <>
-          <ul className={`mt-1 grid grid-cols-1 transition-opacity min-[961px]:grid-cols-2 min-[961px]:gap-x-[42px] min-[1180px]:grid-cols-3 min-[1180px]:gap-x-[26px] ${paging ? "opacity-50" : ""}`}>
+          <ul data-rows className={`mt-1 grid grid-cols-1 transition-opacity min-[961px]:grid-cols-2 min-[961px]:gap-x-[42px] min-[1180px]:grid-cols-3 min-[1180px]:gap-x-[26px] ${paging ? "opacity-50" : ""}`}>
             {groups.map((g0) => {
               // シリーズの代表は、確認済みの配信先がある作品を先にする（配信先の発表前の続編が代表になって、見られる作品が隠れないように）
               const all = [g0.rep, ...g0.members];
@@ -539,6 +560,14 @@ function SearchInner() {
             })}
           </ul>
 
+          {failedPage !== null && (
+            <div role="alert" className="mt-4 text-center">
+              <p>{failedPage}ページ目を読み込めませんでした。</p>
+              <button type="button" className="font-bold text-amber" onClick={() => goToPage(failedPage)}>
+                もう一度読み込む
+              </button>
+            </div>
+          )}
           {(page > 1 || hasNext) && (
             <>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
