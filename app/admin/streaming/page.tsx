@@ -44,6 +44,34 @@ const toDateInput = (sec: number | null) =>
 const fromDateInput = (v: string) =>
   v ? Math.floor(new Date(`${v}T00:00:00+09:00`).getTime() / 1000) : null;
 
+// 長いURLは見た目だけ折り返す。貼り付け時の改行は従来のURL入力欄と同じく除く。
+function EntryField({ label, hint, value, url = false, onChange }: {
+  label: string;
+  hint: string;
+  value: string;
+  url?: boolean;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="entry-field">
+      <span>{label} <small>{hint}</small></span>
+      <span className="entry-text">
+        <textarea
+          rows={1}
+          wrap="soft"
+          inputMode={url ? "url" : "text"}
+          autoCapitalize={url ? "none" : undefined}
+          spellCheck={url ? false : undefined}
+          value={value}
+          onChange={(ev) => onChange(url ? ev.target.value.replace(/[\r\n]/g, "") : ev.target.value)}
+        />
+        {/* 内容に応じた自動伸縮に未対応のブラウザで、同じ幅の文字から高さを決める */}
+        <span aria-hidden="true">{value}{"\u200b"}</span>
+      </span>
+    </label>
+  );
+}
+
 export default function AdminStreamingPage() {
   const { user, loading } = useAuth();
   const [seasonKey, setSeasonKey] = useState(currentSeasonKey());
@@ -634,31 +662,19 @@ export default function AdminStreamingPage() {
                     )}
                   </p>
                 )}
-                <div className="mt-2 flex flex-col gap-2 md:flex-row">
-                  <input
-                    type="url"
-                    value={e.sourceUrl}
-                    onChange={(ev) => patch(e.id, { sourceUrl: ev.target.value })}
-                    placeholder="出典URL（確認済みにするには必須）"
-                    className="w-full rounded border border-line px-2 py-1 text-[11px]"
-                  />
-                  <input
-                    type="url"
-                    value={e.watchUrl}
-                    onChange={(ev) => patch(e.id, { watchUrl: ev.target.value })}
-                    placeholder={`${e.serviceName}の作品ページURL（公式サイトに載っているもの・任意）`}
-                    className="w-full rounded border border-line px-2 py-1 text-[11px]"
-                  />
-                  <input
-                    type="text"
-                    value={e.note}
-                    onChange={(ev) => patch(e.id, { note: ev.target.value })}
-                    placeholder="管理メモ（一般には出ません）"
-                    className="w-full rounded border border-line px-2 py-1 text-[11px]"
-                  />
-                  <button type="button" onClick={() => save(e)} disabled={busy} className="flex-none rounded-full bg-amber-deep px-4 py-1.5 text-xs font-bold text-white disabled:opacity-50">
-                    保存
-                  </button>
+                <div className="entry-links">
+                  <EntryField label="出典URL" hint="確認済みにする場合は必須" url
+                    value={e.sourceUrl} onChange={(sourceUrl) => patch(e.id, { sourceUrl })} />
+                  <EntryField label={e.serviceName + "の作品ページURL"} hint="任意・公式サイト掲載分のみ" url
+                    value={e.watchUrl} onChange={(watchUrl) => patch(e.id, { watchUrl })} />
+                  <div className="entry-note">
+                    <EntryField label="管理メモ" hint="非公開"
+                      value={e.note} onChange={(note) => patch(e.id, { note })} />
+                    <button type="button" onClick={() => save(e)} disabled={busy}
+                      className="rounded-xl bg-amber px-5 font-bold text-night disabled:opacity-50">
+                      保存
+                    </button>
+                  </div>
                 </div>
               </li>
             );

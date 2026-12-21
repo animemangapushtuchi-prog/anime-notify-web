@@ -541,3 +541,88 @@ main[data-screen=editor] li label:has(input[type=checkbox]){min-height:44px}
   .sc-inbox-tabs button{padding-inline:2px;border-radius:10px}
   .sc-inbox-tabs button:first-child{grid-column:1/-1;justify-self:start;padding-inline:14px}
 }
+
+/* 作品のリンクと解除操作の間を空け、同じ行のボタンを下端にそろえる。 */
+.my-work {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.my-work > a { width: 100%; }
+.my-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 88px;
+  min-height: 46px;
+  margin-top: auto;
+  border: 1px solid #59677d;
+  border-radius: 12px;
+  background: #202b3d;
+  color: #e3eaf5;
+  font-size: 16px;
+  font-weight: 700;
+}
+.my-remove:enabled:is(:hover,:focus-visible) {
+  background: #392730;
+  border-color: #df9495;
+  color: #ffc8c8;
+}
+
+/* 出典と配信先は同じ段に並べ、管理メモには横幅を使う。 */
+.entry-links, .entry-note, .entry-field, .entry-text {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.entry-links {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  gap: 14px;
+  align-items: start;
+}
+.entry-note { grid-column: 1 / -1; align-items: end; gap: 10px; }
+.entry-note button { min-height: 48px; font-size: 16px; }
+.entry-field { gap: 6px; font-weight: 700; font-size: 16px; }
+.entry-field small {
+  display: inline-block;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--mist);
+}
+.entry-text > * {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 12px;
+  border: 1px solid #51617b;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.entry-text textarea {
+  background: #141c2b;
+  color: #f6f9ff;
+  resize: none;
+  overflow: hidden;
+}
+.entry-text > span { visibility: hidden; }
+@supports (field-sizing: content) {
+  .entry-text textarea { field-sizing: content; }
+  .entry-text > span { display: none; }
+}
+@media (min-width: 720px) {
+  .entry-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .entry-field > span:first-child { display: flex; flex-direction: column; }
+  .entry-note { grid-template-columns: minmax(0, 1fr) auto; }
+  .entry-note .entry-field > span:first-child { display: block; }
+}

@@ -121,7 +121,7 @@ export default function MyListView({ preview }: { preview: PreviewEntry[] }) {
       ) : (
         <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
           {works.map((w) => (
-            <li key={w.id}>
+            <li key={w.id} className="my-work">
               <Link href={`/work/${w.id}`} className="group block">
                 <div className="aspect-[2/3] overflow-hidden rounded-xl bg-black/5">
                   {w.cover && (
@@ -141,9 +141,15 @@ export default function MyListView({ preview }: { preview: PreviewEntry[] }) {
                 type="button"
                 onClick={() => unregister(w.id)}
                 disabled={busyId === w.id}
-                className="mt-1 text-[11px] font-bold text-ink-2 hover:text-red-600 disabled:opacity-50"
+                aria-label={w.title + "の登録を解除"}
+                aria-busy={busyId === w.id}
+                className="my-remove disabled:opacity-50"
               >
-                {busyId === w.id ? "…" : "解除"}
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" />
+                  <path d="M6 10h8" />
+                </svg>
+                {busyId === w.id ? "解除中" : "解除"}
               </button>
             </li>
           ))}
