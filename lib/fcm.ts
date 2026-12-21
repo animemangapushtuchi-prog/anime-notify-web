@@ -7,6 +7,7 @@
 import type { Messaging } from "firebase/messaging";
 import { doc, setDoc, deleteDoc, serverTimestamp } from "firebase/firestore/lite";
 import { app, db, VAPID_KEY } from "@/lib/firebase";
+import { foregroundNotice, type ForegroundNotice } from "./foregroundNotice";
 
 let _messaging: Messaging | null = null;
 let _currentToken: string | null = null;
@@ -210,12 +211,12 @@ export async function showLocalTestNotification(): Promise<PushTestResult> {
 
 // 前面通知の購読（アプリを見ている最中の通知をトーストで出すため）
 export async function subscribeForeground(
-  cb: (title: string, body: string) => void
+  cb: (notice: ForegroundNotice) => void
 ): Promise<() => void> {
   const messaging = await getMessagingSafe();
   if (!messaging) return () => {};
   const { onMessage } = await messagingApi();
   return onMessage(messaging, (payload) => {
-    cb(payload.notification?.title ?? "アニメ新着情報", payload.notification?.body ?? "");
+    cb(foregroundNotice(payload, window.location.origin));
   });
 }
