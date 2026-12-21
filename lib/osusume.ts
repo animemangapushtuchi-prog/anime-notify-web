@@ -4,6 +4,8 @@
 import fs from "fs";
 import path from "path";
 
+export type ArticleLink = { label: string; href: string };
+
 export type OsusumeEntry = {
   rank: number;
   workId?: number; // AniList作品ID（あると /work/[id] へリンク＋表紙自動補完）
@@ -17,6 +19,7 @@ export type OsusumeEntry = {
 // 読み物としての本文（見出し＋段落）。ランキング形式でない解説記事はこちらを使う。
 // text のほかに、比較表(table)や横棒グラフ(bars)を section 単位で置ける。
 export type OsusumeSection = {
+  links?: ArticleLink[];
   heading: string;
   text?: string; // 段落は \n\n で区切る
   table?: {
@@ -83,6 +86,7 @@ export function articleWorkIds(o: Osusume): number[] {
 }
 
 export type Osusume = {
+  links?: ArticleLink[];
   slug: string;
   title: string;
   description?: string;

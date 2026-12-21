@@ -2,12 +2,36 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import type { Metadata } from "next";
-import { getOsusume, listOsusumeSlugs, listOsusume, articleWorkIds, tocOf } from "@/lib/osusume";
+import { getOsusume, listOsusumeSlugs, listOsusume, articleWorkIds, tocOf, type ArticleLink } from "@/lib/osusume";
 import Mascot from "@/components/Mascot";
 import { fetchWorkBriefs, type WorkBrief } from "@/lib/anilist";
 import OsusumeThumb from "@/components/OsusumeThumb";
 
 export const revalidate = 3600;
+
+function ArticleLinks({ links, buttons = false }: { links: ArticleLink[]; buttons?: boolean }) {
+  return (
+    <div className={buttons ? "relative mt-5 flex flex-wrap gap-2" : "mt-4 flex flex-wrap gap-x-5 gap-y-3"}>
+      {links.map(({ href, label }, index) => {
+        const className = buttons
+          ? `rounded-xl px-4 py-3 text-center text-sm font-bold max-sm:w-full ${index === 0
+            ? "bg-amber-ink text-night hover:bg-white"
+            : "border border-line bg-panel text-ink hover:border-amber"}`
+          : "text-sm font-bold text-amber-ink underline underline-offset-4 hover:text-ink";
+        if (href.startsWith("/") && !href.startsWith("//")) {
+          return <Link key={href} href={href} className={className}>{label} ›</Link>;
+        }
+        const external = href.startsWith("https://");
+        if (!external && !href.startsWith("#")) return null;
+        return (
+          <a key={href} href={href} className={className}>
+            {label} <span aria-hidden="true">{external ? "↗" : "↓"}</span>
+          </a>
+        );
+      })}
+    </div>
+  );
+}
 
 // 記事で使う作品の表紙・タイトル。generateMetadata（OGP画像）と本文で同じ結果を使い回し、
 // AniList への問い合わせを1記事1回に抑える（ビルド時のレート制限対策）
@@ -186,6 +210,7 @@ export default async function OsusumeDetail({
           <h1 className="relative mt-2 max-w-4xl text-[24px] font-black leading-[1.35] lg:text-[36px]">{o.title}</h1>
           {o.updatedAt && <p className="relative mt-3 text-xs text-white/65">更新 <span className="num">{o.updatedAt}</span></p>}
           {o.intro && <p className="relative mt-4 max-w-3xl whitespace-pre-line text-[14px] leading-[1.95] text-white/80">{o.intro}</p>}
+          {o.links && <ArticleLinks links={o.links} buttons />}
         </div>
       </section>
 
@@ -435,6 +460,7 @@ export default async function OsusumeDetail({
                   {s.table.note && <p className="mt-2 text-[11px] text-ink-2">{s.table.note}</p>}
                 </div>
               )}
+              {s.links && <ArticleLinks links={s.links} />}
             </section>
           ))}
         </article>
