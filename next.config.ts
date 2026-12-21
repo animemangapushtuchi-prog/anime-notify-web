@@ -25,6 +25,8 @@ const REMOVED_REVIEW_ARTICLES: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
+  // トップとサイトマップの生成中に外部データの再取得を待てるようにする（秒）。
+  staticPageGenerationTimeout: 180,
   async redirects() {
     return [
       ...REMOVED_ARTICLES.map((slug) => ({
