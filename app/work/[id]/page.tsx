@@ -1,4 +1,9 @@
-import { cache } from "react";
+import { cache, type CSSProperties } from "react";
+import { Icon } from "@/components/winter/icons";
+import { calendar, toOffer } from "@/components/winter/model";
+import { ShareWork, WorkPopup } from "./WorkPopup";
+import Logo from "@/components/Logo";
+import "./work.css";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -170,6 +175,40 @@ function calNote(ev: NonNullable<Awaited<ReturnType<typeof workEvent>>>): string
   return `${from}${md} ${time}${where} ${span}を、いつものカレンダーに追加できます（新しいカレンダーは増えません）。`;
 }
 
+
+function premiere(plan: NonNullable<ReturnType<typeof scheduledWork>>) {
+  const [year, month, day] = plan.start.split("-").map(Number);
+  const label = plan.kind === "movie" ? "映画公開" : "初回放送";
+  const dow = day ? WD_CAL[new Date(Date.UTC(year, month - 1, day)).getUTCDay()] : "";
+  const clock = day && plan.slot.includes(dow + "曜") ? plan.slot.match(/\d{1,2}:\d\d/)?.[0] : undefined;
+  const [hour, minutes] = clock?.split(":").map(Number) ?? [];
+  const next = new Date(Date.UTC(year, month - 1, day + 1));
+  const late = hour >= 24
+    ? "翌 " + (next.getUTCMonth() + 1) + "月" + next.getUTCDate() + "日（" + WD_CAL[next.getUTCDay()] +
+      "）午前" + (hour - 24) + "時" + (minutes ? minutes + "分" : "")
+    : "";
+  const monthDays = calendar(plan.start.slice(0, 7));
+  const blanks = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7;
+  const monthView = day ? <div className="calbox">
+    <div className="calhead"><b>{year}年 {month}月</b><span>{label}</span></div>
+    <div className="cal">
+      {Array.from("月火水木金土日", d => <small key={d}>{d}</small>)}
+      {Array.from({ length: blanks }, (_, i) => <i key={i} />)}
+      {monthDays.map((iso, i) => iso === plan.start
+        ? <b key={iso} aria-label={label + " " + startLabel(iso)}>{i + 1}</b>
+        : <i key={iso}>{i + 1}</i>)}
+    </div>
+    {plan.slot && <p>{plan.slot}</p>}
+  </div> : null;
+  const when = <div className="day">
+    <div className="eyebrow"><Icon name="tv" />{label}{plan.tv && <><i />{plan.tv}</>}</div>
+    <div className="time">{month}<span>月</span>{day ? <>{day}<span>日</span><em>（{dow}）</em></> : <span>予定</span>}
+      {clock && <b>{clock}</b>}</div>
+    <p className="midnight">{late || plan.slot}</p>
+  </div>;
+  return { when, monthView };
+}
+
 export default async function WorkPage({
   params,
 }: {
@@ -180,7 +219,6 @@ export default async function WorkPage({
   if (!r) notFound();
   const { d, wiki } = r;
   const confirmed = await loadConfirmed(d.id, d.seasonLabel);
-  const checkedLabel = latestCheckedLabel(confirmed);
   const upcoming = isUpcoming(confirmed, d.status);
   const slots = await loadSlots(d.title, d.status);
   // 「次回のテレビ放送」と「ネット配信」の番組表もサーバーで用意する（ブラウザから Firestore を読まない。2026-11-17）
@@ -195,7 +233,7 @@ export default async function WorkPage({
     ...(plan ? [{ q: `「${d.title}」はいつから${plan.kind === "movie" ? "公開" : "放送"}されますか？`, a: `${planLine(d.title, plan)}（公式サイトで${plan.checkedAt.replaceAll("-", "/")}に確認）` }] : []),
     ...workFaq(
       { title: d.title, status: d.status, episodes: d.episodes, isSeries: !["映画", "MV"].includes(d.type) },
-      confirmed,
+      confirmed.map(c => ({ ...c, availability: toOffer(c).fee })),
       slots
     ),
   ];
@@ -211,143 +249,62 @@ export default async function WorkPage({
       ? streamNotice(d.title, serviceNameOf(firstSvc.serviceKey))
       : null;
 
+  const { when, monthView } = plan ? premiere(plan) : { when: null, monthView: null };
+  const title = d.title.replace(/\s*(第\d+期|2nd Season)$/, "").trim() || d.title;
+  const part = d.title.slice(title.length).trim().replace(/^2nd Season$/, "第2期");
+  const long = title.length > 16 || (plan?.tv.length ?? 0) > 16;
+  const series = d.id === 204363;
+  const poster = d.coverUrl || plan?.cover;
+  const comparison = season?.key === "2027-winter";
+  const seasonPath = season ? "/streaming/" + season.key : "/streaming/library";
+  const showSpecial = series && plan?.start === "2027-01-18";
+
   return (
-    <main className="mx-auto max-w-[1280px] px-4 pb-6 sm:px-6 xl:px-[52px]">
+    <main className={"work-detail" + (long ? " long" : "")}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(workJsonLd(d, altNames, faq, season)).replace(/</g, "\\u003c") }}
       />
-      <nav aria-label="パンくずリスト" className="pb-4 pt-5 text-[13px] text-ink-2">
-        <ol className="flex flex-wrap items-center gap-1">
-          <li><Link href="/" className="transition hover:text-ink hover:underline">ホーム</Link></li>
-          {season && (
-            <>
-              <li aria-hidden="true" className="text-ink-2/60">/</li>
-              <li><Link href={`/streaming/${season.key}`} className="transition hover:text-ink hover:underline">{season.label}</Link></li>
-            </>
-          )}
-          <li aria-hidden="true" className="text-ink-2/60">/</li>
-          <li aria-current="page" className="line-clamp-1 text-ink">{d.title}</li>
-        </ol>
-      </nav>
-
-      {/* 2026-12 レイアウト改修：縦表紙と作品名のすぐ近くに「どこで見られるか」、その直下に「通知を受け取る」、続けてよくある質問。
-          スマホは「表紙｜作品名」の下に各節を縦に並べる。PC は表紙を左に固定し、右の列に各節を並べる */}
-      <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-x-4 gap-y-6 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-x-7 lg:grid-cols-[240px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10">
-        <div className="lg:sticky lg:top-6 lg:row-span-2 lg:self-start">
-          <span className="block aspect-[5/7] overflow-hidden rounded-md bg-panel-2">
-            {d.coverUrl ? (
+      <header>
+        <nav className="wrap nav" aria-label="作品ページ">
+          <Logo />
+          <Link className="back flex bold" href={seasonPath}><Icon name="prev" />
+            {season ? season.label.replace(/^\d+年/, "") + "一覧" : "配信一覧"}
+          </Link>
+          <div className="flex tail">
+            <Link href="/me">マイリスト</Link>
+            {comparison && <Link href={seasonPath + "?view=compare"}>配信先を比較</Link>}
+            <ShareWork url={SITE + "/work/" + d.id} />
+          </div>
+        </nav>
+      </header>
+      <div className="hero" style={poster ? { "--poster": "url(" + JSON.stringify(poster) + ")" } as CSSProperties : undefined}>
+        <div className={"wrap intro" + (monthView ? "" : " no-calendar")}>
+          <div className="art">
+            {poster ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={d.coverUrl} alt={d.title} className="h-full w-full object-cover object-[center_17%]" />
-            ) : (
-              <span className="flex h-full items-center justify-center text-[11px] text-ink-2">画像なし</span>
-            )}
-          </span>
-        </div>
-
-        <header className="min-w-0 self-center lg:self-start">
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] tracking-[0.05em] text-period">
-            {d.seasonLabel && <span>{d.seasonLabel}</span>}
-            <span>{d.type}</span>
-            <span className={d.status === "放送中" ? "font-bold text-[#FF9C9C]" : ""}>{d.status}</span>
-          </p>
-          <h1 className="mt-1.5 text-[22px] font-black leading-[1.3] [overflow-wrap:anywhere] sm:text-[32px] lg:text-[38px]">{d.title}</h1>
-          {d.titleRomaji && <p className="mt-1 text-xs text-ink-2 sm:text-sm">{d.titleRomaji}</p>}
-          {altNames.length > 0 && <p className="mt-1 text-xs text-ink-2">別名：{altNames.join("、")}</p>}
-          <dl className="mt-3 hidden flex-wrap gap-x-6 gap-y-1 text-[14px] sm:flex">
-            <div className="flex gap-2"><dt className="text-ink-2">話数</dt><dd>{d.episodes != null ? <><span className="num">{d.episodes}</span>話</> : "未定"}</dd></div>
-            {d.sourceJa && <div className="flex gap-2"><dt className="text-ink-2">原作</dt><dd>{d.sourceJa}</dd></div>}
-            {d.studios.length > 0 && <div className="flex gap-2"><dt className="text-ink-2">制作</dt><dd>{d.studios.join("、")}</dd></div>}
-          </dl>
-        </header>
-
-        <div className="col-span-2 min-w-0 lg:col-span-1 lg:col-start-2">
-          {/* どこで見られるか：ネット配信（開始日・毎週の配信時刻）とテレビ（局と放送時刻）を分けて出す */}
-          <section aria-labelledby="where-h" className="border-t border-line pt-5">
-            <h2 id="where-h" className="text-[21px] font-black text-ink">どこで見られるか</h2>
-            <div className={`mt-3 gap-x-10 ${showTv ? "md:grid md:grid-cols-2" : ""}`}>
-              <div className="min-w-0">
-                <h3 className="text-[15px] font-bold text-period">ネット配信</h3>
-                {confirmed.length > 0 && (
-                  <p className="mt-1 text-sm leading-relaxed text-ink">
-                    「{d.title}」は、{orderServices(confirmed).map((c) => c.serviceName).join("・")}で{upcoming ? "配信予定です" : "配信されています"}。
-                    {checkedLabel && <span className="text-xs text-ink-2">（{checkedLabel}確認）</span>}
-                    {/* 定番作品は U-NEXT だけを照合している。そのサービスだけという意味に読まれないように書く */}
-                    {confirmed.length === 1 && !confirmed[0].isExclusive && (
-                      <span className="text-xs text-ink-2"> ほかのサービスでも配信されている場合があります。</span>
-                    )}
-                  </p>
-                )}
-                {/* 確認済みデータはサーバーで読んで渡す（HTMLに入る）。番組表(配信枠)の統合だけクライアント側で行う */}
-                <StreamingLinks
-                  items={d.streaming.map((s) => ({ name: s.name, url: s.url }))}
-                  title={d.title}
-                  workId={d.id}
-                  confirmed={confirmed}
-                  seasonKey={seasonKeyFromLabel(d.seasonLabel) ?? undefined}
-                  streamPrograms={streamProgs}
-                  streamUpdatedAt={streamSched.updatedAt}
-                />
-                {/* 紹介リンク（PR）は、この作品で確認済みのサービスだけ。content/ads.json に登録が無ければ何も出ない */}
-                <AffiliateLinks serviceKeys={confirmed.map((c) => c.serviceKey)} className="mt-3" />
-              </div>
-              {/* 放送が終わった作品にはテレビ放送の欄を出さない */}
-              {showTv && (
-                <div className="mt-6 min-w-0 md:mt-0">
-                  <h3 className="text-[15px] font-bold text-period">テレビ放送<span className="ml-2 text-xs font-normal text-ink-2">地上波・BS・CS</span></h3>
-                  {/* 次回のテレビ放送（ネット配信チャンネルは除外） */}
-                  <NextBroadcast
-                    title={d.title}
-                    initialProg={nextProg}
-                    // 公式サイトで確かめた放送予定があるときは、AniList の予定（日付がずれていることがある）を出さない
-                    fallbackAt={plan ? null : (d.nextAiringAt ?? null)}
-                    fallbackEp={plan ? null : (d.nextEpisode ?? null)}
-                  />
-                  {plan && slots.length === 0 ? (
-                    <p className="mt-2 text-sm leading-relaxed text-ink">
-                      {planLine(d.title, plan)}
-                      <a href={plan.sourceUrl} target="_blank" rel="noopener noreferrer" className="ml-1 text-xs font-bold text-amber-ink underline-offset-2 hover:underline">公式サイト ↗</a>
-                    </p>
-                  ) : (
-                    <>
-                      <BroadcastInfo slots={slots} />
-                      <p className="mt-1 text-[10px] text-ink-2">出典：しょぼいカレンダー</p>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* 主題歌（公式サイトで曲名と歌手を確かめたものだけ。2026-12-10） */}
-          {(() => {
-            const sw = songsOfWork(d.id);
-            if (!sw) return null;
-            return (
-              <section aria-labelledby="songs-h" className="mt-6 border-t border-line pt-5">
-                <h2 id="songs-h" className="text-[21px] font-black text-ink">主題歌</h2>
-                <ul className="mt-3 space-y-2">
-                  {sw.songs.map((s) => (
-                    <li key={`${s.role}-${s.title}`} className="text-[15px] leading-snug text-ink">
-                      <span className="mr-2 text-[12.5px] font-bold text-[#FF8FB8]">{ROLE_LONG[s.role]}</span>
-                      <span className="font-bold">「{s.title}」</span>
-                      <span className="ml-1.5 text-[13.5px] text-ink-2">{s.artist}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-2 text-[12px] text-ink-2">
-                  <a href={sw.songs[0].sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">出典：公式サイト ↗</a>
-                  <Link href={`/streaming/${sw.season}/songs`} className="ml-3 font-bold text-bell hover:underline">ほかの作品の主題歌 ›</Link>
-                </p>
-              </section>
-            );
-          })()}
-
-          {/* 通知を受け取る */}
-          <section aria-labelledby="notify-h" className="mt-6 border-t border-line pt-5">
-            <h2 id="notify-h" className="text-[21px] font-black text-ink">通知を受け取る</h2>
-            <p className="mt-1 text-sm text-ink-2">この作品の新しい話をお知らせします（放送日・配信サービスに入った日）。</p>
-            <div className="mt-3">
+              <img src={poster} alt={d.title} fetchPriority="high" />
+            ) : <span>画像なし</span>}
+          </div>
+          <div className="info">
+            <div className="meta"><span className="season">{part || d.type || d.status}</span>{season?.label || d.seasonLabel}</div>
+            <h1>{title}{part && <span className="sr-only"> {part}</span>}</h1>
+            {series && <p className="jp">サカモトデイズ</p>}
+            {!long && when}
+            {!plan && <div className="current-air">
+              <p>{d.status}</p>
+              {showTv && <NextBroadcast title={d.title} initialProg={nextProg}
+                fallbackAt={d.nextAiringAt ?? null} fallbackEp={d.nextEpisode ?? null} />}
+            </div>}
+          </div>
+          {long && when}
+          <div className="tools">
+            <WorkPopup className="btn primary" title="放送・配信のお知らせ" openOnRegistration label={<>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M6 10a6 6 0 1 1 12 0v3l2 4H4l2-4ZM10 20q2 3 4 0M12 2v2" />
+              </svg>通知を受け取る
+            </>}>
+              <p>{d.title}</p>
               <RegisterButton
                 work={{
                   id: d.id,
@@ -358,173 +315,108 @@ export default async function WorkPage({
                   episodes: d.episodes ?? undefined,
                 }}
               />
-            </div>
-            {calEv && (
-              <div className="mt-4 max-w-2xl rounded-2xl border border-line bg-panel p-4">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                  <p className="min-w-0 flex-1 basis-64 text-[13px] leading-relaxed text-ink-2">{calNote(calEv)}</p>
-                  <CalButton
-                    variant="labeled"
-                    item={{
-                      id: d.id,
-                      title: d.title,
-                      cover: d.coverUrl,
-                      meta: [d.type, d.seasonLabel].filter(Boolean).join("・"),
-                      status: d.status === "放送中" ? "RELEASING" : "FINISHED",
-                      episodes: d.episodes ?? null,
-                      ev: toPlain(calEv),
-                    }}
-                  />
-                </div>
-                <p className="mt-2 text-[11.5px] leading-relaxed text-ink-2">
+              {mock && (
+              <GuestOnly>
+                <SampleFrame className="mt-5 max-w-md" caption="登録すると、こんな通知が届きます（スマホ・パソコンのブラウザ）">
+                  <NotifyMock title={mock.title} body={mock.body} />
+                </SampleFrame>
+              </GuestOnly>
+              )}
+            </WorkPopup>
+            {(calEv || monthView) && <WorkPopup className="btn" title={plan?.kind === "movie" ? "映画の公開日" : "放送・配信カレンダー"}
+              label={<><Icon name="cal" />カレンダー</>}>
+              {monthView}
+              {plan && !calEv && <p>{planLine(d.title, plan)}</p>}
+              {calEv && <>
+                <p>{calNote(calEv)}</p>
+                <CalButton
+                  variant="labeled" className="calendar-add"
+                  item={{
+                    id: d.id,
+                    title: d.title,
+                    cover: d.coverUrl,
+                    meta: [d.type, d.seasonLabel].filter(Boolean).join("・"),
+                    status: d.status === "放送中" ? "RELEASING" : "FINISHED",
+                    episodes: d.episodes ?? null,
+                    ev: toPlain(calEv),
+                  }}
+                />
+                <p className="mt-2 text-[14px] leading-relaxed text-ink-2">
                   {calEv.source === "syobocal"
                     ? "日時はしょぼいカレンダーの番組表（全局のうち最初の放送）から。休止・特番・放送局による違いは反映されません。"
                     : calEv.guessedCount
                       ? `日時は公式サイトで確かめた枠です。話数がまだ発表されていないので、${calEv.count}回分（1クール）入れます。`
                       : "日時は公式サイトで確かめた枠です。休止・特番・放送局による違いは反映されません。"}
                 </p>
-                <CalendarChooser />
-              </div>
-            )}
-            {mock && (
-            <GuestOnly>
-              <SampleFrame className="mt-5 max-w-md" caption="登録すると、こんな通知が届きます（スマホ・パソコンのブラウザ）">
-                <NotifyMock title={mock.title} body={mock.body} />
-              </SampleFrame>
-            </GuestOnly>
-            )}
-          </section>
-
-          {/* よくある質問：確認済みのデータだけで作る。1問だけだと上の文と同じになるので2問以上のときに出す */}
-          {faq.length >= 2 && (
-            <section aria-labelledby="faq-h" className="mt-6 border-t border-line pt-5">
-              <h2 id="faq-h" className="text-[21px] font-black text-ink">よくある質問</h2>
-              <dl className="mt-2 divide-y divide-line-soft">
-                {faq.map((f) => (
-                  <div key={f.q} className="py-3">
-                    <dt className="text-[15px] font-bold text-ink">{f.q}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-ink-2">{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-
-          {/* 作品について：あらすじへのリンク・ジャンル・PV・公式X・声優・スタッフ・シリーズ */}
-          <section aria-labelledby="about-h" className="mt-6 border-t border-line pt-5">
-            <h2 id="about-h" className="text-[21px] font-black text-ink">作品について</h2>
-            <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[14px] sm:hidden">
-              <div className="flex gap-2"><dt className="text-ink-2">話数</dt><dd>{d.episodes != null ? <><span className="num">{d.episodes}</span>話</> : "未定"}</dd></div>
-              {d.sourceJa && <div className="flex gap-2"><dt className="text-ink-2">原作</dt><dd>{d.sourceJa}</dd></div>}
-              {d.studios.length > 0 && <div className="flex gap-2"><dt className="text-ink-2">制作</dt><dd>{d.studios.join("、")}</dd></div>}
-            </dl>
-            <div className={`mt-3 gap-8 ${d.trailerVideoId ? "md:grid md:grid-cols-[1fr_0.9fr]" : ""}`}>
-              <div className="min-w-0">
-                {/* あらすじの本文は載せない（2026-10-26）。Wikipedia・AniList の文章をそのまま載せると、
-                    ほかのサイトと同じ文章になり「独自の情報が無いページ」と判断されやすいため（AdSense の審査で「有用性の低いコンテンツ」）。
-                    作品の記事だと照合できたときだけ、Wikipedia の記事へのリンクを出す */}
-                {wiki?.url && (
-                  <a
-                    href={wiki.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded border border-[#414d60] px-3 py-1.5 text-[13px] font-bold text-ink transition hover:border-bell"
-                  >
-                    あらすじを Wikipedia で読む <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                {d.genres.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {d.genres.map((g) => (
-                      <Link
-                        key={g}
-                        href={`/search?genre=${encodeURIComponent(g)}`}
-                        className="rounded border border-[#414d60] px-2.5 py-1 text-[12px] text-[#e0e5ed] transition hover:border-bell"
-                      >
-                        #{genreJa(g)}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-                {d.xHandle && (
-                  <a href={`https://x.com/${d.xHandle}`} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center gap-3 py-1">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-black text-lg font-black text-white ring-1 ring-line">X</span>
-                    <span className="flex-1">
-                      <span className="block text-sm font-bold text-ink">公式X（旧Twitter）</span>
-                      <span className="block text-[11px] text-ink-2">最新ポストを見る</span>
-                    </span>
-                    <span className="text-xs font-bold text-amber-ink">開く ›</span>
-                  </a>
-                )}
-              </div>
-              {d.trailerVideoId && (
-                <div className="mt-6 md:mt-0">
-                  <Trailer videoId={d.trailerVideoId} thumb={d.trailerThumb} />
-                </div>
-              )}
-            </div>
-            <div className="mt-5 space-y-3">
-              {/* 声優 */}
-              {d.cast.length > 0 && (
-                <Collapsible title="声優">
-                  <ul className="space-y-2">
-                    {d.cast.map((c, i) => (
-                      <li key={i} className="flex gap-3 text-sm">
-                        <span className="w-40 flex-none text-xs text-ink-2">{c.character}</span>
-                        <Link
-                          href={`/search?person=${encodeURIComponent(c.actor)}`}
-                          className="font-semibold text-amber-ink underline-offset-2 hover:underline"
-                        >
-                          {c.actor}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </Collapsible>
-              )}
-              {/* スタッフ */}
-              {d.staff.length > 0 && (
-                <Collapsible title="スタッフ">
-                  <ul className="space-y-2">
-                    {d.staff.map((s, i) => (
-                      <li key={i} className="flex gap-3 text-sm">
-                        <span className="w-28 flex-none text-xs text-ink-2">{s.role}</span>
-                        <span className="font-semibold text-ink">{s.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Collapsible>
-              )}
-              {/* シリーズ・関連作品（公開順の目安＋まとめて登録） */}
-              {d.relations.length > 0 && (
-                <Collapsible title="シリーズ・関連作品">
-                  <RelatedWorks id={d.id} fallback={d.relations} />
-                </Collapsible>
-              )}
-            </div>
-          </section>
-
+              </>}
+            </WorkPopup>}
+          </div>
+          {monthView}
+        </div>
+      </div>
+      {calEv && <CalendarChooser />}
+      <div className="wrap layout">
+        <div className="listing">
+          <StreamingLinks key={d.id}
+            items={d.streaming.map(s => ({ name: s.name, url: s.url }))}
+            title={d.title} workId={d.id} confirmed={confirmed} upcoming={upcoming}
+            source={plan?.sourceUrl}
+            seasonKey={seasonKeyFromLabel(d.seasonLabel) ?? undefined}
+            streamPrograms={streamProgs} streamUpdatedAt={streamSched.updatedAt} />
+          <AffiliateLinks serviceKeys={confirmed.map(c => c.serviceKey)} className="mt-3" />
+          {showTv && (!plan || slots.length > 0) && <section className="about broadcast">
+            <h2>テレビ放送</h2>
+            <BroadcastInfo slots={slots} />
+            <p className="work-note">出典　しょぼいカレンダー</p>
+          </section>}
+          {/* 主題歌（公式サイトで曲名と歌手を確かめたものだけ。2026-12-10） */}
+          {(() => {
+            const sw = songsOfWork(d.id);
+            if (!sw) return null;
+            return (
+              <section aria-labelledby="songs-h" className="mt-6 border-t border-line pt-5">
+                <h2 id="songs-h" className="text-[21px] font-black text-ink">主題歌</h2>
+                <ul className="mt-3 space-y-2">
+                  {sw.songs.map((s) => (
+                    <li key={`${s.role}-${s.title}`} className="text-[18px] leading-snug text-ink">
+                      <span className="mr-2 text-[15px] font-bold text-[#FF8FB8]">{ROLE_LONG[s.role]}</span>
+                      <span className="font-bold">「{s.title}」</span>
+                      <span className="ml-1.5 text-[15px] text-ink-2">{s.artist}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[15px] text-ink-2">
+                  <a href={sw.songs[0].sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">出典：公式サイト ↗</a>
+                  <Link href={`/streaming/${sw.season}/songs`} className="ml-3 font-bold text-bell hover:underline">ほかの作品の主題歌 ›</Link>
+                </p>
+              </section>
+            );
+          })()}
+          {faq.length >= 2 && <section className="about" aria-labelledby="faq-h">
+            <h2 id="faq-h">よくある質問</h2>
+            {faq.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </section>}
           {/* 同じ季節のほかの作品へ。季節のページが無い古い作品は、人気アニメの早見表へ */}
           {confirmed.length > 0 && (
-            <nav aria-label="関連ページ" className="mt-6 flex flex-wrap gap-2 text-[13px] font-bold">
+            <nav aria-label="関連ページ" className="mt-6 flex flex-wrap gap-2 text-[15px] font-bold">
               {season ? (
                 <>
-                  <Link href={`/streaming/${season.key}`} className="rounded border border-[#414d60] px-3 py-1.5 text-ink transition hover:border-bell">
+                  <Link href={`/streaming/${season.key}`} className="rounded border border-[#414d60] px-3 py-2.5 text-ink transition hover:border-bell">
                     {season.label}の配信一覧 ›
                   </Link>
                   {seasonServices.map((c) => (
-                    <Link key={c.serviceKey} href={`/streaming/${season.key}/${c.serviceKey}`} className="rounded border border-[#414d60] px-3 py-1.5 text-ink transition hover:border-bell">
+                    <Link key={c.serviceKey} href={`/streaming/${season.key}/${c.serviceKey}`} className="rounded border border-[#414d60] px-3 py-2.5 text-ink transition hover:border-bell">
                       {c.serviceName}の{season.label} ›
                     </Link>
                   ))}
                 </>
               ) : (
                 <>
-                  <Link href="/streaming/library" className="rounded border border-[#414d60] px-3 py-1.5 text-ink transition hover:border-bell">
+                  <Link href="/streaming/library" className="rounded border border-[#414d60] px-3 py-2.5 text-ink transition hover:border-bell">
                     人気アニメの配信早見表 ›
                   </Link>
                   {orderServices(confirmed).slice(0, 3).map((c) => (
-                    <Link key={c.serviceKey} href={`/streaming/library/${c.serviceKey}`} className="rounded border border-[#414d60] px-3 py-1.5 text-ink transition hover:border-bell">
+                    <Link key={c.serviceKey} href={`/streaming/library/${c.serviceKey}`} className="rounded border border-[#414d60] px-3 py-2.5 text-ink transition hover:border-bell">
                       {c.serviceName}で見られる人気アニメ ›
                     </Link>
                   ))}
@@ -533,8 +425,76 @@ export default async function WorkPage({
             </nav>
           )}
         </div>
+        <aside className="aside">
+          {d.trailerVideoId && <div>
+            <h2>公式予告</h2>
+            <Trailer videoId={d.trailerVideoId} thumb={d.trailerThumb} />
+            <a className="miniLink" href={"https://www.youtube.com/watch?v=" + d.trailerVideoId}
+              target="_blank" rel="noopener noreferrer">YouTubeで見る <Icon name="arrow" /></a>
+          </div>}
+          <div>
+            {showSpecial && <Link href="/osusume/sakamoto-days-abema-netflix" className="special">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177709-e5Qx6RlsBgD5.png" alt="" loading="lazy" />
+              <div><small>第1期を振り返る</small><b>ABEMAで全22話無料</b>
+                <span>12/22（火）午前0:30 から<br />1/19（火）午前0:30 まで</span>
+              </div>
+            </Link>}
+            <h2>作品情報</h2>
+            <dl className="work-facts">
+              <div><dt>形式</dt><dd>{d.type}　{d.status}</dd></div>
+              {d.sourceJa && <div><dt>原作</dt><dd>{d.sourceJa}</dd></div>}
+              {d.studios.length > 0 && <div><dt>制作</dt><dd>{d.studios.join("、")}</dd></div>}
+              <div><dt>話数</dt><dd>{d.episodes != null ? d.episodes + "話" : "未発表"}</dd></div>
+              {altNames.length > 0 && <div><dt>別名</dt><dd>{altNames.join("、")}</dd></div>}
+            </dl>
+            {d.xHandle && <a href={"https://x.com/" + d.xHandle} target="_blank" rel="noopener noreferrer" className="miniLink">公式X <Icon name="arrow" /></a>}
+            {wiki?.url && <a href={wiki.url} target="_blank" rel="noopener noreferrer" className="miniLink">あらすじを Wikipedia で読む <Icon name="arrow" /></a>}
+            <div className="work-genres">
+              {d.genres.map(g => <Link key={g} href={"/search?genre=" + encodeURIComponent(g)}>#{genreJa(g)}</Link>)}
+            </div>
+          </div>
+        </aside>
+        <div className="work-people">
+          {/* 声優 */}
+          {d.cast.length > 0 && (
+            <Collapsible title="声優">
+              <ul className="space-y-2">
+                {d.cast.map((c, i) => (
+                  <li key={i} className="flex gap-3 text-base">
+                    <span className="w-2/5 flex-none text-base text-ink-2">{c.character}</span>
+                    <Link
+                      href={`/search?person=${encodeURIComponent(c.actor)}`}
+                      className="font-semibold text-amber-ink underline-offset-2 hover:underline"
+                    >
+                      {c.actor}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Collapsible>
+          )}
+          {/* スタッフ */}
+          {d.staff.length > 0 && (
+            <Collapsible title="スタッフ">
+              <ul className="space-y-2">
+                {d.staff.map((s, i) => (
+                  <li key={i} className="flex gap-3 text-base">
+                    <span className="w-28 flex-none text-base text-ink-2">{s.role}</span>
+                    <span className="font-semibold text-ink">{s.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </Collapsible>
+          )}
+          {/* シリーズ・関連作品（公開順の目安＋まとめて登録） */}
+          {d.relations.length > 0 && (
+            <Collapsible title="シリーズ・関連作品">
+              <RelatedWorks id={d.id} fallback={d.relations} />
+            </Collapsible>
+          )}
+        </div>
       </div>
-
       <AdSlot name="work" className="mt-6" />
     </main>
   );
