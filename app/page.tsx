@@ -1,36 +1,17 @@
-// トップページ（サーバー側で描画）。
-// 2026-12 レイアウト改修（設計書「アニミル_レイアウト設計書」）：
-// - 左上「今夜の放送」：時刻（琥珀色の番組時計）・局名・作品名を同じ位置に揃える。日付は見出しの横。24:00・25:00 も番組表の表記
-// - その下「サービス別に探す」：今期の確認済み配信データがあるサービスへ
-// - 右上「今期の注目作品」：縦表紙（横5：縦7）4枚。下に作品名、次の行に「毎週○曜 ○○:○○ 配信」
-// - 下段「記事」：左右の幅を通して、記事名と短い説明
-// - その下はマイリスト（ログイン状態に依存するのでクライアント側の <MyListHome />）
-// 外部データはどれも「取れなければその節を出さない」。トップが落ちないようにする。
 import Link from "@/components/Link";
 import type { Metadata } from "next";
-import MyListHome from "@/components/MyListHome";
-import DotClock from "@/components/DotClock";
-import { Cover } from "@/components/AnimeList";
+import { HomeCover, HomeLibrary, HomeMenu, HomePanels } from "@/components/home/HomeControls";
 import { fetchSeasonPopular } from "@/lib/anilist";
 import { listOsusume } from "@/lib/osusume";
 import { latestSeasonKeyWithData, getPublishedEntries } from "@/lib/seasonStreamingServer";
 import { adjacentSeasonKey, currentSeasonKey, seasonInfo } from "@/lib/season";
 import { seasonSchedule } from "@/lib/upcoming";
 import { seasonSongs } from "@/lib/songs";
-import ToolCards from "@/components/ToolCards";
-import { TopGamePromo } from "@/components/GamePromo";
 import { serviceNameOf, STREAM_SERVICES } from "@/lib/streaming";
 import { getTonight, lateNightTime, type Tonight } from "@/lib/tonight";
-import { getSeasonWorks } from "@/lib/animeListServer";
-import { startLabel } from "@/lib/animeList";
+import { GAME } from "@/lib/game";
 import { OG_IMAGE } from "@/lib/seo";
-import { serviceAccent } from "@/components/ServiceIcon";
-import { getPreviewSchedule } from "@/lib/previewSchedule";
-
-// 節の見出しの前に付ける色の印（節ごとに色を変えて、画面に色の変化をつける）
-function Mark({ color }: { color: string }) {
-  return <span aria-hidden="true" className="mr-2.5 inline-block h-[0.9em] w-[5px] translate-y-[0.08em] rounded-full" style={{ backgroundColor: color, boxShadow: `0 0 10px ${color}99` }} />;
-}
+import "@/components/home/home.css";
 
 // ISR：1時間ごとに再生成
 export const revalidate = 3600;
@@ -46,233 +27,247 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESC, url: "/", type: "website", images: [OG_IMAGE] },
 };
 
-const WRAP = "mx-auto max-w-[1440px] px-4 sm:px-6 xl:px-[52px]";
-const TONIGHT_ROWS = 6;
-const SERVICE_CHIPS = 8;
+const icons = {
+  "moon": "M21 14.4A9.3 9.3 0 0 1 9.6 3 9.2 9.2 0 1 0 21 14.4ZM16 2v6m-3-3h6m1.5 3v3m-1.5-1.5h3",
+  "next": "M9 5l7 7-7 7",
+  "tv": "M5 4h14q3 0 3 3v9q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M10 8.5l5 3-5 3z",
+  "compare": "M3 7h17l-4.5-4.5M21 17H4l4.5 4.5",
+  "search": "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",
+  "right": "M3 12h17M14 5l7 7-7 7",
+  "cal": "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M8 3v4M16 3v4M3 11h18M8 15h1M13 15h1",
+  "save": "M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z",
+  "bell": "M6 10a6 6 0 1 1 12 0v3l2 4H4l2-4ZM10 20q2 3 4 0M12 2v2",
+  "snow": "M12 1v22M8.5 4L12 7l3.5-3M8.5 20l3.5-3 3.5 3M2.5 6.5l19 11M3 11l4.5-1.6L7 5M21 13l-4.5 1.6L17 19M2.5 17.5l19-11M7 19l.5-4.4L3 13M17 5l-.5 4.4L21 11",
+  "news": "M3 3h15v18H5q-2 0-2-2zM18 9h3v10q0 2-2 2h-1M7 8h7M7 12h7M7 16h4",
+  "grid": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  "music": "M9 18V6l12-3v12M9 18a3.5 3 0 1 1-7 0 3.5 3 0 0 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 0 1 7 0",
+  "arrow": "M6 18L18 6H7M18 6v11"
+};
+function Icon({ name }: { name: keyof typeof icons }) {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>;
+}
 
-// 「12/3（水）」→「12月3日（水）」
-const jaDate = (s: string) => s.replace(/^(\d+)\/(\d+)/, "$1月$2日");
+const weekly = "/streaming/weekly";
+const winter = "2027-winter";
+// 表紙の選定だけを指定し、題名・初回日時・画像は公式発表を確認済みの一覧に合わせる。
+const winterPicks = [204363, 213360, 202564, 204747];
+const brands: Record<string, [string, string, string]> = {
+  "prime-video": ["prime", "#79d8ff", "#103958"],
+  netflix: ["N", "#fa3143", "#090d16"],
+  "u-next": ["U", "#58d1fa", "#123448"],
+  "d-anime": ["d", "#ffad60", "#432c24"],
+  abema: ["ABEMA", "#fff", "#0b1019"],
+  "dmm-tv": ["DM", "#ff7ba6", "#402538"],
+};
 
-// 主題歌一覧の入口：来期に主題歌のデータがあれば来期、無ければ今期
-function homeSongs() {
-  for (const key of [adjacentSeasonKey(currentSeasonKey(), 1), currentSeasonKey()]) {
-    const s = seasonSongs(key);
-    if (s) return { href: `/streaming/${key}/songs`, label: seasonInfo(key).label, count: s.songs.length };
-  }
-  return null;
+function cardDate(start: string, slot: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) return null;
+  const date = new Date(start + "T00:00:00Z");
+  const day = "日月火水木金土"[date.getUTCDay()];
+  const time = slot.includes(day + "曜") ? slot.match(/\d{1,2}:\d\d/)?.[0] : null;
+  return <time className="date" dateTime={start}>
+    {date.getUTCMonth() + 1}/{date.getUTCDate()}<small>（{day}）</small>{time && <span>{time}</span>}
+  </time>;
+}
+
+function CoverTitle({ title }: { title: string }) {
+  const part = title.match(/\s(第\d+期.*)$/)?.[1];
+  const base = part ? title.slice(0, -part.length).trim() : title;
+  return <h3>{base === "描くなるうえは" ? <><span className="keep">描くなる</span><wbr /><span className="keep">うえは</span></>
+    : base.length <= 5 ? <span className="keep">{base}</span> : base}
+    {part && <><br /><span className="part">{part}</span></>}
+  </h3>;
+}
+
+function TonightList({ tonight, label }: { tonight: Tonight; label: string }) {
+  return <>
+    <div className="heading">
+      <h2><Icon name="moon" />{label}</h2>
+      <span>{tonight.dateLabel.replace(/^(\d+)\/(\d+)/, "$1月$2日")}</span>
+      <Link href={weekly}>今週の予定 <Icon name="next" /></Link>
+    </div>
+    <div className="guide">
+      {tonight.items.slice(0, 6).map(it => {
+        const key = it.title + it.st;
+        const content = <>
+          <time>{lateNightTime(it.st)}</time>
+          <span className="poster">{it.cover ? <HomeCover src={it.cover} /> : <Icon name="tv" />}</span>
+          <div>
+            <h3>{it.title.split(" ").map((word, i) => <span key={i}>{i > 0 && " "}<span className={word.length < 10 ? "keep" : undefined}>{word}</span></span>)}</h3>
+            <small>{it.ch}{it.chCount > 1 && "　ほか" + (it.chCount - 1) + "局"}
+              {it.ep != null && <em>第{it.ep}話</em>}
+            </small>
+          </div>
+        </>;
+        return it.workId
+          ? <Link key={key} href={"/work/" + it.workId} className="row">{content}<Icon name="next" /></Link>
+          : <div key={key} className="row">{content}</div>;
+      })}
+      {!tonight.items.length && <p className="empty">これから翌朝までのテレビ放送は見つかりませんでした。</p>}
+    </div>
+    <Link href={weekly} className="full">放送スケジュールを見る <Icon name="next" /></Link>
+  </>;
 }
 
 export default async function HomePage() {
-  const [popular, seasonKey] = await Promise.all([
-    fetchSeasonPopular().catch((err) => {
-      // 黙って消すと「今期の注目作品が出ない理由」が分からなくなるので記録する
-      console.error("[home] 今期人気作の取得に失敗しました", err);
-      return [];
-    }),
-    latestSeasonKeyWithData().catch(() => ""),
+  const now = currentSeasonKey();
+  const next = adjacentSeasonKey(now, 1);
+  const [popular, key] = await Promise.all([
+    fetchSeasonPopular().catch(() => []),
+    latestSeasonKeyWithData().catch(() => seasonSchedule(next) ? next : now),
   ]);
-  const [entries, tonight, preview] = await Promise.all([
-    seasonKey ? getPublishedEntries(seasonKey).catch(() => []) : Promise.resolve([]),
+  const [entries, tonight] = await Promise.all([
+    getPublishedEntries(key).catch(() => []),
     getTonight(popular).catch((): Tonight => ({ label: "今夜", dateLabel: "", items: [] })),
-    getPreviewSchedule().catch(() => []),
   ]);
-  const season = seasonKey ? seasonInfo(seasonKey) : null;
-  const seasonWorks = season ? await getSeasonWorks(season.key, entries).catch(() => []) : [];
-  const byId = new Map(seasonWorks.map((w) => [w.id, w]));
+  const season = seasonInfo(key);
+  const schedule = seasonSchedule(key)?.works ?? [];
+  const path = "/streaming/" + key;
+  const label = season.label.replace(/^\d+年/, "");
+  const winterView = key === winter;
+  const airing = tonight.label === "今夜" ? "今夜の放送" : "このあとの放送";
+  const articles = listOsusume().slice(0, 3);
+  const songsKey = [next, now].find(k => seasonSongs(k));
 
-  // サービスごとの作品数（確認済みの配信データから数える）
+  const cards = new Map(schedule.map(w => [w.id, { id: w.id, title: w.title, cover: w.cover, start: w.start, slot: w.slot }]));
   const countBy = new Map<string, Set<number>>();
   for (const e of entries) {
+    if (!cards.has(e.anilistId)) cards.set(e.anilistId, {
+      id: e.anilistId, title: e.title, cover: e.coverImage, start: "", slot: "",
+    });
     if (!countBy.has(e.serviceKey)) countBy.set(e.serviceKey, new Set());
     countBy.get(e.serviceKey)!.add(e.anilistId);
   }
-  const services = STREAM_SERVICES.filter((s) => countBy.has(s.key))
-    .map((s) => ({ key: s.key, name: serviceNameOf(s.key), count: countBy.get(s.key)!.size }))
-    .sort((a, b) => b.count - a.count);
+  const picks = winterView ? winterPicks : popular.map(a => a.id);
+  const covers = [...new Set([...picks, ...cards.keys()])]
+    .map(id => cards.get(id)).filter(w => w !== undefined).filter(w => w.cover).slice(0, 4);
+  const priority = Object.keys(brands);
+  const services = [...new Set([...priority, ...STREAM_SERVICES.map(s => s.key)])]
+    .filter(k => countBy.has(k)).slice(0, 6);
+  const menu = [
+    [label + "一覧", path],
+    ...(key !== now ? [[seasonInfo(now).label.replace(/^\d+年/, "") + "一覧", "/streaming/" + now]] : []),
+    ["今週の放送", weekly], ["過去のアニメ", "/streaming/archive"],
+    ["配信サービス", "/streaming/services"], ["視聴表メーカー", "/streaming/shichohyo"],
+    ["サブスク診断", "/streaming/planner"],
+    ...(songsKey ? [["主題歌一覧", "/streaming/" + songsKey + "/songs"]] : []),
+    ["特集・記事", "/osusume"], ["使い方", "/guide"], ["マイカレンダー", "/calendar"], ["設定", "/settings"],
+  ];
 
-  const featured = popular.slice(0, 4);
-  const articles = listOsusume().slice(0, 3);
-  const rows = tonight.items.slice(0, TONIGHT_ROWS);
+  const servicePanel = <>
+    <div className="heading">
+      <h2><Icon name="tv" />配信先で探す</h2>
+      <Link href="/streaming/services">すべて <Icon name="next" /></Link>
+    </div>
+    <p className="hint">{season.label}の{key === next ? "配信予定" : "配信作品"} <span>レンタルなどを含む</span></p>
+    <div className="services">
+      {services.map(k => {
+        const name = serviceNameOf(k);
+        const [marker, color, background] = brands[k] ?? [name.slice(0, 1), "#fff", "#344765"];
+        return <Link key={k} href={path + "/" + k} className="service">
+          <b aria-hidden="true" data-k={k} style={{ color, background }}>{marker}</b>
+          <div><h3>{name}</h3><small><strong>{countBy.get(k)?.size}</strong>作品</small></div>
+          <Icon name="next" />
+        </Link>;
+      })}
+    </div>
+    {!services.length && <p className="empty">配信情報を取得できませんでした。</p>}
+    {winterView && services.length >= 2
+      ? <Link className="compare" href={path + "?view=compare&svc=" + services[0] + "&other=" + services[1]}>
+          <Icon name="compare" /> 2つの配信先を比較する <Icon name="next" />
+        </Link>
+      : <Link className="compare" href={path}>{label}一覧を見る <Icon name="next" /></Link>}
+  </>;
 
-  return (
-    <main className="pb-6">
-      <h1 className="sr-only">アニミル！ アニメの放送・配信を、見逃さない。今夜の放送と今期のアニメの配信先</h1>
-
-      <div className={`${WRAP} pt-7 lg:pt-10`}>
-        {/* 便利な道具（放送スケジュール・視聴表メーカー・サブスク診断）。見つけにくいという指摘で最上段に（2026-12-04） */}
-        <ToolCards
-          seasonLabel={seasonSchedule(adjacentSeasonKey(currentSeasonKey(), 1)) ? seasonInfo(adjacentSeasonKey(currentSeasonKey(), 1)).label : season?.label ?? "今期アニメ"}
-          songs={homeSongs()}
-          className="mb-5"
-        />
-        <TopGamePromo className="mb-9" />
-        <div className="grid gap-10 lg:grid-cols-[352px_minmax(0,1fr)] lg:gap-[52px]">
-          {/* 左：今夜の放送＋サービス別に探す */}
-          <aside aria-labelledby="tonight-h">
-            <div className="mb-5 flex items-baseline justify-between gap-2">
-              <h2 id="tonight-h" className="text-[24px] font-black tracking-[0.035em] text-ink">
-                <Mark color="#FFCA74" />
-                {tonight.label === "今夜" ? "今夜の放送" : "今日これからの放送"}
-              </h2>
-              {tonight.dateLabel && <span className="num text-[14px] text-ink-2">{jaDate(tonight.dateLabel)}</span>}
-            </div>
-            {rows.length > 0 ? (
-              <ol className="border-t border-line">
-                {rows.map((it) => (
-                  <li key={`${it.title}-${it.st}`} className="grid min-h-16 grid-cols-[84px_76px_minmax(0,1fr)] items-center gap-2 border-b border-line-soft py-2">
-                    <DotClock time={lateNightTime(it.st)} />
-                    <span className="text-[13px] leading-tight text-[#c6cdda] [overflow-wrap:anywhere]">
-                      {it.ch}
-                      {it.chCount > 1 && <span className="block text-[11px] text-ink-2">ほか{it.chCount - 1}局</span>}
-                    </span>
-                    <strong className="text-[16px] font-bold leading-snug [overflow-wrap:anywhere]">
-                      {it.workId ? (
-                        <Link href={`/work/${it.workId}`} className="hover:text-bell hover:underline">
-                          {it.title}
-                        </Link>
-                      ) : (
-                        it.title
-                      )}
-                      {it.ep != null && <span className="ml-1.5 text-[12px] font-normal text-ink-2">第{it.ep}話</span>}
-                    </strong>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p className="border-y border-line py-5 text-sm text-ink-2">これから翌朝までのテレビ放送は見つかりませんでした。</p>
-            )}
-            <p className="mt-3 text-right text-[14px]">
-              <Link href="/streaming/weekly" className="text-ink-2 hover:text-ink hover:underline">
-                {tonight.items.length > rows.length ? `ほか${tonight.items.length - rows.length}作品・` : ""}今週のスケジュール ›
-              </Link>
-            </p>
-
-            {season && services.length > 0 && (
-              <section aria-labelledby="svc-h" className="mt-8">
-                <h2 id="svc-h" className="mb-1 text-[21px] font-black text-ink">
-                  <Mark color="#5CF0B0" />
-                  サービス別に探す
-                </h2>
-                <p className="mb-3 text-[12px] text-ink-2">{season.label}の配信作品数（アニミル！が確認した分）</p>
-                <ul className="grid gap-1">
-                  {services.slice(0, SERVICE_CHIPS).map((s) => {
-                    const c = serviceAccent(s.key);
-                    const max = services[0].count;
-                    return (
-                      <li key={s.key}>
-                        <Link
-                          href={`/streaming/${season.key}/${s.key}`}
-                          className="group grid grid-cols-[132px_minmax(0,1fr)_30px] items-center gap-2.5 rounded-md px-1.5 py-1.5 transition hover:bg-panel"
-                        >
-                          <span className="truncate text-[14px] text-[#e0e3ea] group-hover:text-ink">{s.name}</span>
-                          <span aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-[#252e3d]">
-                            <span
-                              className="block h-full rounded-full transition-[filter] group-hover:brightness-125"
-                              style={{ width: `${Math.max(6, Math.round((s.count / max) * 100))}%`, background: `linear-gradient(90deg, ${c}88, ${c})` }}
-                            />
-                          </span>
-                          <span className="num text-right text-[13px] text-ink-2">{s.count}</span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="mt-2 text-right text-[14px]">
-                  <Link href="/streaming/services" className="text-ink-2 hover:text-ink hover:underline">すべてのサービス ›</Link>
-                </p>
-              </section>
-            )}
-          </aside>
-
-          {/* 右：今期の注目作品（縦表紙4枚） */}
-          {featured.length > 0 && (
-            <section aria-labelledby="featured-h">
-              <div className="mb-5 flex items-baseline justify-between gap-2">
-                <h2 id="featured-h" className="text-[24px] font-black tracking-[0.035em] text-ink">
-                  <Mark color="#FF8FB8" />
-                  今期の注目作品
-                </h2>
-                <Link href="/streaming" className="whitespace-nowrap text-[14px] text-ink-2 hover:text-ink hover:underline">
-                  {season ? `${season.label.replace(/^\d+年/, "")}一覧へ` : "今期のアニメ一覧へ"}　›
-                </Link>
-              </div>
-              <ul className="grid grid-cols-2 gap-x-[15px] gap-y-6 sm:grid-cols-4">
-                {featured.map((a, i) => {
-                  const w = byId.get(a.id);
-                  return (
-                    <li key={a.id}>
-                      <Link href={`/work/${a.id}`} className="group relative block">
-                        <Cover src={a.coverUrl} className="transition group-hover:brightness-110" />
-                        {/* 人気の順位（AniList の今期の人気順） */}
-                        <span
-                          aria-label={`人気${i + 1}位`}
-                          className="num absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-br-lg text-[18px] font-black text-night"
-                          style={{ background: ["#FFCA74", "#FF8FB8", "#8C9CFF", "#5CF0B0"][i] }}
-                        >
-                          {i + 1}
-                        </span>
-                        <h3 className="mt-3 text-[17px] font-bold leading-snug tracking-[0.01em] [overflow-wrap:anywhere] group-hover:text-bell sm:text-[20px]">
-                          {a.title}
-                        </h3>
-                      </Link>
-                      {w?.weekly ? (
-                        <p className="mt-1 text-[14px] text-[#bdc6d3]">
-                          {w.weekly.split(" ")[0]}
-                          {w.weekly.split(" ")[1] && <>　<span className="num text-[15px] text-[#d2d7e1]">{w.weekly.split(" ")[1]}</span></>} 配信
-                        </p>
-                      ) : w?.start ? (
-                        <p className="mt-1 text-[14px] text-[#bdc6d3]">放送開始 {startLabel(w.start)}</p>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
+  return <main>
+    <div className="animiru-home">
+      <header><div className="wrap bar">
+        <Link href="/" className="brand" aria-label="アニミル！ トップへ">
+          アニミル<b>！</b>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/mascot/w/stand.webp" alt="" />
+        </Link>
+        <form action="/search" role="search">
+          <Icon name="search" />
+          <input type="search" enterKeyHint="search" autoComplete="off" name="q" required aria-label="作品名で検索" placeholder="作品名で検索" />
+          <button aria-label="検索する"><Icon name="right" /></button>
+        </form>
+        <nav>
+          <Link href={weekly}><Icon name="cal" />放送予定</Link>
+          <Link href="/me"><Icon name="save" />マイリスト</Link>
+          <Link className="bell" aria-label="通知" href="/notifications"><Icon name="bell" /></Link>
+        </nav>
+        <HomeMenu>{menu.map(([text, href]) => <Link href={href} key={href}>{text}<Icon name="next" /></Link>)}</HomeMenu>
+      </div></header>
+      <section className={"hero " + season.season}>
+        <div className="wrap head">
+          <div className="intro">
+            <h1><span className="sr-only">アニミル！ アニメの放送・配信を、見逃さない。</span>
+              <span>{season.season === "winter" && <Icon name="snow" />} {season.year}年</span>{label}
+            </h1>
+            <Link className="mainbtn" href={path}>
+              <span>{cards.size ? "全" + cards.size + "作品を見る" : "一覧を見る"}</span><Icon name="right" />
+            </Link>
+            {winterView && <Link className="jump" href={path + "?view=dates"}>
+              <Icon name="cal" />初回放送日から探す<Icon name="next" />
+            </Link>}
+          </div>
+          <div className="covers">
+            {covers.map(w => <Link key={w.id} href={"/work/" + w.id} className="cover">
+              <div className="art"><HomeCover src={w.cover} eager /></div>
+              {cardDate(w.start, w.slot)}
+              <CoverTitle title={w.title} />
+            </Link>)}
+          </div>
         </div>
-
-
-        {/* 下段：記事 */}
-        {articles.length > 0 && (
-          <section aria-labelledby="articles-h" className="mt-10 border-t border-line pt-5">
-            <div className="mb-3 flex items-baseline justify-between gap-2">
-              <h2 id="articles-h" className="text-[21px] font-black text-ink">
-                <Mark color="#8C9CFF" />
-                記事
-              </h2>
-              <Link href="/osusume" className="text-[14px] text-ink-2 hover:text-ink hover:underline">すべての記事 ›</Link>
-            </div>
-            <ul className="grid gap-2.5">
-              {articles.map((o) => (
-                <li key={o.slug}>
-                  <Link href={`/osusume/${o.slug}`} className="group flex items-center gap-[19px] rounded-[5px] bg-panel py-3.5 pl-3.5 pr-5 transition hover:bg-panel-2">
-                    <span
-                      aria-hidden="true"
-                      className="hidden h-[76px] w-[100px] flex-none flex-col justify-center gap-1 rounded px-[22px] sm:flex"
-                      style={{ background: `linear-gradient(135deg, ${o.thumb?.color ?? "#3a4a5e"}, #1c2432)` }}
-                    >
-                      {[32, 43, 25, 32].map((n, i) => (
-                        <span key={i} className="flex items-center gap-1">
-                          <span className="h-1 w-2.5 bg-white/90" />
-                          <span className="h-1 bg-white/45" style={{ width: n }} />
-                        </span>
-                      ))}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[17px] font-bold leading-snug group-hover:text-bell sm:text-[20px]">{o.title}</span>
-                      {o.description && <span className="mt-1 line-clamp-2 text-[14px] text-[#c2cbd7] sm:text-[15px]">{o.description}</span>}
-                    </span>
-                    <span aria-hidden="true" className="ml-auto text-[22px] text-[#e0e4ec]">›</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+      </section>
+      <div className="wrap">
+        <HomePanels label={airing} moon={<Icon name="moon" />} screen={<Icon name="tv" />}
+          tonight={<TonightList tonight={tonight} label={airing} />} services={servicePanel} />
       </div>
-
-      {/* ログイン状態に応じたマイリスト／はじめ方（クライアント側） */}
-      <MyListHome preview={preview} />
-    </main>
-  );
+    </div>
+    <HomeLibrary>
+      <div className="animiru-home"><div className="wrap">
+        <section className="notice">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img alt="" src="/mascot/w/device.webp" loading="lazy" />
+          <div><h2>見たいアニメを、見逃さない。</h2><p>マイリストに登録すると、放送前や配信開始時にお知らせ。</p></div>
+          <Link className="full" href="/guide"><Icon name="bell" /> 通知の使い方 <Icon name="next" /></Link>
+        </section>
+      </div></div>
+    </HomeLibrary>
+    <div className="animiru-home"><div className="wrap">
+      {popular.length > 0 && <section className="season">
+        <div className="heading"><h2>今期の注目作品</h2>
+          <Link href={"/streaming/" + now}>{seasonInfo(now).label.replace(/^\d+年/, "")}一覧 <Icon name="next" /></Link>
+        </div>
+        <div className="autumn">
+          {popular.slice(0, 4).map(a => <Link key={a.id} href={"/work/" + a.id} className="cover">
+            <div className="art"><HomeCover src={a.coverUrl} /></div><h3>{a.title}</h3>
+          </Link>)}
+        </div>
+      </section>}
+      <div className="split lower">
+        <section>
+          <div className="heading"><h2><Icon name="news" />特集・記事</h2><Link href="/osusume">記事一覧 <Icon name="next" /></Link></div>
+          {articles.map(o => <Link key={o.slug} href={"/osusume/" + o.slug} className="article">
+            <small>{o.title.match(/\d{4}年([春夏秋冬]アニメ)/)?.[1] || "特集"}</small>
+            <h3>{o.title}</h3><Icon name="next" />
+          </Link>)}
+        </section>
+        <section>
+          <div className="heading"><h2>便利な機能</h2></div>
+          <Link href="/streaming/shichohyo" className="utility"><Icon name="grid" /><div><h3>視聴表メーカー</h3><small>見たい作品を曜日ごとに整理</small></div><Icon name="next" /></Link>
+          <Link href="/streaming/planner" className="utility"><Icon name="compare" /><div><h3>サブスク診断</h3><small>見たい作品で料金を比較</small></div><Icon name="next" /></Link>
+          {songsKey && <Link href={"/streaming/" + songsKey + "/songs"} className="utility"><Icon name="music" />
+            <div><h3>主題歌一覧</h3><small>{seasonInfo(songsKey).label.slice(5)}のオープニング・エンディング</small></div><Icon name="next" /></Link>}
+        </section>
+      </div>
+      <a href={GAME.url("top")} target="_blank" rel="noopener" className="game">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/promo/onlyarms-top.webp" alt="" loading="lazy" />
+        <div><small>運営者が作ったゲーム</small><h3>{GAME.name}</h3><span>Steam で見る <Icon name="arrow" /></span></div>
+      </a>
+    </div></div>
+  </main>;
 }

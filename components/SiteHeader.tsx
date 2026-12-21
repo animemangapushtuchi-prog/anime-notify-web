@@ -94,6 +94,9 @@ export default function SiteHeader({ now, next, songsKey }: { now: NavSeason; ne
     box.scrollLeft = Math.max(0, el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2);
   }, [path, expanded]);
 
+  // トップには放送予定・検索・メニューを一列に収めた専用ヘッダーがある。
+  if (path === "/") return null;
+
   if (path === "/streaming/2027-winter/prime-video") {
     return (
       <header className="border-b border-line bg-paper">

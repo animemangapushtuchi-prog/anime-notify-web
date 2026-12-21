@@ -1,0 +1,330 @@
+.animiru-home{color-scheme:dark;--night:#121a28;--plate:#1c283b;--border:#334157;--muted:#becde1;--aqua:#78e6d6;--warm:#ffd07a;--font:var(--font-geist-sans),var(--font-zen),"Yu Gothic UI",sans-serif}
+.animiru-home{color:#f6f9ff;font:500 17px/1.5 var(--font-geist-sans),"Yu Gothic UI",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
+.animiru-home h1,.animiru-home h2,.animiru-home h3,.animiru-home p{margin:0}
+.animiru-home h1,.animiru-home h2,.animiru-home h3,.animiru-home button,.animiru-home b,.animiru-home .brand,.animiru-home .mainbtn,.animiru-home .jump,.animiru-home .bar nav,.animiru-home .full,.animiru-home .compare{font-family:var(--font);font-weight:900}
+.animiru-home h2,.animiru-home h3{line-height:1.36;text-wrap:pretty}
+.animiru-home button,.animiru-home input{border:none;background:none;font:inherit;color:inherit;min-width:0;padding:0}
+.animiru-home a,.animiru-home button{color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation;transition:background-color .18s,color .18s}
+.animiru-home :focus-visible{outline:3px solid #8ddfff;outline-offset:3px}
+.animiru-home svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.animiru-home img:not([hidden]){display:block}
+.animiru-home small{color:var(--muted);font-size:15px}
+.animiru-home .wrap{width:min(1240px,92%);margin-inline:auto}
+.animiru-home .bar,.animiru-home .brand,.animiru-home form,.animiru-home .bar nav,.animiru-home .bar a,.animiru-home button,.animiru-home .intro h1 span:not(.sr-only),.animiru-home .mainbtn,.animiru-home .jump,.animiru-home .heading,.animiru-home .heading a,.animiru-home h2,.animiru-home .row,.animiru-home .service,.animiru-home .full,.animiru-home .compare,.animiru-home .notice,.animiru-home .article,.animiru-home .game,.animiru-home .game span,.animiru-home .utility,.animiru-home .links a{display:flex;align-items:center}
+.animiru-home button,.animiru-home .mainbtn,.animiru-home .jump,.animiru-home .full,.animiru-home .compare{justify-content:center;min-height:46px;gap:9px}
+.animiru-home header{background:#121a29;border-bottom:1px solid #ffffff1a}
+.animiru-home .bar{height:78px;gap:30px}
+.animiru-home .brand{line-height:1;font-size:32px;letter-spacing:.02em;white-space:nowrap}
+.animiru-home .brand b{color:#ff465a}
+.animiru-home .brand img{height:39px;margin-left:4px}
+.animiru-home form{width:min(36vw,450px);height:46px;border-radius:12px;padding:0 14px;gap:10px;background:#202c40;color:var(--muted);border:1px solid #495972}
+.animiru-home form:focus-within{border-color:var(--warm)}
+.animiru-home input{width:100%;height:100%;outline:none!important;color:white;font-size:17px}
+.animiru-home input::placeholder{opacity:1;color:var(--muted)}
+.animiru-home form button{display:none}
+.animiru-home form:has(input:valid) button{display:flex}
+.animiru-home .bar nav{margin-left:auto;gap:27px;color:#e1e9f6;white-space:nowrap}
+.animiru-home .bar nav a{gap:8px;min-height:44px}
+.animiru-home .bar .bell,.animiru-home .menu,.animiru-home .close{width:44px;height:44px;justify-content:center}
+.animiru-home .bar .bell,.animiru-home .menu{margin-left:-10px}
+.animiru-home .menu svg{width:25px;height:25px}
+.animiru-home .bar nav a:hover,.animiru-home .menu:hover,.animiru-home .heading a:hover,.animiru-home .jump:hover,.animiru-home .game:hover,.animiru-home .article:hover,.animiru-home .utility:hover,.animiru-home .links a:hover,.animiru-home .cover:hover h3{color:var(--warm)}
+.animiru-home .hero{background-color:#162d47;background-image:url(/home-winter.svg);background-size:cover;background-position:left bottom;border-bottom:1px solid #3a4a62}
+.animiru-home .head{display:grid;grid-template-columns:26% minmax(0,1fr);gap:4%;align-items:center;padding:30px 0}
+.animiru-home .intro{padding-bottom:14px;justify-self:start;text-shadow:0 3px 16px #122441}
+.animiru-home .intro h1{font-size:clamp(50px,4.5vw,70px);line-height:1.24;letter-spacing:.005em}
+.animiru-home .intro h1 span:not(.sr-only){color:#bfeeff;font:800 29px/1.3 var(--font);letter-spacing:.03em;gap:10px;margin-bottom:5px}
+.animiru-home .intro h1 svg{width:29px;height:29px;stroke-width:1.65}
+.animiru-home .mainbtn{background:var(--warm);color:#172135;text-shadow:none;border-radius:14px;margin-top:24px;min-height:60px;font-size:21px;gap:19px;box-shadow:0 4px 16px #0a173735;white-space:nowrap}
+.animiru-home .mainbtn:hover{background:#ffe3a8}
+.animiru-home .mainbtn svg{stroke-width:2.4}
+.animiru-home .jump{width:100%;margin-top:8px;font-size:17px;color:#f4faff;text-shadow:0 1px 5px #0a1a2f,0 1px 9px #13293c}
+.animiru-home .jump svg{width:19px}
+.animiru-home .jump svg:last-child,.animiru-home .heading a svg{width:17px}
+.animiru-home .covers,.animiru-home .autumn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.animiru-home .cover{min-width:0;display:block;align-self:start;text-shadow:0 2px 6px #071734}
+.animiru-home .art,.animiru-home .poster{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:.72;background:#26354c;box-shadow:0 6px 16px #070f2559,0 0 0 1px #ffffff24}
+.animiru-home .art img,.animiru-home .poster img{width:100%;height:100%;object-fit:cover;object-position:center 25%;transition:transform .25s}
+.animiru-home .cover:hover img,.animiru-home .row:hover img{transform:scale(1.035)}
+.animiru-home .no-cover{content:"画像なし";display:grid;place-items:center;position:absolute;inset:0;color:#c3cee1;font-size:14px}
+.animiru-home .poster .no-cover{content:"—"}
+.animiru-home .date{color:var(--warm);display:flex;align-items:baseline;font:bold 21px/1.35 var(--font);margin:12px 0 3px;font-variant-numeric:tabular-nums}
+.animiru-home .date small{color:inherit;font-size:16px;margin:0 -.15em}
+.animiru-home .date span{font-size:18px;font-weight:650}
+.animiru-home .cover h3{font-size:21px;font-weight:800;overflow-wrap:anywhere}
+.animiru-home .split{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:5%;margin:32px 0 40px}
+.animiru-home .heading{justify-content:space-between;gap:12px;margin-bottom:14px}
+.animiru-home h2{font-size:28px;gap:12px}
+.animiru-home h2 svg{color:var(--warm);width:29px;height:29px}
+.animiru-home .heading span{color:var(--muted);margin-right:auto;font-size:16px;font-weight:600}
+.animiru-home .heading a,.animiru-home .game span{font:700 16px/1.4 var(--font);min-height:44px;color:#d5dfef;gap:4px}
+.animiru-home .guide{border-top:1px solid var(--border)}
+.animiru-home .row{min-height:88px;gap:20px;padding:11px 8px 11px 0;border-bottom:1px solid var(--border)}
+.animiru-home .row:hover,.animiru-home .service:hover,.animiru-home .full:hover{background:#25354c}
+.animiru-home .row time{font:750 26px/1.2 var(--font-geist-sans);color:var(--warm);letter-spacing:-.025em;font-variant-numeric:tabular-nums;flex:none;width:78px}
+.animiru-home .poster{width:46px;border-radius:6px;box-shadow:none;flex:none;display:grid;place-items:center}
+.animiru-home .row h3{font-size:19px;font-weight:800;line-height:1.45}
+.animiru-home .row small{display:block;margin-top:3px}
+.animiru-home .row em{display:inline-block;font:500 15px/1.4 var(--font);margin-left:10px;color:#c4d0df;white-space:nowrap}
+.animiru-home .row>svg,.animiru-home .service>svg,.animiru-home .full svg,.animiru-home .article>svg,.animiru-home .utility>svg:last-child,.animiru-home .links a svg{width:18px;color:#a5b7d1;margin-left:auto}
+.animiru-home .full,.animiru-home .compare{margin-top:18px;background:var(--plate);border-radius:12px;border:1px solid #42536b;font-size:17px;min-height:52px}
+.animiru-home .full svg{margin:0}
+.animiru-home #vod h2 svg,.animiru-home .compare{color:var(--aqua)}
+.animiru-home .hint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#d6e1f6;font-size:17px;margin-bottom:16px}
+.animiru-home .hint span{font-size:14px;color:var(--muted)}
+.animiru-home .services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.animiru-home .service{padding:13px 14px;gap:13px;background:var(--plate);border:1px solid #34435a;border-radius:15px;min-height:91px;min-width:0}
+.animiru-home .service b{width:46px;flex:none;height:46px;display:grid;place-items:center;border-radius:12px;font:900 25px/1 var(--font-geist-sans)}
+.animiru-home .service [data-k=prime-video]{font-size:14px}
+.animiru-home .service [data-k=abema]{font-size:11px}
+.animiru-home .service [data-k=dmm-tv]{font-size:18px}
+.animiru-home .service h3{font-size:18px}
+.animiru-home .service strong{font-size:19px;color:#f4f6fb;margin-right:3px}
+.animiru-home .compare{background:#163339;border-color:#326365;margin-top:16px;min-height:56px}
+.animiru-home .compare:hover{background:#1d494c}
+.animiru-home .toggle{display:none}
+.animiru-home .notice,.animiru-home .game{background:linear-gradient(108deg,#253853,#1b2738);border-radius:18px;gap:24px;padding:16px 30px;margin:12px 0 44px}
+.animiru-home .notice img{width:92px}
+.animiru-home .notice .full{margin:0 0 0 auto;padding-inline:18px;white-space:nowrap}
+.animiru-home .notice p{margin-top:5px;color:#ccd6e9}
+.animiru-home .season{margin:35px auto}
+.animiru-home .autumn{grid-template-columns:repeat(4,1fr)}
+.animiru-home .autumn .cover{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:14px}
+.animiru-home .autumn .cover h3{font-size:18px}
+.animiru-home .lower h2 svg{color:#b4b8ff}
+.animiru-home .article,.animiru-home .utility{gap:16px;border-top:1px solid var(--border);padding:17px 0}
+.animiru-home .article small{white-space:nowrap;color:#adc6ff;min-width:62px}
+.animiru-home .article:first-of-type small{color:var(--warm)}
+.animiru-home .article h3,.animiru-home .utility h3,.animiru-home .game h3{font-size:18px;line-height:1.6}
+.animiru-home .utility>svg:first-child{color:var(--aqua)}
+.animiru-home .game{background:#1b2639;padding:14px 18px;margin-bottom:25px}
+.animiru-home .game img{width:160px;border-radius:10px}
+.animiru-home .game span{color:var(--warm);min-height:30px}
+.animiru-home dialog{margin:auto;width:min(94%,510px);border-radius:20px;color:white;background:var(--plate);border:1px solid #526580;padding:16px 24px}
+.animiru-home dialog::backdrop{background:#050b15c9}
+.animiru-home .links{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.animiru-home .links a{border-top:1px solid var(--border);min-height:52px}
+
+@media(max-width:1200px){
+
+.animiru-home .bar{gap:18px}
+.animiru-home .wrap{width:94%}
+.animiru-home .head{grid-template-columns:24% 1fr;gap:3%}
+.animiru-home .intro h1{font-size:4.9vw}
+.animiru-home .covers,.animiru-home .autumn{gap:14px}
+.animiru-home .cover h3{font-size:19px}
+.animiru-home .split{gap:3%;grid-template-columns:1.18fr 1fr}
+.animiru-home .service{gap:9px;padding:12px 10px}
+.animiru-home .service b{width:40px;height:40px}
+.animiru-home .service [data-k=prime-video]{font-size:12px}
+.animiru-home .service [data-k=abema]{font-size:10px}
+.animiru-home .row{gap:13px}
+.animiru-home .service h3{font-size:17px}
+.animiru-home .intro .mainbtn{font-size:19px}
+}
+
+@media(max-width:1000px){
+
+.animiru-home .bar nav a:first-child{display:none}
+.animiru-home .bar form{flex:1}
+.animiru-home .covers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.animiru-home .covers>a:nth-child(4){display:none}
+.animiru-home .head{grid-template-columns:28% 1fr}
+.animiru-home .intro h1{font-size:5.75vw}
+.animiru-home .date{font-size:18px}
+.animiru-home .date span{font-size:16px}
+.animiru-home .date small{font-size:14px}
+.animiru-home .split{grid-template-columns:1fr 1fr;gap:22px}
+.animiru-home .row{gap:10px}
+.animiru-home .row time{font-size:22px;width:64px}
+.animiru-home .service{gap:8px}
+.animiru-home .service>svg{display:none}
+.animiru-home .service h3{font-size:16px}
+.animiru-home .services{gap:8px}
+.animiru-home h2{font-size:23px;gap:7px}
+.animiru-home .heading{gap:7px}
+.animiru-home .heading a{font-size:15px}
+.animiru-home .heading span{font-size:14px}
+.animiru-home .autumn{grid-template-columns:repeat(2,1fr)}
+.animiru-home .autumn .art{max-width:110px}
+.animiru-home .notice{padding:16px;gap:14px}
+}
+.animiru-home .keep{display:inline-block}
+.animiru-home .row small{display:flex;gap:8px;flex-wrap:wrap;row-gap:0}
+.animiru-home .row em{margin:0}
+.animiru-home .cover h3 .part{color:#deebff}
+
+@media(max-width:820px){
+
+.animiru-home{font-size:16px}
+.animiru-home .wrap{width:min(94%,600px)}
+.animiru-home .bar{gap:12px;height:65px}
+.animiru-home .brand{font-size:24px;letter-spacing:0}
+.animiru-home .brand img{height:30px;margin-left:1px}
+.animiru-home .bar nav{display:none}
+.animiru-home .bar form{padding:0 10px;height:43px;min-width:0;gap:6px;border-radius:11px}
+.animiru-home form svg{width:18px}
+.animiru-home form button,.animiru-home form:has(:valid) button{display:none}
+.animiru-home input{font-size:16px}
+.animiru-home input::placeholder{font-size:14px}
+.animiru-home .menu{margin:0 -8px 0 -6px;flex:none}
+.animiru-home .hero{background-size:auto 100%;background-position:right bottom;position:relative;isolation:isolate}
+.animiru-home .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#102039ca,transparent 42%),radial-gradient(ellipse at 20% 12%,#3e7ca858,transparent 75%)}
+.animiru-home .head{padding:20px 0 17px;display:block}
+.animiru-home .intro{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 0 16px}
+.animiru-home .intro h1{font-size:clamp(29px,8.7vw,40px);line-height:1.18}
+.animiru-home .intro h1 span:not(.sr-only){font-size:18px;gap:5px;margin-bottom:1px}
+.animiru-home .intro h1 svg{width:19px;height:19px}
+.animiru-home .intro .mainbtn{margin:0;min-height:46px;gap:8px;font-size:16px;padding:0 14px;border-radius:12px}
+.animiru-home .mainbtn svg{width:19px}
+.animiru-home .intro .jump{display:none}
+.animiru-home .covers{gap:11px}
+.animiru-home .art{border-radius:10px}
+.animiru-home .date{font-size:17px;margin:10px 0 4px;line-height:1.3}
+.animiru-home .date small{font-size:14px}
+.animiru-home .date span{display:none}
+.animiru-home .cover h3{font-size:clamp(16px,4.3vw,19px);line-height:1.36;letter-spacing:-.025em}
+.animiru-home .covers h3{line-break:strict;text-wrap:balance}
+.animiru-home .covers br{display:none}
+.animiru-home .covers .part{display:inline-block;margin-left:3px;color:#d3e2f5;font-size:14px}
+.animiru-home .covers .cover:nth-child(2) br{display:block}
+.animiru-home .covers .cover:nth-child(2) .part{margin-left:0}
+.animiru-home .covers .cover:first-child h3{letter-spacing:-.035em}
+.animiru-home .row h3{text-wrap:balance}
+.animiru-home .row small{display:flex;gap:10px;align-items:center}
+.animiru-home .row em{margin-left:0}
+.animiru-home .bar .menu{margin-right:0}
+.animiru-home .toggle{display:flex;gap:0;margin:7px 0 6px;color:#b8c9df;border-bottom:1px solid var(--border)}
+.animiru-home .toggle button{display:flex;align-items:center;min-height:58px;flex:1;font:800 18px/1.4 var(--font);border-bottom:3px solid transparent;margin-bottom:-1px;gap:7px}
+.animiru-home .toggle [aria-pressed=true]{color:var(--warm);border-color:currentColor}
+.animiru-home .toggle [aria-controls=vod][aria-pressed=true]{color:var(--aqua)}
+.animiru-home .split{display:block;margin:0 0 24px}
+.animiru-home .split[data-panel=tv] #vod,.animiru-home .split[data-panel=vod] #tv,.animiru-home #tv h2,.animiru-home #vod h2{display:none}
+.animiru-home .heading{margin-bottom:4px}
+.animiru-home .heading a{font-size:15px;gap:2px}
+.animiru-home .heading span{font-size:16px;color:#f2f4fc;font-weight:700}
+.animiru-home #vod .heading{float:right;margin:1px 0 0}
+.animiru-home .hint{flex-direction:column;align-items:flex-start;gap:0;font-size:16px;margin:14px 0}
+.animiru-home .row{padding:10px 0;min-height:78px;gap:12px}
+.animiru-home .row time{font-size:21px;width:61px}
+.animiru-home .row h3{font-size:17px;line-height:1.38}
+.animiru-home .row small,.animiru-home .row em{font-size:14px}
+.animiru-home .row em{margin-left:7px}
+.animiru-home .row small{margin-top:2px}
+.animiru-home .poster{width:39px}
+.animiru-home .row>svg{width:16px}
+.animiru-home .service{min-height:78px}
+.animiru-home .service b{width:38px;height:38px;font-size:21px}
+.animiru-home .service strong{font-size:17px}
+.animiru-home .service small{font-size:14px}
+.animiru-home .full,.animiru-home .compare{font-size:16px;margin-top:14px}
+.animiru-home .notice,.animiru-home .game{gap:10px;padding:14px;margin:22px auto;border-radius:14px}
+.animiru-home .notice{display:grid;grid-template-columns:19% auto}
+.animiru-home .notice img{width:100%}
+.animiru-home .notice .full{grid-column:1/-1;width:100%;min-height:46px}
+.animiru-home .notice h2{font-size:18px}
+.animiru-home .notice p{font-size:15px}
+.animiru-home .season{margin:24px 0}
+.animiru-home .autumn{gap:18px 14px}
+.animiru-home .autumn .cover{display:block}
+.animiru-home .autumn .cover h3{font-size:17px;margin-top:7px}
+.animiru-home .autumn .art{max-width:none}
+.animiru-home h2{font-size:21px}
+.animiru-home h2 svg{width:23px}
+.animiru-home .lower section+section{margin-top:22px}
+.animiru-home .article,.animiru-home .utility{gap:12px}
+.animiru-home .article h3,.animiru-home .game h3{font-size:16px}
+.animiru-home .article{display:grid;grid-template-columns:1fr 18px;gap:2px 10px;padding:12px 0}
+.animiru-home .article svg{grid-column:2;grid-row:1/3}
+.animiru-home .article small{font-size:14px}
+.animiru-home .game img{width:33%}
+.animiru-home .game small{font-size:14px}
+.animiru-home .game span{font-size:15px}
+.animiru-home dialog{padding:14px}
+.animiru-home .links{font-size:15px;gap:2px 12px}
+}
+
+@media(max-width:520px){
+.animiru-home .wrap{width:auto;margin-inline:16px}
+}
+
+@media(max-width:380px){
+
+.animiru-home .wrap{margin-inline:12px}
+.animiru-home .bar{gap:9px}
+.animiru-home .bar .brand{font-size:22px}
+.animiru-home .brand img{height:26px}
+.animiru-home .bar form{gap:3px;padding-inline:8px}
+.animiru-home .bar input::placeholder{font-size:14px}
+.animiru-home .intro .mainbtn{padding-inline:11px;gap:6px}
+.animiru-home .covers{gap:9px}
+.animiru-home .cover h3{font-size:16px}
+.animiru-home .row{gap:9px}
+.animiru-home .row time{font-size:20px;width:56px}
+.animiru-home .toggle button{font-size:17px;gap:5px}
+.animiru-home .service{padding:9px;gap:7px}
+.animiru-home .service b{width:33px;height:35px}
+.animiru-home .service [data-k=prime-video]{font-size:10px}
+.animiru-home .service [data-k=abema]{font-size:9px}
+}
+
+@media(max-width:350px){
+.animiru-home .bar .brand img{display:none}
+.animiru-home .bar .brand{font-size:21px}
+.animiru-home .menu{margin-right:-7px}
+.animiru-home .bar form{gap:4px}
+.animiru-home .covers .cover:first-child h3{font-size:15px;letter-spacing:-.04em}
+.animiru-home .intro .mainbtn{font-size:15px}
+.animiru-home .hero .covers{gap:8px}
+.animiru-home .toggle button{font-size:16px}
+.animiru-home .row>svg{display:none}
+.animiru-home .service h3{font-size:15px}
+.animiru-home .services{gap:7px}
+}
+
+@media(max-width:300px){
+.animiru-home .covers,.animiru-home .services,.animiru-home .links{grid-template-columns:1fr}
+.animiru-home .intro{display:block}
+.animiru-home .intro .mainbtn{margin-top:10px}
+.animiru-home .toggle{flex-direction:column}
+}
+
+@media(prefers-reduced-motion:reduce){
+}
+.animiru-home dialog{margin:auto}
+.animiru-home .account{display:flex;align-items:center;gap:16px;justify-content:flex-end;margin-top:12px}
+.animiru-home .account button{display:flex;width:auto;min-height:40px}
+.animiru-home .account button[aria-label]{width:42px}
+.animiru-home .account svg{width:18px;height:18px}
+.animiru-home .account a,.animiru-home .account button{font-size:14px}
+.animiru-home .empty{color:var(--muted);padding:16px 0;font-size:16px}
+.animiru-home .hero:not(.winter){background-image:linear-gradient(120deg,#143d50,#1a273d)}
+.animiru-home .row>div,.animiru-home .service>div,.animiru-home .cover h3,.animiru-home .article h3,.animiru-home .game div,.animiru-home .notice div{min-width:0;overflow-wrap:anywhere}
+.animiru-home .row .keep{max-width:100%}
+.animiru-home .no-cover{line-height:1.3;text-align:center;display:grid;place-content:center;height:100%;color:var(--muted)}
+.animiru-home .poster .no-cover{font-size:11px}
+.animiru-home .game img{flex:none;object-fit:cover;height:auto}
+.animiru-home .bar form input{appearance:none}
+.animiru-home .head .intro h1{font-weight:900}
+.animiru-home .hero .covers:empty{display:none}
+.animiru-home .notice,.animiru-home .game{margin-block:20px 36px}
+.animiru-home .notice img{height:auto}
+
+@media(max-width:820px){
+
+ .animiru-home .game img{width:33%}
+.animiru-home .notice,.animiru-home .game{margin-block:18px 24px}
+.animiru-home .row small{gap:2px 10px}
+.animiru-home .row em{margin:0}
+}
+
+@media(max-width:350px){
+
+ .animiru-home .toggle button{font-size:15px;gap:4px}
+.animiru-home .toggle button svg{width:18px}
+.animiru-home .row>div{flex:1}
+}
+
+/* モバイルの固定ナビは全ページ共通のものを使う。 */
+body:has(.animiru-home) nav[aria-label="メインメニュー"] a {min-height:61px;justify-content:center}
+body:has(.animiru-home) nav[aria-label="メインメニュー"] a span {font-size:clamp(10px,3.1vw,13px)}
