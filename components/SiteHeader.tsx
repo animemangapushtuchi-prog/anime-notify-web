@@ -94,6 +94,26 @@ export default function SiteHeader({ now, next, songsKey }: { now: NavSeason; ne
     box.scrollLeft = Math.max(0, el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2);
   }, [path, expanded]);
 
+  if (path === "/streaming/2027-winter/prime-video") {
+    return (
+      <header className="border-b border-line bg-paper">
+        <div className="mx-auto flex min-h-[73px] w-[94%] max-w-[1216px] items-center gap-8 max-[700px]:min-h-[61px] max-[700px]:w-[calc(100%-32px)] max-[700px]:gap-2">
+          <Logo />
+          <Link href="/streaming/2027-winter" className="hidden min-h-11 items-center font-bold text-ink-2 min-[701px]:flex">
+            ‹　冬アニメ一覧
+          </Link>
+          <Link href="/streaming/2027-winter?view=compare&svc=prime-video&other=netflix"
+            className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-ink-2 min-[701px]:rounded-xl min-[701px]:border min-[701px]:border-line min-[701px]:bg-panel min-[701px]:px-4 min-[701px]:text-base">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 7h17l-4-4M21 17H4l4 4" />
+            </svg>
+            他社と比較
+          </Link>
+        </div>
+      </header>
+    );
+  }
+
   const nav = (
     <nav aria-label="メインメニュー" className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto whitespace-nowrap lg:-mx-3">
       {NAV.map((n) => {

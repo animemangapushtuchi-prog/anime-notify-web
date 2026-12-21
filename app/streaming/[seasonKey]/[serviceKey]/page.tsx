@@ -6,9 +6,11 @@ import { notFound } from "next/navigation";
 import { adjacentSeasonKey, currentSeasonKey, servableSeason } from "@/lib/season";
 import { STREAM_SERVICES, serviceNameOf } from "@/lib/streaming";
 import { getPublishedEntries, getSeasonMeta } from "@/lib/seasonStreamingServer";
-import { upcomingSeason } from "@/lib/upcoming";
+import { seasonSchedule, upcomingSeason } from "@/lib/upcoming";
 import { latestCheckedLabel } from "@/lib/workMeta";
 import prices from "@/content/service-prices.json";
+import PrimeWinter from "@/components/winter/PrimeWinter";
+import { primeCards } from "@/components/winter/primeSchedule";
 import AnimeList from "@/components/AnimeList";
 import { getSeasonWorks } from "@/lib/animeListServer";
 import Mascot from "@/components/Mascot";
@@ -75,7 +77,27 @@ export default async function ServiceStreamingPage({ params }: Props) {
   ]);
   const entries = all.filter((e) => e.serviceKey === serviceKey);
   const primeSchedule = showPrimeSchedule(info.key, serviceKey, entries.length);
-  const checked = primeSchedule ? latestCheckedLabel(entries) : null;
+  const checked = primeSchedule || (info.key === "2027-winter" && serviceKey === "prime-video")
+    ? latestCheckedLabel(entries) : null;
+
+  if (info.key === "2027-winter" && serviceKey === "prime-video" && entries.length) {
+    const cards = primeCards(entries, seasonSchedule(info.key)?.works ?? []);
+    return (
+      <main className="mx-auto w-[94%] max-w-[1216px] pb-6 max-[700px]:w-[calc(100%-32px)] max-[360px]:w-[calc(100%-20px)]">
+        <PrimeWinter cards={cards} label={info.label} />
+        <div className="mt-6 text-[15px] leading-relaxed text-ink-2">
+          {checked && <p>配信情報の確認日　{checked}</p>}
+          <p>出典　各作品の公式発表・Prime Video・AniList</p>
+          <Link href="/streaming/planner" className="inline-flex min-h-11 items-center font-bold text-amber-ink">
+            見たい作品からサブスク診断 ›
+          </Link>
+        </div>
+        <AffiliateLinks serviceKeys={[serviceKey]} className="mt-8" />
+        <AdSlot name="streaming" className="mt-8" />
+      </main>
+    );
+  }
+
   const current = currentSeasonKey();
   const recent = info.key === current || info.key === adjacentSeasonKey(current, 1);
   const labels = {
