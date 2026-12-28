@@ -937,14 +937,19 @@
   {
    "id": 204363,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-19",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "そのほか 各配信プラットフォーム でも TV放送後 に 順次配信開始",
-   "watchUrl": ""
+   "evidence": "2027年1月19日（火） ・SAKAMOTO DAYS 第2期",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 204363,
@@ -997,14 +1002,19 @@
   {
    "id": 213360,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-11",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "他各配信プラットフォームにて順次配信開始",
-   "watchUrl": ""
+   "evidence": "2027年1月11日（月） ・あかね噺 第2期",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 213360,
@@ -1141,14 +1151,19 @@
   {
    "id": 205130,
    "serviceKey": "prime-video",
-   "availability": "unknown",
+   "availability": "included",
    "firstDate": "2027-01-08",
    "weeklyDay": 5,
    "weeklyTime": "25:53",
    "isFastest": true,
    "isExclusive": false,
-   "evidence": "Prime Videoにて最速配信決定！ 1月8日(金)から 毎週金曜 深夜1時53分〜",
-   "watchUrl": ""
+   "evidence": "2027年1月9日（土） ・ヒストリエ　＊見放題最速配信",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載。作品公式：「Prime Videoにて最速配信決定！ 1月8日(金)から 毎週金曜 深夜1時53分〜」"
+   }
   },
   {
    "id": 205130,
@@ -1562,13 +1577,18 @@
    "id": 214055,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-13",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "一般配信 2027年1月12日(火)24:00〜 Amazon Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月13日（水） ・虎鶫 －ＴＳＵＧＵＭＩ ＰＲＯＪＥＣＴ－",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 214055,
@@ -1837,14 +1857,19 @@
   {
    "id": 209224,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-12",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video U-NEXT アニメ放題",
-   "watchUrl": ""
+   "evidence": "2027年1月12日（火） ・ゲーム世界転生〈ダン活〉～ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする～",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 209224,
@@ -1958,13 +1983,18 @@
    "id": 217433,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-05",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "2027年1月5日(火) 22:30より順次配信予定",
-   "watchUrl": ""
+   "evidence": "2027年1月5日（火） ・メラ×デス　死神と僕の異常な恋",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 217433,
@@ -2089,14 +2119,19 @@
   {
    "id": 189323,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-10",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Amazon Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月10日（日） ・シャングリラ・フロンティア 3rd Season",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 189323,
@@ -2306,13 +2341,18 @@
    "id": 198728,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-14",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月14日（木） ・風を継ぐもの",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 198728,
@@ -2683,8 +2723,13 @@
    "weeklyTime": null,
    "isFastest": true,
    "isExclusive": false,
-   "evidence": "1月8日(金)24:00より配信開始（見放題配信）",
-   "watchUrl": ""
+   "evidence": "2027年1月9日（土） ・ブレス　＊見放題最速配信",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載。作品公式：「1月8日(金)24:00より配信開始（見放題配信）」"
+   }
   },
   {
    "id": 208766,
@@ -2881,14 +2926,19 @@
   {
    "id": 209661,
    "serviceKey": "prime-video",
-   "availability": "unknown",
+   "availability": "included",
    "firstDate": "2027-01-04",
    "weeklyDay": 1,
    "weeklyTime": "22:00",
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "U-NEXT、dアニメストア、Prime Video、ABEMAなど各配信サイト",
-   "watchUrl": ""
+   "evidence": "2027年1月4日（月） ・雑用付与術師が自分の最強に気付くまで",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載。作品公式：「U-NEXT、dアニメストア、Prime Video、ABEMAなど各配信サイト」"
+   }
   },
   {
    "id": 209661,
@@ -3601,14 +3651,19 @@
   {
    "id": 188546,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-10",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "プライムビデオ",
-   "watchUrl": ""
+   "evidence": "2027年1月10日（日） ・俺と悠兄！",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 188546,
@@ -3697,14 +3752,19 @@
   {
    "id": 188892,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-11",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Amazon Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月11日（月） ・黒岩メダカに私の可愛いが通じない Season2",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 188892,
@@ -3782,13 +3842,18 @@
    "id": 197095,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-15",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月15日（金） ・欠けた月のメルセデス～吸血鬼の貴族に転生したけど捨てられそうなのでダンジョンを制覇する～",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 197095,
@@ -4273,14 +4338,19 @@
   {
    "id": 209980,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-15",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月15日（金） ・異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 209980,
@@ -4394,13 +4464,18 @@
    "id": 213052,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-12",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月12日（火） ・電撃デイジー",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 213052,
@@ -4574,13 +4649,18 @@
    "id": 214461,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-13",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月13日（水） ・真の聖女である私は追放されました。だからこの国はもう終わりです",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 214461,
@@ -4645,14 +4725,19 @@
   {
    "id": 217011,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-09",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月9日（土） ・『猫と竜』 第2期",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 217011,
@@ -4753,14 +4838,19 @@
   {
    "id": 185699,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-10",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": true,
    "isExclusive": false,
-   "evidence": "Amazonプライム・ビデオ",
-   "watchUrl": ""
+   "evidence": "2027年1月10日（日） ・ラーメン赤猫 其の二 ＊見放題最速配信",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 185699,
@@ -5044,13 +5134,18 @@
    "id": 169579,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-16",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Netflix Prime Video U-NEXT",
-   "watchUrl": ""
+   "evidence": "2027年1月16日（土） ・世界最高の暗殺者、異世界貴族に転生するSeason2",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 169579,
@@ -5308,13 +5403,18 @@
    "id": 186741,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-09",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "アニメフェスタ Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月9日（土） ・姫騎士様のヒモ",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 189121,
@@ -5368,13 +5468,18 @@
    "id": 189121,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-12",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "見放題配信 放送翌週月曜24:00〜配信開始 U-NEXT アニメ放題 Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月12日（火） ・BanG Dream! MyGO!!!!! // Ave Mujica",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 189121,
@@ -5451,14 +5556,19 @@
   {
    "id": 194030,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-10",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月10日（日） ・ガチャを回して仲間を増やす 最強の美少女軍団を作り上げろ",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 194030,
@@ -5632,13 +5742,18 @@
    "id": 197619,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-13",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "U-NEXT アニメ放題 Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月13日（水） ・結界師の一輪華",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 197619,
@@ -5763,14 +5878,19 @@
   {
    "id": 199337,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-09",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "milplus、Prime Video、TELASA、U-NEXT、アニメ放題、バンダイチャンネル、ふらっと動画",
-   "watchUrl": ""
+   "evidence": "2027年1月9日（土） ・『真・侍伝 YAIBA』第2期",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 199337,
@@ -5908,13 +6028,18 @@
    "id": 199590,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-10",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "見放題パックプライム Prime Video TVer",
-   "watchUrl": ""
+   "evidence": "2027年1月10日（日） ・茉莉花官吏伝",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 200578,
@@ -5932,13 +6057,18 @@
    "id": 200578,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-11",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "見放題サイト U-NEXT アニメ放題 Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月11日（月） ・一式さんは恋を知りたい。",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 200578,
@@ -6183,14 +6313,19 @@
   {
    "id": 207782,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-09",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月9日（土） ・おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 207782,
@@ -6496,13 +6631,18 @@
    "id": 211258,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-07",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "milplus 見放題パックプライム Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月7日（木） ・アラフォー賢者の異世界生活日記",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 211258,
@@ -6520,13 +6660,18 @@
    "id": 213498,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-09",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "見放題配信開始！ Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月9日（土） ・鍋に弾丸を受けながら",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 213498,
@@ -6724,13 +6869,18 @@
    "id": 213752,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-08",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "TELASA バンダイチャンネル Prime Video milplus見放題パックプライム",
-   "watchUrl": ""
+   "evidence": "2027年1月8日（金） ・マリッジトキシン 第2期",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 213752,
@@ -6844,13 +6994,18 @@
    "id": 213877,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-09",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "月額見放題サービス 2027年１月９日（土）より 配信開始 NETFLIX Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月9日（土） ・MURCIÉLAGO-ムルシエラゴ-",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 213877,
@@ -6927,14 +7082,19 @@
   {
    "id": 214049,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-12",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "LINEマンガ Prime Video U-NEXT",
-   "watchUrl": ""
+   "evidence": "2027年1月12日（火） ・傷口と包帯",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 214049,
@@ -7132,13 +7292,18 @@
    "id": 214969,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-12",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Lemino milplus Prime Video TELASA U-NEXT",
-   "watchUrl": ""
+   "evidence": "2027年1月12日（火） ・赤ずきん、旅の途中で死体と出会う。",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 214969,
@@ -7263,14 +7428,19 @@
   {
    "id": 216858,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-04",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月4日（月） ・ハルとゲン ～70歳、はじめての子育て～",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 216858,
@@ -7507,17 +7677,18 @@
   {
    "id": 187303,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": null,
+   "availability": "included",
+   "firstDate": "2027-01-17",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Amazonプライムビデオ",
+   "evidence": "2027年1月17日（日） ・ジャイアントお嬢様",
    "watchUrl": "",
    "manual": {
-    "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
    }
   },
   {
@@ -7617,14 +7788,19 @@
    "id": 177704,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-12",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "見放題配信 1月12日(火)12:00以降順次より配信開始 U-NEXT アニメ放題 Prime Video",
+   "evidence": "2027年1月12日（火） ・マッシュル-MASHLE- 三魔対争神覚者最終試験編",
    "watchUrl": "",
-   "url": "https://mashle.pw/onair/"
+   "url": "https://mashle.pw/onair/",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 177704,
@@ -7999,13 +8175,18 @@
    "id": 183960,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-11",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月11日（月） ・異世界マンチキン－ＨＰ１のままで最強最速ダンジョン攻略－",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 183960,
@@ -8340,8 +8521,13 @@
    "weeklyTime": "24:00",
    "isFastest": true,
    "isExclusive": false,
-   "evidence": "地上波3日先行・見放題 《最速》配信 1月4日より毎週月曜24:00～ Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月5日（火） ・冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する　＊地上波先行・見放題最速配信",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載。作品公式：「地上波3日先行・見放題 《最速》配信 1月4日より毎週月曜24:00～ Prime Video」"
+   }
   },
   {
    "id": 205430,
@@ -8466,14 +8652,19 @@
   {
    "id": 213497,
    "serviceKey": "prime-video",
-   "availability": "unknown",
+   "availability": "included",
    "firstDate": "2026-12-31",
    "weeklyDay": 4,
    "weeklyTime": "23:30",
    "isFastest": true,
    "isExclusive": false,
-   "evidence": "Prime Videoにて毎週木曜23:30～、 地上波4日間先行配信開始！",
-   "watchUrl": ""
+   "evidence": "2026年12月31日（木） ・TVアニメ『すだちの魔王城』＊地上波先行・見放題最速配信",
+   "watchUrl": "https://www.amazon.co.jp/dp/B0HVNXZN93",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載。作品公式：「Prime Videoにて毎週木曜23:30～、 地上波4日間先行配信開始！」"
+   }
   },
   {
    "id": 213497,
@@ -8610,14 +8801,19 @@
   {
    "id": 216404,
    "serviceKey": "prime-video",
-   "availability": "unknown",
+   "availability": "included",
    "firstDate": "2027-01-07",
    "weeklyDay": 4,
    "weeklyTime": "26:06",
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "U-NEXT、Prime video等にて 毎週木曜26:06～ 順次配信開始！",
-   "watchUrl": ""
+   "evidence": "2027年1月8日（金） ・アオハル・ワンスモア",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載。作品公式：「U-NEXT、Prime video等にて 毎週木曜26:06～ 順次配信開始！」"
+   }
   },
   {
    "id": 216404,
@@ -8779,13 +8975,18 @@
    "id": 216624,
    "serviceKey": "prime-video",
    "availability": "included",
-   "firstDate": null,
+   "firstDate": "2027-01-10",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": false,
    "isExclusive": false,
-   "evidence": "Prime Video",
-   "watchUrl": ""
+   "evidence": "2027年1月10日（日） ・死して生きるSSS級ハンター",
+   "watchUrl": "",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   },
   {
    "id": 216624,
@@ -8966,17 +9167,18 @@
   {
    "id": 217008,
    "serviceKey": "prime-video",
-   "availability": "unknown",
-   "firstDate": "2027-01-01",
+   "availability": "included",
+   "firstDate": "2027-01-02",
    "weeklyDay": null,
    "weeklyTime": null,
    "isFastest": true,
    "isExclusive": false,
-   "evidence": "Amazon Prime Video、U-NEXTにて、 2027年1月1日（金）から先行配信決定！",
+   "evidence": "2027年1月2日（土） ・新 美味しんぼ　＊地上波先行・見放題最速配信",
    "watchUrl": "",
    "manual": {
-    "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載。作品公式：「Amazon Prime Video、U-NEXTにて、 2027年1月1日（金）から先行配信決定！」"
    }
   },
   {
@@ -9298,6 +9500,57 @@
    "isExclusive": false,
    "evidence": "FOD",
    "watchUrl": ""
+  },
+  {
+   "id": 197620,
+   "serviceKey": "prime-video",
+   "firstDate": "2027-01-06",
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "watchUrl": "",
+   "availability": "included",
+   "evidence": "2027年1月6日（水） ・SEKIRO: NO DEFEAT",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
+  },
+  {
+   "id": 210157,
+   "serviceKey": "prime-video",
+   "firstDate": "2027-01-10",
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "watchUrl": "",
+   "availability": "included",
+   "evidence": "2027年1月10日（日） ・TVアニメ ラブライブ！蓮ノ空女学院スクールアイドルクラブ",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
+  },
+  {
+   "id": 217070,
+   "serviceKey": "prime-video",
+   "firstDate": "2027-01-11",
+   "weeklyDay": null,
+   "weeklyTime": null,
+   "isFastest": false,
+   "isExclusive": false,
+   "watchUrl": "",
+   "availability": "included",
+   "evidence": "2027年1月11日（月） ・TVアニメ『ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～』第2クール",
+   "manual": {
+    "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+    "checkedAt": "2026-12-28",
+    "note": "Amazon公式「2027年1月のプライム会員特典対象作品の配信予定」（12/25公開）に掲載"
+   }
   }
  ],
  "skip": [
