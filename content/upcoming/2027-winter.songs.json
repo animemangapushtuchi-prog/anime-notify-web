@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-21",
+ "checkedAt": "2026-12-28",
  "works": [
   {
    "id": 169579,
@@ -111,6 +111,12 @@
    "format": "TV"
   },
   {
+   "id": 197620,
+   "title": "SEKIRO: NO DEFEAT",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx197620-COEsbB1otIdR.png",
+   "format": "TV"
+  },
+  {
    "id": 198728,
    "title": "風を継ぐもの",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx198728-vuqIf9HHt6s7.jpg",
@@ -153,6 +159,12 @@
    "format": "TV"
   },
   {
+   "id": 204747,
+   "title": "ワンパンマン 第3期第2クール",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204747-INMrngH10Kwq.png",
+   "format": "TV"
+  },
+  {
    "id": 205130,
    "title": "ヒストリエ",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205130-oasZ91IQMhMN.jpg",
@@ -162,7 +174,13 @@
    "id": 205430,
    "title": "冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205430-IHRAUif90fki.png",
-   "format": "TV"
+   "format": "ONA"
+  },
+  {
+   "id": 206298,
+   "title": "劇場版 メダリスト",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206298-34NCp0hH3E1L.png",
+   "format": "MOVIE"
   },
   {
    "id": 206798,
@@ -197,13 +215,13 @@
   {
    "id": 209224,
    "title": "ゲーム世界転生〈ダン活〉～ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする～",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209224-Q3pJqC9NA66l.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209224-yaEd8jRwXT7R.png",
    "format": "TV"
   },
   {
    "id": 209661,
    "title": "雑用付与術師が自分の最強に気付くまで",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209661-RHN7Jp3VPdFV.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209661-zEjpDrMrMWw7.png",
    "format": "TV"
   },
   {
@@ -240,7 +258,7 @@
    "id": 213497,
    "title": "すだちの魔王城",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213497-bi5uWSWWtGmH.jpg",
-   "format": "TV"
+   "format": "ONA"
   },
   {
    "id": 213498,
@@ -294,6 +312,12 @@
    "id": 214969,
    "title": "赤ずきん、旅の途中で死体と出会う。",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214969-ODQE9OC4V2G6.jpg",
+   "format": "ONA"
+  },
+  {
+   "id": 216404,
+   "title": "アオハル・ワンスモア",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx216404-FnJwb9h3Bn0Y.jpg",
    "format": "TV"
   },
   {
@@ -312,7 +336,7 @@
    "id": 217008,
    "title": "新 美味しんぼ",
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217008-F5nigq5dj2hI.png",
-   "format": "TV"
+   "format": "ONA"
   },
   {
    "id": 217070,
@@ -433,14 +457,14 @@
    "role": "op",
    "title": "ディアユー",
    "artist": "Sou",
-   "sourceUrl": "https://www.arcanadea-anime.com/news/detail/?id=14"
+   "sourceUrl": "https://www.arcanadea-anime.com/"
   },
   {
    "id": 185697,
    "role": "ed",
    "title": "アイムチ",
    "artist": "SILENT SIREN",
-   "sourceUrl": "https://www.arcanadea-anime.com/news/detail/?id=14"
+   "sourceUrl": "https://www.arcanadea-anime.com/"
   },
   {
    "id": 185699,
@@ -597,6 +621,20 @@
    "sourceUrl": "https://kekkaishi-ichirinka-anime.com/music/"
   },
   {
+   "id": 197620,
+   "role": "op",
+   "title": "KIN-GYO",
+   "artist": "KITAMI",
+   "sourceUrl": "https://sekiro-anime.jp/music.html"
+  },
+  {
+   "id": 197620,
+   "role": "ed",
+   "title": "Blu",
+   "artist": "坂本龍一",
+   "sourceUrl": "https://sekiro-anime.jp/music.html"
+  },
+  {
    "id": 198728,
    "role": "op",
    "title": "風を継ぐもの",
@@ -674,6 +712,20 @@
    "sourceUrl": "https://chiharasan-anime.com/music/"
   },
   {
+   "id": 204747,
+   "role": "op",
+   "title": "Never Done～最強VS最恐～",
+   "artist": "JAM Project",
+   "sourceUrl": "https://www.onepunchman-anime.net/news/topics.php?id=30340"
+  },
+  {
+   "id": 204747,
+   "role": "ed",
+   "title": "惑星の片隅",
+   "artist": "古川慎",
+   "sourceUrl": "https://www.onepunchman-anime.net/news/topics.php?id=30340"
+  },
+  {
    "id": 205130,
    "role": "op",
    "title": "真っ白",
@@ -693,6 +745,13 @@
    "title": "溺愛",
    "artist": "柴田聡子",
    "sourceUrl": "https://boukensha-license-anime.com/music/"
+  },
+  {
+   "id": 206298,
+   "role": "theme",
+   "title": "夜間飛行",
+   "artist": "キタニタツヤ",
+   "sourceUrl": "https://medalist-pr.com/music.html"
   },
   {
    "id": 206798,
@@ -783,7 +842,7 @@
    "role": "ed",
    "title": "revive",
    "artist": "Mori Calliope",
-   "sourceUrl": "https://zatsuyofuyo-pr.com/109/"
+   "sourceUrl": "https://zatsuyofuyo-pr.com/"
   },
   {
    "id": 209980,
@@ -860,14 +919,14 @@
    "role": "op",
    "title": "青春曜日",
    "artist": "Mega Shinnosuke",
-   "sourceUrl": "https://www.sudachi-anime.com/"
+   "sourceUrl": "https://www.sudachi-anime.com/music/"
   },
   {
    "id": 213497,
    "role": "ed",
    "title": "超快晴コンティニュー！！",
    "artist": "大空スバル",
-   "sourceUrl": "https://www.sudachi-anime.com/"
+   "sourceUrl": "https://www.sudachi-anime.com/music/"
   },
   {
    "id": 213498,
@@ -909,14 +968,14 @@
    "role": "op",
    "title": "LILY (HENDRIX ORGASM)",
    "artist": "ALI",
-   "sourceUrl": "https://murcielago-anime.com/news/index00140000.html"
+   "sourceUrl": "https://murcielago-anime.com/"
   },
   {
    "id": 213877,
    "role": "ed",
    "title": "CRUSH’EM ALL",
    "artist": "EMNW",
-   "sourceUrl": "https://murcielago-anime.com/news/index00140000.html"
+   "sourceUrl": "https://murcielago-anime.com/"
   },
   {
    "id": 214049,
@@ -973,6 +1032,13 @@
    "title": "Trick and Treat",
    "artist": "harmoe",
    "sourceUrl": "https://akazukin-anime.com/"
+  },
+  {
+   "id": 216404,
+   "role": "ed",
+   "title": "二人合わせ",
+   "artist": "小林隼人（CV：海渡翼）＆大西律（CV：浦和希）",
+   "sourceUrl": "https://animationid.com/aoharuoncemore/"
   },
   {
    "id": 216624,
@@ -1035,7 +1101,7 @@
    "role": "ed",
    "title": "しぬくらいに",
    "artist": "Kvi Baba",
-   "sourceUrl": "https://anime.monster-strike.com/meradeath/"
+   "sourceUrl": "https://anime.monster-strike.com/meradeath/news/20261217_1/"
   },
   {
    "id": 219621,
