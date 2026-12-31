@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-28",
+ "checkedAt": "2026-12-31",
  "works": [
   {
    "id": 174427,
@@ -48,7 +48,7 @@
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206798-l3AEHqEbKlUi.png",
    "kind": "tv",
    "start": "2027-01-03",
-   "slot": "",
+   "slot": "日曜 25:05〜",
    "tv": "TOKYO MX・BS11",
    "sourceUrl": "https://onnashisho.deregula.com/news/116/"
   },
@@ -108,7 +108,7 @@
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213497-bi5uWSWWtGmH.jpg",
    "kind": "tv",
    "start": "2027-01-04",
-   "slot": "",
+   "slot": "月曜 23:30〜",
    "tv": "TOKYO MX・MBS・BS11ほか",
    "sourceUrl": "https://www.sudachi-anime.com/"
   },
@@ -155,7 +155,7 @@
   {
    "id": 213498,
    "title": "鍋に弾丸を受けながら",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213498-VzyfUSSa1eTx.png",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213498-8cGkVASJBcAL.jpg",
    "kind": "tv",
    "start": "2027-01-05",
    "slot": "毎週火曜 25:29〜",
@@ -175,7 +175,7 @@
   {
    "id": 217433,
    "title": "メラ×デス 死神と僕の異常な恋",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-FMRlzJZ64Yzw.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-VXjZRnGfZLE6.jpg",
    "kind": "tv",
    "start": "2027-01-05",
    "slot": "毎週火曜 22:00〜",
@@ -185,10 +185,10 @@
   {
    "id": 173334,
    "title": "わんぱく！刀剣乱舞",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx173334-swSZ8tepzbOw.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx173334-7kxhUOxwuu3U.jpg",
    "kind": "tv",
    "start": "2027-01-06",
-   "slot": "",
+   "slot": "毎週水曜 21:54〜",
    "tv": "TOKYO MX",
    "sourceUrl": "https://touken-ranbu.athree3pr.com/"
   },
@@ -228,7 +228,7 @@
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209221-QBpwh553rVNr.png",
    "kind": "tv",
    "start": "2027-01-06",
-   "slot": "",
+   "slot": "毎週水曜 22:00〜",
    "tv": "TOKYO MX・BSフジほか",
    "sourceUrl": "https://www.soudouki.com/"
   },
@@ -245,7 +245,7 @@
   {
    "id": 183960,
    "title": "異世界マンチキン ―HP1のままで最強最速ダンジョン攻略―",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx183960-Hgd9AMxsOyPa.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx183960-XTQoLFgmd8KL.png",
    "kind": "tv",
    "start": "2027-01-07",
    "slot": "毎週木曜 24:30〜",
@@ -398,9 +398,9 @@
    "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217129-x2C0uapG6aia.png",
    "kind": "tv",
    "start": "2027-01-08",
-   "slot": "",
-   "tv": "",
-   "sourceUrl": "https://meisakukun.com/"
+   "slot": "毎週金曜 25:53〜",
+   "tv": "テレビ東京",
+   "sourceUrl": "https://meisakukun.com/news/"
   },
   {
    "id": 177704,
@@ -790,7 +790,7 @@
    "start": "2027-02-05",
    "slot": "",
    "tv": "劇場公開",
-   "sourceUrl": "https://www.lovelive-anime.jp/nijigasaki/movie/detail.php?p=01_6704"
+   "sourceUrl": "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/"
   },
   {
    "id": 194213,

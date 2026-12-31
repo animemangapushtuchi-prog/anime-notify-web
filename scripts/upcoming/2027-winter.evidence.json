@@ -245,7 +245,7 @@
    "id": 213497,
    "kind": "tv",
    "start": "2027-01-04",
-   "slot": "",
+   "slot": "月曜 23:30〜",
    "tv": "TOKYO MX・MBS・BS11ほか",
    "evidence": "2027年1月4日（月）23:30よりTOKYO MX、MBS、BS11ほかにて放送開始！"
   },
@@ -285,7 +285,7 @@
    "id": 209221,
    "kind": "tv",
    "start": "2027-01-06",
-   "slot": "",
+   "slot": "毎週水曜 22:00〜",
    "tv": "TOKYO MX・BSフジほか",
    "evidence": "2027年1月6日(水)より、TOKYO MX・BSフジほかにて放送開始"
   },
@@ -293,7 +293,7 @@
    "id": 206798,
    "kind": "tv",
    "start": "2027-01-03",
-   "slot": "",
+   "slot": "日曜 25:05〜",
    "tv": "TOKYO MX・BS11",
    "evidence": "＜TOKYO MX＞：2027年1月3日（日曜日）25時05分～"
   },
@@ -419,7 +419,7 @@
    "evidence": "TOKYO MX 1月10日(日)より毎週日曜22時30分〜",
    "manual": {
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
-    "checkedAt": "2026-12-28",
+    "checkedAt": "2026-12-31",
     "note": "ページに年の記載は無い。1月10日が日曜になるのは2027年で、AniList の開始日（2027-01-10）とも一致"
    }
   },
@@ -432,7 +432,7 @@
    "evidence": "2027年2月19日(金)劇場版アニメ公開",
    "manual": {
     "url": "https://medalist-pr.com/",
-    "checkedAt": "2026-12-28",
+    "checkedAt": "2026-12-31",
     "note": "日付は画像（alt「2027.2.19 ROADSHOW」）とページの説明文（meta description）に記載"
    }
   },
@@ -445,7 +445,7 @@
    "evidence": "2027年1月10日（日）より毎週日曜あさ7時～",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -493,7 +493,7 @@
    "id": 173334,
    "kind": "tv",
    "start": "2027-01-06",
-   "slot": "",
+   "slot": "毎週水曜 21:54〜",
    "tv": "TOKYO MX",
    "evidence": "TVアニメ放送決定！2027年1月6日 TOKYO MXにて"
   },
@@ -573,9 +573,10 @@
    "id": 217129,
    "kind": "tv",
    "start": "2027-01-08",
-   "slot": "",
-   "tv": "",
-   "evidence": "新作の放送日時決定！1月8日（金）スタート！"
+   "slot": "毎週金曜 25:53〜",
+   "tv": "テレビ東京",
+   "evidence": "毎週金曜日 深夜25時53分",
+   "url": "https://meisakukun.com/news/"
   },
   {
    "id": 219618,
@@ -594,7 +595,7 @@
    "evidence": "2027年1月10日(日)から テレ東系列、BS11ほかにて放送開始",
    "manual": {
     "url": "https://ramenakaneko.com/?t=onair",
-    "checkedAt": "2026-12-28",
+    "checkedAt": "2026-12-31",
     "note": "放送情報は画像で本文に無い。テレ東系列 1月10日(日)17:30〜、BS11 1月11日(月)23:00〜、AT-X 1月12日(火)20:30〜、IBC岩手放送 1月22日(金)25:53〜、テレビ高知 1月23日(土)25:28〜（ブラウザで確認）"
    }
   },
@@ -630,10 +631,10 @@
    "start": "2027-02-05",
    "slot": "",
    "tv": "劇場公開",
-   "evidence": "映画『完結編 最終章』2027年2月5日（金）劇場公開決定！",
+   "evidence": "2027年2月5日(金)に全国の劇場で公開となる！",
    "manual": {
-    "url": "https://www.lovelive-anime.jp/nijigasaki/movie/detail.php?p=01_6704",
-    "checkedAt": "2026-12-28"
+    "url": "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/",
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -654,7 +655,7 @@
    "evidence": "2027年1月15日（金）劇場公開予定",
    "manual": {
     "url": "https://gundam-official.com/series/seed-freedom-zero",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -666,7 +667,7 @@
    "evidence": "2027年1月4日（月）から毎週月曜 26時〜26時30分",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -687,7 +688,7 @@
    "evidence": "映画『CHERRY AND VIRGIN』オフィシャルサイト　3.19 FRI.",
    "manual": {
     "url": "https://www.toei-video.co.jp/cherryandvirgin/",
-    "checkedAt": "2026-12-28",
+    "checkedAt": "2026-12-31",
     "note": "公式ページの題名に3.19 FRI.。AniListの2027年3月19日（金）と一致"
    }
   },
@@ -715,7 +716,11 @@
    "slot": "",
    "tv": "劇場公開",
    "evidence": "2027年01月01日（金）公開",
-   "url": "https://eigakan.org/theaterpage/schedule.php?t=norman"
+   "url": "https://eigakan.org/theaterpage/schedule.php?t=norman",
+   "manual": {
+    "url": "https://eigakan.org/theaterpage/schedule.php?t=norman",
+    "checkedAt": "2026-12-31"
+   }
   },
   {
    "id": 221646,
@@ -7479,7 +7484,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7495,7 +7500,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7511,7 +7516,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7527,7 +7532,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7543,7 +7548,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7559,7 +7564,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7575,7 +7580,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://mofmofparade.bn-ent.net/news-detail/?id=tusqw46zro",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7591,7 +7596,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7607,7 +7612,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7623,7 +7628,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7639,7 +7644,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7655,7 +7660,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7671,7 +7676,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7704,7 +7709,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7720,7 +7725,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7736,7 +7741,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7752,7 +7757,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -7768,7 +7773,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://giant-ojosama-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9145,7 +9150,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9161,7 +9166,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9194,7 +9199,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9210,7 +9215,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9226,7 +9231,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9242,7 +9247,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9258,7 +9263,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9274,7 +9279,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9290,7 +9295,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9306,7 +9311,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9322,7 +9327,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9338,7 +9343,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9354,7 +9359,7 @@
    "watchUrl": "",
    "manual": {
     "url": "https://shin-oishinbo-anime.com/onair/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -9621,6 +9626,14 @@
   {
    "id": 221557,
    "reason": "AniList に公式サイトの登録なし（日本での放送・配信を確認できない）"
+  },
+  {
+   "id": 221732,
+   "reason": "公式サイトは2026年10月開始の本編の案内だけ（2026-12-31 にお知らせ一覧もブラウザで確認）。影虎奪還編の放送・配信の記載なし（AniList では2027年3月28日）"
+  },
+  {
+   "id": 213987,
+   "reason": "AniList に公式サイトの登録なし（日本での放送・配信を確認できない）"
   }
  ],
  "songs": [
@@ -9876,6 +9889,16 @@
    ]
   },
   {
+   "id": 200578,
+   "role": "ed",
+   "title": "恋の DING♡DONG",
+   "artist": "亜咲花",
+   "evidence": [
+    "『恋の DING♡DONG』",
+    "亜咲花"
+   ]
+  },
+  {
    "id": 202503,
    "role": "op",
    "title": "ブレス",
@@ -9936,6 +9959,16 @@
    ]
   },
   {
+   "id": 205430,
+   "role": "ed",
+   "title": "送る",
+   "artist": "MONO NO AWARE",
+   "evidence": [
+    "MONO NO AWARE",
+    "「送る」"
+   ]
+  },
+  {
    "id": 206798,
    "role": "ed",
    "title": "ふたりごと",
@@ -9991,7 +10024,8 @@
    "title": "異世界",
    "artist": "Maverick Mom",
    "evidence": [
-    "2026/11/13 OPテーマがMaverick Mom「異世界」、EDテーマがときのそら「Brand new day」に決定！アーティストコメントも到着！"
+    "「異世界」",
+    "Maverick Mom"
    ]
   },
   {
@@ -10000,7 +10034,8 @@
    "title": "Brand new day",
    "artist": "ときのそら",
    "evidence": [
-    "2026/11/13 OPテーマがMaverick Mom「異世界」、EDテーマがときのそら「Brand new day」に決定！アーティストコメントも到着！"
+    "「Brand new day」",
+    "ときのそら"
    ]
   },
   {
@@ -10508,6 +10543,16 @@
    "url": "https://yaiba-pr.com/news/20261118-2.html"
   },
   {
+   "id": 199337,
+   "role": "ed",
+   "title": "花も団子も後回し",
+   "artist": "HoneyWorks meets 兎田ぺこら",
+   "evidence": [
+    "HoneyWorks meets 兎田ぺこら 花も団子も後回し",
+    "第2期 かぐや編のエンディングテーマを今回担当させていただきました"
+   ]
+  },
+  {
    "id": 183692,
    "role": "theme",
    "title": "ABSOLUTE ZERO",
@@ -10596,7 +10641,7 @@
    ],
    "manual": {
     "url": "https://www.iseleve.com/music/2nd/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {
@@ -10610,7 +10655,7 @@
    ],
    "manual": {
     "url": "https://www.iseleve.com/music/2nd/",
-    "checkedAt": "2026-12-28"
+    "checkedAt": "2026-12-31"
    }
   },
   {

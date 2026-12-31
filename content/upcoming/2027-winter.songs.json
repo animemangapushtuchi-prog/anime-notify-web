@@ -1,6 +1,6 @@
 {
  "season": "2027-winter",
- "checkedAt": "2026-12-28",
+ "checkedAt": "2026-12-31",
  "works": [
   {
    "id": 169579,
@@ -29,7 +29,7 @@
   {
    "id": 183960,
    "title": "異世界マンチキン ―HP1のままで最強最速ダンジョン攻略―",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx183960-Hgd9AMxsOyPa.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx183960-XTQoLFgmd8KL.png",
    "format": "TV"
   },
   {
@@ -263,7 +263,7 @@
   {
    "id": 213498,
    "title": "鍋に弾丸を受けながら",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213498-VzyfUSSa1eTx.png",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213498-8cGkVASJBcAL.jpg",
    "format": "TV"
   },
   {
@@ -347,7 +347,7 @@
   {
    "id": 217433,
    "title": "メラ×デス 死神と僕の異常な恋",
-   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-FMRlzJZ64Yzw.jpg",
+   "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217433-VXjZRnGfZLE6.jpg",
    "format": "TV"
   },
   {
@@ -656,6 +656,13 @@
    "sourceUrl": "https://yaiba-pr.com/news/20261118-2.html"
   },
   {
+   "id": 199337,
+   "role": "ed",
+   "title": "花も団子も後回し",
+   "artist": "HoneyWorks meets 兎田ぺこら",
+   "sourceUrl": "https://www.yaiba-pr.com/music/index.html"
+  },
+  {
    "id": 199590,
    "role": "op",
    "title": "花噺",
@@ -674,6 +681,13 @@
    "role": "op",
    "title": "剛よく恋を制す！？",
    "artist": "えなこ",
+   "sourceUrl": "https://isshikisan-anime.com/music/index.html"
+  },
+  {
+   "id": 200578,
+   "role": "ed",
+   "title": "恋の DING♡DONG",
+   "artist": "亜咲花",
    "sourceUrl": "https://isshikisan-anime.com/music/index.html"
   },
   {
@@ -747,6 +761,13 @@
    "sourceUrl": "https://boukensha-license-anime.com/music/"
   },
   {
+   "id": 205430,
+   "role": "ed",
+   "title": "送る",
+   "artist": "MONO NO AWARE",
+   "sourceUrl": "https://boukensha-license-anime.com/music/"
+  },
+  {
    "id": 206298,
    "role": "theme",
    "title": "夜間飛行",
@@ -786,7 +807,7 @@
    "role": "ed",
    "title": "ミライノビジョン",
    "artist": "ARCANA PROJECT",
-   "sourceUrl": "https://asley-anime.com/"
+   "sourceUrl": "https://asley-anime.com/music/"
   },
   {
    "id": 207782,
@@ -807,14 +828,14 @@
    "role": "op",
    "title": "異世界",
    "artist": "Maverick Mom",
-   "sourceUrl": "https://www.soudouki.com/"
+   "sourceUrl": "https://www.soudouki.com/music/index.html"
   },
   {
    "id": 209221,
    "role": "ed",
    "title": "Brand new day",
    "artist": "ときのそら",
-   "sourceUrl": "https://www.soudouki.com/"
+   "sourceUrl": "https://www.soudouki.com/music/index.html"
   },
   {
    "id": 209224,
