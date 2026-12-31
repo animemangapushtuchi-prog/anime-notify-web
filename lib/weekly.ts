@@ -8,6 +8,7 @@
 import { isTvBroadcastChannel, normTitle } from "@/lib/home";
 import { getTvProgramsServer } from "@/lib/tvServer";
 import { lateNightTime } from "@/lib/tonight";
+import { scheduledWork } from "@/lib/upcoming";
 import type { PublicEntry } from "@/lib/seasonStreaming";
 import type { SeasonAnime } from "@/lib/anilist";
 
@@ -33,6 +34,21 @@ function broadcastDayStart(sec: number): number {
   const d = jstDate(sec);
   const day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - (d.getUTCHours() < 5 ? 1 : 0));
   return Math.floor(day / 1000) - 9 * 3600;
+}
+
+// 配信の「毎週の曜日・時刻」と「初回の日」を5時区切りの日にそろえる。
+// - firstAvailableAt は日付だけ（その日の 0:00）なので、日付のまま扱う（前日に入れない）
+// - 「金曜 0:26」のような 0〜4時台は、前日の「24:26」
+export function streamSlot(e: Pick<PublicEntry, "weeklyDay" | "weeklyTime" | "firstAvailableAt">) {
+  const [h, m] = (e.weeklyTime ?? "").split(":");
+  const early = e.weeklyDay != null && h !== "" && Number(h) < 5;
+  const first =
+    e.firstAvailableAt == null ? null : Math.floor((e.firstAvailableAt + 9 * 3600) / 86400) * 86400 - 9 * 3600 - (early ? 86400 : 0);
+  return {
+    dow: e.weeklyDay == null ? null : early ? (e.weeklyDay + 6) % 7 : e.weeklyDay,
+    time: early ? `${Number(h) + 24}:${m}` : e.weeklyTime,
+    first,
+  };
 }
 
 // "24:30" → 5時からの分数（並び順用）。"9:00" のような朝の時刻はそのまま
@@ -113,7 +129,8 @@ export async function getWeekly(
     const idx = Math.floor((broadcastDayStart(p.st) - today) / 86400);
     if (idx < 0 || idx >= 7) continue;
     const w = match(p.title);
-    if (!w) continue;
+    // 公式の放送開始日より前の番組は、前の期の再放送や特番なので並べない
+    if (!w || scheduledWork(w.id, p.st)) continue;
     const it = ensure(idx, w);
     const key = `${idx}:${w.id}`;
     if (!chSets.has(key)) chSets.set(key, new Set());
@@ -135,21 +152,23 @@ export async function getWeekly(
   // ネット配信：毎週の曜日が分かるもの・この日から始まるもの
   for (const w of works.values()) {
     for (const e of w.services) {
+      const slot = streamSlot(e);
       days.forEach((_, idx) => {
         const start = today + idx * 86400;
         const dow = jstDate(start).getUTCDay();
-        const weeklyHere = e.weeklyDay === dow;
-        const startsHere = e.firstAvailableAt != null && broadcastDayStart(e.firstAvailableAt) === start;
+        // 初回より前の週には並べない
+        const weeklyHere = slot.dow === dow && (slot.first == null || start >= slot.first);
+        const startsHere = slot.first === start;
         if (!weeklyHere && !startsHere) return;
         const it = ensure(idx, w);
         if (weeklyHere && !it.weeklyServices.includes(e.serviceName)) it.weeklyServices.push(e.serviceName);
         if (startsHere && !it.startsToday.includes(e.serviceName)) it.startsToday.push(e.serviceName);
         // テレビ放送が無い作品は、配信の時刻で並べる
-        if (!it.tv && weeklyHere && e.weeklyTime) {
-          const sk = minutesFrom5(e.weeklyTime);
+        if (!it.tv && weeklyHere && slot.time) {
+          const sk = minutesFrom5(slot.time);
           if (sk < it.sortKey) {
             it.sortKey = sk;
-            it.timeLabel = e.weeklyTime;
+            it.timeLabel = slot.time;
           }
         }
       });
