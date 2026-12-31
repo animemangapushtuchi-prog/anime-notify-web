@@ -8,7 +8,7 @@ import { SEASON, CACHE_DIR, CHECKED_DIR, CONTENT, OUT_DIR, readJson, readLedger,
 
 const SERVICE_KEYS = new Set([
   "d-anime", "abema", "netflix", "prime-video", "u-next", "hulu", "fod", "dmm-tv",
-  "lemino", "telasa", "disney-plus", "niconico", "bandai-channel", "anime-times",
+  "lemino", "telasa", "disney-plus", "niconico", "bandai-channel", "anime-times", "tver",
 ]);
 const AVAILABILITY = new Set(["included", "rental", "channel", "free", "unknown"]);
 

@@ -39,6 +39,7 @@ node scripts/upcoming/songs-build.mjs  # 曲名と歌手が根拠の文にある
 
 - `schedule`：放送・上映の予定。`start` は "2027-01-10"（日付まで発表）か "2027-01"（月だけ）。`kind` は "tv" か "movie"。`slot`・`tv` は未発表なら ""
 - `streaming`：配信。`serviceKey` は lib/streaming.ts のキー（d-anime, abema, netflix, prime-video, u-next など）。
+  TVer は `serviceKey: "tver"`・`availability: "free"`。放送局サイトの共通メニューや、前の期の案内に出る TVer は入れない。
   `weeklyDay` は 0=日〜6=土。深夜は放送の慣習どおり（「土曜26:30」→ 6 と "26:30"）
 - 自動で読めないサイト（403、JavaScript で描くサイト）は、人がブラウザで開いて確かめ、行に `"manual": { "url": "確かめたページ", "checkedAt": "2026-11-12" }` を付ける。
   この行は機械の照合ができないので、30日を過ぎると build が止まる（ブラウザで見直して日付を更新する）。UA を偽って自動で読むことはしない

@@ -31,7 +31,7 @@ const NOW = Math.floor(Date.now() / 1000);
 const NAMES = {
   "d-anime": "dアニメストア", abema: "ABEMA", netflix: "Netflix", "prime-video": "Prime Video", "u-next": "U-NEXT",
   hulu: "Hulu", fod: "FOD", "dmm-tv": "DMM TV", lemino: "Lemino", telasa: "TELASA", "disney-plus": "Disney+",
-  niconico: "ニコニコ", "bandai-channel": "バンダイチャンネル", "anime-times": "アニメタイムズ",
+  niconico: "ニコニコ", "bandai-channel": "バンダイチャンネル", "anime-times": "アニメタイムズ", tver: "TVer",
 };
 const AVAIL = new Set(["included", "rental", "channel", "free", "unknown"]);
 const toSec = (d) => (d ? Math.floor(new Date(`${d}T00:00:00+09:00`).getTime() / 1000) : null);
